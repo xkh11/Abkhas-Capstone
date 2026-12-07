@@ -29,3 +29,16 @@ def test_text_recovery():
 def test_no_bypass_unknown_sources():
     g=Generator(['Answer\nSOURCES: x']*3);a=PublicAssistant(Retrieval(),Tok(),g,protocol='text')
     assert a.answer({'query':'company registration'})['status']=='insufficient'
+
+
+def test_a_saudi_question_asks_for_a_saudi_reply():
+    import json
+    from grounded_text import reply_style, messages
+    assert 'Saudi' in reply_style('وش أفضل مجال أبدأ فيه؟', 'ar')
+    assert 'Saudi' in reply_style('هل التوقيع الإلكتروني فرصة كويسة؟', 'ar')
+    assert 'Saudi' in reply_style('ابي اعرف كم حد التسجيل', 'ar')
+    assert 'Saudi' in reply_style('كم أولوية المحاسبة؟ وليش؟', 'ar')
+    assert 'Modern Standard' in reply_style('ما هو حد التسجيل الإلزامي في ضريبة القيمة المضافة؟', 'ar')
+    assert 'Modern Standard' in reply_style('كم مدة حفظ الفواتير الإلكترونية؟', 'ar')
+    assert reply_style('what is the VAT threshold?', 'en') == 'plain English'
+    assert 'Saudi' in json.loads(messages('وش الحد؟', [], 'ar')[1]['content'])['reply_style']

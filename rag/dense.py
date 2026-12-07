@@ -22,16 +22,16 @@ class Embedder:
                 self.cache = dict(zip(z['keys'].tolist(), z['vectors']))
         self.queries = {}
 
-    def _call(self, texts):
+    def _call(self, texts, timeout=None, tries=3):
         data = json.dumps({'model': self.model, 'input': texts}).encode('utf-8')
-        for attempt in range(3):
+        for attempt in range(tries):
             try:
                 req = urllib.request.Request(self.url, data=data, headers=self.headers, method='POST')
-                with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                with urllib.request.urlopen(req, timeout=timeout or self.timeout) as resp:
                     out = json.load(resp)
                 break
             except urllib.error.HTTPError as e:
-                if e.code in (429, 500, 502, 503) and attempt < 2:
+                if e.code in (429, 500, 502, 503) and attempt < tries - 1:
                     time.sleep(3 * (attempt + 1)); continue
                 print(f'Embedding API error {e.code}', file=sys.stderr); raise
         vecs = np.array([d['embedding'] for d in sorted(out['data'], key=lambda d: d['index'])], dtype=np.float32)
@@ -48,9 +48,16 @@ class Embedder:
             np.savez(self.cache_path, model=self.model, keys=np.array(list(self.cache)), vectors=np.stack(list(self.cache.values())))
         return np.stack([self.cache[k] for k in keys]).astype(np.float32)
 
-    def query(self, q):
+    def query(self, q, timeout=8):
+        # The API sometimes takes 20+ s; callers fall back to keyword search, and a miss is remembered
+        # so the three searches of one question do not each wait again.
         if q not in self.queries:
-            self.queries[q] = self._call([QUERY_PREFIX + q[:2000]])[0]
+            try:
+                self.queries[q] = self._call([QUERY_PREFIX + q[:2000]], timeout=timeout, tries=1)[0]
+            except Exception:
+                self.queries[q] = None
+        if self.queries[q] is None:
+            raise TimeoutError('query embedding unavailable')
         return self.queries[q]
 
 

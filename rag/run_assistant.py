@@ -30,7 +30,7 @@ def main():
         if key and not a.no_dense:
             from dense import Embedder
             print('Loading meaning search (first run embeds the corpus, about 5 minutes)...',flush=True)
-            emb=Embedder(a.api_base,key);r.enable_dense(emb);e.curated_search.enable_dense(emb)
+            e.enable_dense(Embedder(a.api_base,key))
     elif not a.retrieve_only:
         if a.offline:
             # Some tokenizer versions consult Hub metadata even with local_files_only.

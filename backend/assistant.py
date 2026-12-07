@@ -12,7 +12,9 @@ SOURCE_FIELDS = ('id', 'title', 'url', 'authority', 'page', 'checked_on', 'verif
 class Assistant:
     def __init__(self, environ=os.environ):
         self.environ, self.engine, self.error = environ, None, None
-        self.lock = threading.Lock()  # one question at a time: the engine is not built for parallel calls
+        # Questions answered at the same time. The engine keeps no per-question state (checked 8 Dec 2026);
+        # ASSISTANT_PARALLEL=1 brings back one question at a time.
+        self.slots = threading.BoundedSemaphore(max(1, int(environ.get('ASSISTANT_PARALLEL', '3'))))
 
     @property
     def state(self):
@@ -32,20 +34,21 @@ class Assistant:
             retriever = Retriever()
             engine = PublicAssistant(retriever, ApproxTokenizer(), make_generator(base, model, key),
                                      protocol='text', checker=make_generator(base, model, key, **CHECKER))
-            embedder = Embedder(base, key)
-            retriever.enable_dense(embedder)
-            engine.curated_search.enable_dense(embedder)
+            engine.enable_dense(Embedder(base, key))
             self.engine = engine
         except Exception as e:  # the site keeps working; the assistant answers "unavailable"
             self.error = f'{type(e).__name__}: {e}'
 
-    def ask(self, question, history, wait=120):
-        """Returns the answer, or None when another question holds the engine longer than `wait` seconds."""
-        if not self.lock.acquire(timeout=wait):
+    def ask(self, question, history, role='shaheen', project=None, wait=120):
+        """Returns the answer, or None when every slot stays taken longer than `wait` seconds."""
+        if not self.slots.acquire(timeout=wait):
             return None
         try:
-            r = self.engine.answer({'query': question, 'history': history})
+            request = {'query': question, 'history': history, 'role': role}
+            if role == 'hur' and project:
+                request['idea_profile'] = project  # the engine keeps only its allowed fields, and stores none
+            r = self.engine.answer(request)
         finally:
-            self.lock.release()
+            self.slots.release()
         sources = [{k: s[k] for k in SOURCE_FIELDS if s.get(k) not in (None, '')} for s in r.get('sources') or []]
         return {'status': r.get('status') or 'insufficient', 'answer': r.get('answer') or '', 'sources': sources}

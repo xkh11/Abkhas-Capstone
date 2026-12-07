@@ -119,7 +119,13 @@ W.boot(async function () {
           <button class="btn btn-primary" type="submit" style="background:#5A3A1E" aria-label="${t("chat.send")}">${icon("send", 18).replace("<svg", '<svg class="flip"')}</button></form>
       </aside></div>`;
     const hur = W.mountChat(content.querySelector(".hur"), { key: "chat_hur_" + code, role: "hur", hello: t("hur.hello", { cat: cn }),
-      context: () => ({ category: code, category_name: cn }) });
+      context: () => {
+        // Hur also reads the user's idea when the page opened from one; the server keeps only these fields
+        const d = (project && project.details) || {};
+        return { category: code, category_name: cn, ...(project ? { desc: project.desc, problem: project.problem, capital: d.capital, city: d.city, biz: d.biz,
+          stage: d.stage && t("profile.stage." + d.stage), timeline: d.timeline && t("profile.t" + d.timeline),
+          customers: (project.customers || []).map(c => t("idea.cust." + c)) } : {}) };
+      } });
     content.querySelectorAll("[data-hq]").forEach(b => b.addEventListener("click", () => hur.ask(t("hur.q" + b.dataset.hq, { cat: cn }))));
 
     document.getElementById("cat").addEventListener("change", ev => {

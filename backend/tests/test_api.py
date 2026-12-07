@@ -16,8 +16,9 @@ class FakeAssistant:
     def __init__(self):
         self.calls = []
 
-    def ask(self, question, history, wait=120):
+    def ask(self, question, history, role='shaheen', project=None, wait=120):
         self.calls.append((question, history))
+        self.last = (role, project)
         return {'status': 'answered', 'answer': f'answer {len(self.calls)}', 'sources': [{'id': 'S1', 'title': 'T', 'url': 'https://x.gov.sa'}]}
 
 
@@ -137,3 +138,19 @@ def test_memory_store_keeps_order_and_limits():
     assert [m['content'] for m in s.recent(a, 10)] == ['2', '3', '4']
     s.start(); s.start()
     assert not s.known(a)  # the oldest conversation was dropped
+
+
+def test_hur_passes_the_idea_on_and_shaheen_does_not(setup):
+    client, assistant, _ = setup
+    idea = {'category': 'PM', 'stage': 'فكرة'}
+    client.post('/api/assistant', json={'question': 'حلل فكرتي', 'role': 'hur', 'context': idea})
+    assert assistant.last == ('hur', idea)
+    client.post('/api/assistant', json={'question': 'كم حد التسجيل؟', 'context': idea})
+    assert assistant.last[0] == 'shaheen'
+
+
+@pytest.mark.parametrize('context', [{'desc': 'ا' * 5000}, {f'k{i}': 1 for i in range(31)}])
+def test_a_huge_context_is_rejected(setup, context):
+    client, assistant, _ = setup
+    r = client.post('/api/assistant', json={'question': 'حلل فكرتي', 'role': 'hur', 'context': context})
+    assert r.status_code == 422 and assistant.calls == []

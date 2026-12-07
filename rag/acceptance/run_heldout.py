@@ -7,7 +7,7 @@ here = Path(__file__).parent
 data = json.loads((here / 'heldout_zatca.json').read_text(encoding='utf-8'))
 key = ra.api_key(); r = ra.Retriever()
 a = ra.PublicAssistant(r, ra.ApproxTokenizer(), ra.make_generator(ra.BASE, ra.MODEL, key), protocol='text', checker=ra.make_generator(ra.BASE, ra.MODEL, key, **CHECKER))
-emb = ra.Embedder(ra.BASE, key); r.enable_dense(emb); a.curated_search.enable_dense(emb)
+emb = ra.Embedder(ra.BASE, key); a.enable_dense(emb)
 out = []
 for item in data['items']:
     t = time.time(); x = a.answer({'query': item['q']})

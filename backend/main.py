@@ -18,7 +18,7 @@ from typing import Literal
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 SITE = Path(__file__).resolve().parents[1] / 'site'
 HISTORY = 4  # messages the assistant sees; it uses them to understand follow-ups, never as evidence
@@ -28,8 +28,16 @@ class Question(BaseModel):
     question: str = Field(min_length=1, max_length=1000)
     lang: str | None = None
     role: Literal['shaheen', 'hur'] = 'shaheen'
-    context: dict = {}  # Hur's category; the engine refuses project context by design, so it is not passed on
+    context: dict = {}  # Hur only: the category and the idea fields the engine allows (rag/engine.py PROJECT_FIELDS)
     conversation_id: str | None = None
+
+    @field_validator('context')
+    @classmethod
+    def small_context(cls, v):
+        # The engine trims the fields anyway; this keeps a huge body from reaching it at all.
+        if len(v) > 30 or len(json.dumps(v, ensure_ascii=False)) > 4000:
+            raise ValueError('context is too large')
+        return v
 
 
 class IdeaText(BaseModel):
@@ -102,7 +110,7 @@ def create_app(assistant=None, recommender=None, store=None, environ=os.environ,
         cid = cid or store.start()
         history = store.recent(cid, HISTORY)
         try:
-            r = assistant.ask(q.question.strip(), history)
+            r = assistant.ask(q.question.strip(), history, q.role, q.context)
         except Exception:
             return unavailable(q.role, cid, 'error', 500)
         if r is None:

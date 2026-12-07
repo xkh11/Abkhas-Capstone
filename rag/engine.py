@@ -9,7 +9,7 @@ from stage1 import Index,tok,order,ranks
 from ranking_experiment import expand
 from response_policy import route,language,fallback,BUSINESS,REGULATORY
 from generation_v3 import pack,messages,validate,validation_reason
-from official_faq import OfficialFAQ,intellectual_property_query,launch_readiness_query
+from official_faq import OfficialFAQ,intellectual_property_query,launch_readiness_query,normalize
 from curated_search import CuratedSearch
 from query_bridge import variants
 from supplemental_evidence import search as supplemental_search
@@ -17,6 +17,36 @@ import grounded_text
 from dense import doc_text
 import relevance_guard as guard
 ROOT=Path(__file__).resolve().parent
+# Words of a question about Abkhas's own analysis or site (on normalized text: أ/إ/آ read as ا, ى as ي).
+# Without one of them, or a category's name, the model cards stay out of the evidence, so a regulation question keeps its whole budget.
+MODEL_TOPIC=re.compile(r'مجال|فرص|اولوي|مؤشر|ترتيب|توطين|(?<!\w)(?:ال)?سوق(?!\w)|منافس|شكاو|شكوي|اطلاق|الموقع|صفح[هة]|نماذج|نموذج|ابخص'
+                       r'|categor|opportunit|priorit|\brank|\bmarket|competit|complain|launch|\bsite\b|\bpages?\b|\bmodels?\b|abkhas|locali')
+def model_question(q,aliases):
+    """True when the question is about the team's results or the site, or names one of the 16 categories."""
+    q=normalize(q);return bool(MODEL_TOPIC.search(q) or (aliases and aliases.search(q)))
+def alias_pattern(rows):
+    names=sorted({normalize(a) for r in rows for a in r.get('aliases',[])},key=len,reverse=True)
+    stems=[re.escape(n[2:] if n.startswith('ال') else n) for n in names if n]
+    # Arabic names may carry و/ب/ل/لل/ال in front: "بالمحاسبة", "للموارد البشرية"
+    return re.compile(r'(?<!\w)(?:و?(?:ب|ل|ك)?(?:ال)?|لل)(?:'+'|'.join(stems)+r')(?!\w)') if stems else None
+SAUDI_WORD={'مش':'مو','ده':'هذا','دي':'هذي','كده':'كذا','كتير':'كثير','كتيرة':'كثيرة','عايز':'تبي','ازاي':'كيف','إزاي':'كيف'}
+EGYPTIAN=re.compile(r'(?<![\w])(?:'+'|'.join(SAUDI_WORD)+r')(?![\w])')
+OLD_ZATCA,NEW_ZATCA='الهيئة العامة للزكاة والدخل','هيئة الزكاة والضريبة والجمارك'
+# Hur gets the user's own idea from the site. Only these fields pass, cut short; the engine never stores them.
+PROJECT_FIELDS={'category':20,'category_name':80,'stage':40,'city':40,'capital':40,'timeline':40,'biz':60,'customers':60,'desc':500,'problem':500}
+def project_profile(raw):
+    if not isinstance(raw,dict):return {}
+    out={}
+    for key,limit in PROJECT_FIELDS.items():
+        v=raw.get(key)
+        if isinstance(v,(int,float)) and not isinstance(v,bool):v=str(v)
+        if isinstance(v,list):v='، '.join(str(x)[:limit] for x in v[:8] if isinstance(x,(str,int,float)) and str(x).strip())
+        if isinstance(v,str) and v.strip():out[key]=v.strip()[:limit]
+    return out
+def current_names(text):
+    """Old regulations name the old authority; keep the legal wording and give today's name once."""
+    if OLD_ZATCA not in text or NEW_ZATCA in text:return text
+    return text.replace(OLD_ZATCA,f'{OLD_ZATCA} (اسمها الحالي: {NEW_ZATCA})',1)
 SMALL_TALK=('salam','greeting','check_in','thanks')
 CACHED=('ch','raw','titled','ci','parent','titles','docs','docsets','df','bigrams')
 class Retriever:
@@ -110,10 +140,19 @@ class PublicAssistant:
         self.protocol=protocol
         # checker: the fact-check call; a cheaper, deterministic generator (temperature 0, no reasoning) when given.
         self.retriever=retriever;self.tokenizer=tokenizer;self.generator=generator;self.checker=checker or generator;self.routes=checker is not None;self.faq=OfficialFAQ();self.curated_search=CuratedSearch()
+        # The team's model results and the site guide (build_model_cards.py), cited like any card but marked as Abkhas estimates.
+        self.model_search=CuratedSearch(ROOT/'model_cards.json',evidence_type='abkhas_model_result',expires=False) if (ROOT/'model_cards.json').exists() else None
+        self.model_aliases=alias_pattern(self.model_search.rows) if self.model_search else None
+        self.site_search=CuratedSearch(ROOT/'site_cards.json',evidence_type='abkhas_site_requirement',expires=False) if (ROOT/'site_cards.json').exists() else None
+    def enable_dense(self,embedder):
+        """Meaning search for the retriever and both card sets, with one embedder."""
+        self.retriever.enable_dense(embedder);self.curated_search.enable_dense(embedder)
+        if self.model_search:self.model_search.enable_dense(embedder)
+        if self.site_search:self.site_search.enable_dense(embedder)
     def answer(self,request,trace=None):
         result=self._respond(request,trace)
-        # Egyptian مش slips in now and then; Saudi users say مو.
-        if isinstance(result.get('answer'),str):result['answer']=re.sub(r'(?<![\w])مش(?![\w])','مو',result['answer'])
+        # Egyptian words slip in now and then; Saudi users say مو, هذا, هذي.
+        if isinstance(result.get('answer'),str):result['answer']=current_names(EGYPTIAN.sub(lambda m:SAUDI_WORD[m.group(0)],result['answer']))
         return result
     def _respond(self,request,trace=None):
         q=request.get('query','');lang=language(q if isinstance(q,str) else '',request.get('language','auto'))
@@ -123,7 +162,8 @@ class PublicAssistant:
         state=route(q)
         if state in SMALL_TALK and self.protocol=="text":return self._chat(q,lang,state,trace)
         history=grounded_text.recent(history);asked=q
-        said=' '.join([x['content'] for x in history if x['role']=='user']+[q]) if history else None # the user's own words: amounts in them may appear in the answer
+        project=project_profile(request.get('idea_profile')) if request.get('role')=='hur' else {}
+        said=' '.join([x['content'] for x in history if x['role']=='user']+[q]+list(project.values())) if history or project else None # the user's own words: amounts in them may appear in the answer
         # One cheap call sorts the message and rewrites a follow-up; it runs whenever a separate checker is set, or a conversation needs resolving.
         if state=='retrieve' and self.protocol=='text' and (self.routes or history):
             kind,q=grounded_text.understand(self.checker,q,history)
@@ -135,6 +175,8 @@ class PublicAssistant:
             if kind=='unclear':return grounded_text.clarify_result(grounded_text.UNCLEAR[lang])
             state=route(q)
         if state!='retrieve':return fallback(state,lang)
+        name=project.get('category_name')
+        if name and normalize(name) not in normalize(q):q=f'{q} (مشروعي في مجال {name})'
         if self.protocol=="text":
             reviewed=grounded_text.reviewed_guide(q,lang)
             if reviewed is not None:
@@ -157,7 +199,7 @@ class PublicAssistant:
             if trace is not None:trace['route']='launch_evidence_unavailable'
             return fallback('clarification',lang)
         try:
-            if self.protocol=="text":return grounded_text.drop_unasked_salam(asked,self._answer_text(q,lang,first+supplemental,trace,said))
+            if self.protocol=="text":return grounded_text.drop_unasked_salam(asked,self._answer_text(q,lang,first+supplemental,trace,said,project))
             candidates=self.retriever.search(q,10)
             if trace is not None:
                 trace.update(query_variants=variants(q),retrieved=[{k:v for k,v in x.items() if k!='text'} for x in supplemental+candidates],attempts=[])
@@ -195,15 +237,24 @@ class PublicAssistant:
         try:reply=(self.generator(grounded_text.chat_messages(q,lang,state=='playful')) or '').strip()
         except Exception:reply=''
         return grounded_text.chat_result(reply) if reply else fallback(state,lang)
-    def _answer_text(self,q,lang,first,trace,said=None):
+    def hur_cards(self,q,project):
+        """Hur's own cards: the project's category result, then the site's obligation and programme cards."""
+        out=[]
+        code=f"MODEL_{project.get('category','')}"
+        if self.model_search and any(r['id']==code for r in self.model_search.rows):out.append(self.model_search.card(code))
+        if self.site_search:out+=self.site_search.search(q,3,min_score=.2)
+        return out
+    def _answer_text(self,q,lang,first,trace,said=None,project=None):
         search=getattr(self.retriever,'hybrid',self.retriever.search)
+        if project:first=first+[x for x in self.hur_cards(q,project) if x['id'] not in {y['id'] for y in first}]
         cards=[x for x in self.curated_search.search(q,3) if x['id'] not in {y['id'] for y in first}]
+        models=[x for x in self.model_search.search(q,2,min_score=.3) if x['id'] not in {y['id'] for y in first}] if self.model_search and model_question(q,self.model_aliases) else []
         candidates=search(q,20)
-        pool=first+cards+guard.filter_pool(q,candidates)
+        pool=first+cards+models+guard.filter_pool(q,candidates)
         if grounded_text.NAMES_ABKHAS.search(q):pool=[grounded_text.ABOUT_ABKHAS]+pool
         if trace is not None:trace.update(route='grounded_text',query_variants=variants(q),retrieved=[{k:v for k,v in x.items() if k!='text'} for x in pool],attempts=[])
-        ev=grounded_text.pack(self.tokenizer,q,pool,lang)
-        m=grounded_text.messages(q,ev,lang)
+        ev=grounded_text.pack(self.tokenizer,q,pool,lang,project=project)
+        m=grounded_text.messages(q,ev,lang,project=project)
         for attempt in (1,2,3):
             raw=self.generator(m)
             kind,payload=grounded_text.classify(raw,lang)
@@ -223,7 +274,9 @@ class PublicAssistant:
                 if asks:result,kind,reason=grounded_text.clarify_result(asks),'clarify','only_asks_a_question'
                 elif result['status']=='answered':
                     cited=[x for x in ev if x['id'] in {s['id'] for s in result['sources']}]
-                    reason=guard.validate_answer(q,result['answer'],cited,said) or grounded_text.verify(self.checker,q,result['answer'],cited) or 'verified'
+                    reason=(guard.validate_answer(q,result['answer'],cited,said) or grounded_text.weak_evidence_unsaid(result['answer'],cited)
+                            or grounded_text.unofficial_unsaid(result['answer'],cited)
+                            or grounded_text.verify(self.checker,q,result['answer'],cited) or 'verified')
                     if reason!='verified':result=None
                 else:result=None
             else:reason=payload

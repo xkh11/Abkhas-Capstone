@@ -195,7 +195,7 @@ def main():
     key = api_key(); assert key, 'Set OPENROUTER_API_KEY first'
     r = Retriever(); gen = make_generator(BASE, MODEL, key)
     assistant = PublicAssistant(r, ApproxTokenizer(), gen, protocol='text', checker=make_generator(BASE, MODEL, key, **CHECKER))
-    emb = Embedder(BASE, key); r.enable_dense(emb); assistant.curated_search.enable_dense(emb)
+    emb = Embedder(BASE, key); assistant.enable_dense(emb)
     path = OUT / 'results_raw.json'
     res = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
     res['model'] = MODEL

@@ -43,7 +43,7 @@ python run_assistant.py --api-base https://openrouter.ai/api/v1 --api-model qwen
 ```bash
 python -m pytest -q
 ```
-لازم يطلع `219 passed`.
+لازم يطلع `265 passed`.
 
 ---
 
@@ -146,6 +146,16 @@ async function askSaqr(query, userId, conversationId) {
 - تحت الجواب: المصادر كروابط (`title` يفتح `url`).
 - يحفظ `conversation_id` ويرسله مع السؤال اللي بعده، عشان الذاكرة تشتغل.
 - لو `status` قيمته `unavailable` أو الطلب فشل: «صار خطأ، حاول مرة ثانية».
+
+---
+
+## جديد 7 ديسمبر
+- صقر صار يعرف نتائج النماذج (ترتيب المجالات، والشكاوى، وأشهر الإطلاق) ودليل الموقع. البطاقات في `rag/model_cards.json`.
+- لو أحد غيّر مخرجات الأعضاء: `.venv\Scripts\python.exe rag\build_model_cards.py` ثم شغّلوا الاختبارات.
+- حُر (المستشار) شغال: يقرأ مجال المشروع وحقول الفكرة، ويجاوب من بطاقات النماذج وبطاقات صفحة المتطلبات (`rag/site_cards.json`). التصميم في `rag/HUR_DESIGN.md`.
+- لو أحد غيّر الالتزامات أو البرامج في `site/js/data.js`: `.venv\Scripts\python.exe rag\build_site_cards.py` ثم شغّلوا الاختبارات.
+- للباك اند: `/api/assistant` مع `role: "hur"` يمرر `context` للمحرك. مع صقر ما يمرره.
+- ورقة العرض: `.venv\Scripts\python.exe rag\acceptance\run_demo.py` والسيرفر شغال. النتيجة في `rag/acceptance/DEMO.md`.
 
 ---
 

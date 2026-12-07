@@ -10,8 +10,9 @@ from official_faq import normalize,CHECKED,MAX_AGE
 DENSE_MIN=0.55 # cosine: matching cards scored 0.57-0.80, unrelated ones at most 0.50
 
 class CuratedSearch:
-    def __init__(self,path=Path(__file__).with_name('official_faq.json'),today=date.today):
-        self.today=today; self.rows=json.loads(Path(path).read_text(encoding='utf-8')); self.docs=[]; self.parents=[]
+    def __init__(self,path=Path(__file__).with_name('official_faq.json'),today=date.today,evidence_type='curated_official_web_summary',expires=True):
+        # expires: official summaries go stale after MAX_AGE; the team's model results are rebuilt from the members' files instead
+        self.today=today; self.evidence_type=evidence_type; self.expires=expires; self.rows=json.loads(Path(path).read_text(encoding='utf-8')); self.docs=[]; self.parents=[]
         for i,r in enumerate(self.rows):
             for lang in ('ar','en'):
                 for s in [r[lang],*r['queries_'+lang]]:
@@ -24,9 +25,9 @@ class CuratedSearch:
         self.dvec=embedder.documents(['\n'.join((r['title'],r['ar'],r['en'])) for r in self.rows]);self.embedder=embedder
     def card(self,id):
         r=next(r for r in self.rows if r['id']==id)
-        return dict(id=r['id'],text=r['ar']+chr(10)+r['en'],title=r['title'],url=r['url'],authority=r['authority'],checked_on=r.get('checked_on',CHECKED.isoformat()),evidence_type='curated_official_web_summary')
+        return dict(id=r['id'],text=r['ar']+chr(10)+r['en'],title=r['title'],url=r['url'],authority=r['authority'],checked_on=r.get('checked_on',CHECKED.isoformat()),evidence_type=self.evidence_type)
     def search(self,q,k=2,min_score=.18,dense_min=DENSE_MIN):
-        if not CHECKED<=self.today()<=CHECKED+MAX_AGE:return []
+        if self.expires and not CHECKED<=self.today()<=CHECKED+MAX_AGE:return []
         raw=q;q=normalize(q)
         if not q:return []
         scores=sum((m@v.transform([q]).T).toarray().ravel() for v,m in zip(self.vec,self.mat))/2
@@ -39,5 +40,5 @@ class CuratedSearch:
         out=[]
         for i in np.argsort(-(dense+pooled),kind='stable')[:k]:
             if not keep[i]:continue
-            r=self.rows[i];out.append(dict(id=r['id'],text=r['ar']+'\n'+r['en'],title=r['title'],url=r['url'],authority=r['authority'],checked_on=r.get('checked_on',CHECKED.isoformat()),evidence_type='curated_official_web_summary',score=float(pooled[i]),dense=float(dense[i])))
+            r=self.rows[i];out.append(dict(id=r['id'],text=r['ar']+'\n'+r['en'],title=r['title'],url=r['url'],authority=r['authority'],checked_on=r.get('checked_on',CHECKED.isoformat()),evidence_type=self.evidence_type,score=float(pooled[i]),dense=float(dense[i])))
         return out

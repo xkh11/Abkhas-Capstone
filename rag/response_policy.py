@@ -33,7 +33,7 @@ MESSAGES = {
 'platform_support': ('If the account or platform issue persists, contact Abkhas support through its approved channel when available. Do not share passwords or login credentials.', []),
 }}
 # Narrow explicit patterns, not a general scope classifier. Uncertain requests go to retrieval.
-BUSINESS = re.compile(r'مشروع|شرك[ةه]|مستثمر|استثمار|منتج|منص[ةه]|تطبيق|مطعم|عملا[ءئ]|تجاري|تمويل|سوق|برمج|تقني|توطين|تسويق|تكلف[ةه]|توظيف|موظف|بيانات|فاتور|ضريب|ترخيص|استضاف|business|startup|company|invest|saas|b2b|product|restaurant|customer|market|fund|software|tech|platform|app\b|data|compliance|tax|cost|licen|hire',re.I)
+BUSINESS = re.compile(r'مشروع|شرك[ةه]|مستثمر|استثمار|منتج|منص[ةه]|تطبيق|مطعم|عملا[ءئ]|تجاري|تمويل|سوق|برمج|تقني|توطين|تسويق|تكلف[ةه]|توظيف|موظف|بيانات|فاتور|ضريب|ترخيص|استضاف|مجال|فرص|[أا]ولوي|business|startup|company|invest|saas|b2b|product|restaurant|customer|market|fund|software|tech|platform|app\b|data|compliance|tax|cost|licen|hire|categor|opportunit|priorit',re.I)
 REGULATORY = re.compile(r'نظام|لائح[ةه]|ضريب|زكا[ةه]|تسجيل|سجل|ترخيص|رخص[ةه]|عقوب|غرام|مخالف|شروط|متطلب|وزار[ةه]|هيئ[ةه]|كفال[ةه]|اعتراض|تظلم|استئناف|شكو[ىي]|'
                         r'vat|zakat|regist|regulat|\blaw|penalt|requirement|ministry|authority|threshold|kafalah|objection|appeal|complaint',re.I)
 OFF = re.compile(r'طبخ[ةه]?|وصف[ةه] طبخ|كيف (?:اطبخ|أطبخ|اسوي كبس[ةه]|أسوي كبس[ةه])|مقادير الكيك|نتيج[ةه] المبارا[ةه]|توقعات الطقس|cook|recipe|bake a cake|football score|weather forecast',re.I)

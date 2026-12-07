@@ -1,0 +1,334 @@
+[
+ {
+  "id": "SITE_OBLIGATIONS",
+  "domain": "abkhas_site",
+  "authority": "أبخص (تجميع من جهات متعددة)",
+  "url": "requirements.html",
+  "title": "خطوات تأسيس منتج تقني في السعودية (صفحة المتطلبات في أبخص)",
+  "ar": "هذه بيانات صفحة المتطلبات في موقع أبخص، جمعها الفريق من مصادر عامة. الخطوات بالترتيب:\n- الخطوة 1: إصدار السجل التجاري. الجهة: وزارة التجارة — المركز السعودي للأعمال (business.sa). الرسوم: 200 ريال/سنة للمؤسسة الفردية (مصادر غير رسمية). المدة: فوري إلكترونياً (مصادر غير رسمية). متى: قبل أي نشاط.\n- الخطوة 2: اشتراك الغرفة التجارية. الجهة: الغرفة التجارية. الرسوم: معفى أول 3 سنوات للسجل الجديد؛ السنة 4 و5 مخفضة: 500 ريال للمؤسسة، 200 للشركة (رأس مال أقل من 375 ألف و5 موظفين أو أقل). المدة: غير محدد. متى: مع السجل.\n- الخطوة 3: فتح ملف المنشأة في قوى والتأمينات. الجهة: قوى + GOSI. الرسوم: اشتراكات شهرية على الرواتب. المدة: يتطلب تحقق. متى: عند أول موظف. (مصدره غير رسمي، يحتاج تحقق من الجهة)\n- الخطوة 4: التسجيل في ضريبة القيمة المضافة. الجهة: هيئة الزكاة والضريبة والجمارك. الرسوم: لا رسوم تسجيل؛ الضريبة 15%؛ غرامة التأخر 10,000 ريال. المدة: خلال 30 يوم من بلوغ الحد. متى: إلزامي إذا الإيرادات فوق 375,000 ريال، واختياري بين 187,500 و375,000.\n- الخطوة 5: التسجيل في السجل الوطني لجهات التحكم. الجهة: سدايا — dgp.sdaia.gov.sa. الرسوم: يتطلب تحقق. المدة: يتطلب تحقق. متى: إذا النشاط الرئيسي معالجة بيانات شخصية أو فيه بيانات حساسة. (مصدره غير رسمي، يحتاج تحقق من الجهة)\n- الخطوة 6: استضافة البيانات عند مزود مسجل. الجهة: هيئة الاتصالات والفضاء والتقنية (قائمة المزودين المسجلين). الرسوم: حسب المزود. المدة: غير محدد. متى: قبل الإطلاق. (مصدره غير رسمي، يحتاج تحقق من الجهة)\n- الخطوة 7: تسجيل العلامة التجارية. الجهة: الهيئة السعودية للملكية الفكرية. الرسوم: 1,000 ريال لطلب التسجيل، و5,000 ريال للتسجيل وإصدار الشهادة. المدة: يتطلب تحقق. متى: قبل الإطلاق التسويقي. (مصدره غير رسمي، يحتاج تحقق من الجهة)\n- الخطوة 8: التسجيل كمورد في منصة اعتماد. الجهة: وزارة المالية — اعتماد. الرسوم: يتطلب تحقق. المدة: يتطلب تحقق. متى: إذا بتبيعون لجهات حكومية.\n- الخطوة 9: شهادة المحتوى المحلي. الجهة: هيئة المحتوى المحلي + مكتب مراجعة مؤهل. الرسوم: أتعاب مكتب المراجعة. المدة: يتطلب تحقق. متى: للاستفادة من تفضيل المحتوى المحلي. (مصدره غير رسمي، يحتاج تحقق من الجهة)\n- الخطوة 10: ترخيص وزارة الاستثمار. الجهة: MISA. الرسوم: يتطلب تحقق. المدة: يتطلب تحقق. متى: فقط إذا فيه شريك أجنبي.",
+  "en": "This is the Abkhas requirements page data, gathered by the team from public sources. The steps in order:\n- Step 1: Commercial Registration. Authority: Ministry of Commerce – Saudi Business Center. Fees: SAR 200/year for a sole proprietorship (unofficial sources). Time: Instant online (unofficial sources). When: Before any activity.\n- Step 2: Chamber of Commerce membership. Authority: Chamber of Commerce. Fees: Exempt for the first 3 years; years 4–5 reduced: SAR 500 (establishment), SAR 200 (company) for capital under SAR 375K and ≤5 employees. Time: not stated. When: With the registration.\n- Step 3: Open establishment file in Qiwa and GOSI. Authority: Qiwa + GOSI. Fees: Monthly contributions on salaries. Time: Needs verification. When: With the first employee. (unofficial source; check with the authority)\n- Step 4: VAT registration. Authority: Zakat, Tax and Customs Authority (ZATCA). Fees: No registration fee; VAT 15%; late penalty SAR 10,000. Time: Within 30 days of reaching the threshold. When: Mandatory above SAR 375,000 revenue; optional between SAR 187,500 and 375,000.\n- Step 5: National Register of Data Controllers. Authority: SDAIA – dgp.sdaia.gov.sa. Fees: Needs verification. Time: Needs verification. When: If the core activity processes personal or sensitive data. (unofficial source; check with the authority)\n- Step 6: Host data with a registered provider. Authority: CST (list of registered providers). Fees: Depends on the provider. Time: not stated. When: Before launch. (unofficial source; check with the authority)\n- Step 7: Trademark registration. Authority: Saudi Authority for Intellectual Property. Fees: SAR 1,000 application, SAR 5,000 registration and certificate. Time: Needs verification. When: Before marketing launch. (unofficial source; check with the authority)\n- Step 8: Register as a supplier on Etimad. Authority: Ministry of Finance – Etimad. Fees: Needs verification. Time: Needs verification. When: If selling to government entities.\n- Step 9: Local content certificate. Authority: Local Content Authority + qualified audit firm. Fees: Audit firm fees. Time: Needs verification. When: To benefit from local content preference. (unofficial source; check with the authority)\n- Step 10: MISA investment license. Authority: MISA. Fees: Needs verification. Time: Needs verification. When: Only if there is a foreign partner.",
+  "queries_ar": [
+   "وش الالتزامات اللي علي عشان أطلق مشروعي",
+   "وش خطوات تأسيس شركة تقنية",
+   "كم تكلفة التراخيص والتسجيل",
+   "وش أسوي قبل الإطلاق"
+  ],
+  "queries_en": [
+   "what obligations do I have before launch",
+   "steps to set up a tech company in Saudi Arabia",
+   "how much do licences and registration cost"
+  ],
+  "checked_on": "2026-12-07",
+  "evidence_type": "abkhas_site_requirement"
+ },
+ {
+  "id": "SITE_PROGRAMS",
+  "domain": "abkhas_site",
+  "authority": "أبخص (تجميع من جهات متعددة)",
+  "url": "roadmap.html",
+  "title": "برامج الدعم في موقع أبخص",
+  "ar": "هذه بيانات صفحة المتطلبات في موقع أبخص، جمعها الفريق من مصادر عامة. برامج الدعم:\n- استرداد (منشآت): إعادة رسوم حكومية مدفوعة؛ أول دفعات صُرفت بنسبة 80%؛ تشمل 10 رسوم. لمن: منشأة بدأت نشاطها بين 2024 و2026. الموعد: التسجيل ينتهي نهاية 2026، والصرف حتى 2028.\n- برنامج ضمان التمويل (كفالة) (بنك المنشآت الصغيرة والمتوسطة): ضمان لجهة التمويل يصل 80% للمنتج العادي، و90% لستة قطاعات محددة. الحد 2.5 مليون للمتناهية الصغر، و5 مليون للصغيرة، و15 مليون للمتوسطة. لمن: منشأة متناهية الصغر/صغيرة/متوسطة (حسب عدد الموظفين والإيرادات). الموعد: مستمر. (مصدره غير رسمي، يحتاج تحقق من الجهة)\n- دعم التوظيف (صندوق تنمية الموارد البشرية (هدف)): يتحمل لين 50% من الراتب الشهري للموظف السعودي، وبحد أقصى 3,000 ريال بالشهر. لمن: موظف سعودي جديد؛ الحد الأدنى للأجر المدعوم 4,000 ريال، ويرتفع لـ 5,000 في 25 أبريل 2027، ولـ 6,000 في 25 أبريل 2028. الموعد: مستمر. (مصدره غير رسمي، يحتاج تحقق من الجهة)\n- بادر (حاضنات ومسرعات الأعمال): احتضان أو تسريع: مكاتب وخدمات إدارية ومالية وقانونية. لمن: رواد أعمال تقنيون؛ سجل تجاري ساري أو الاستعداد لإصداره بعد القبول. الموعد: دفعات دورية. (مصدره غير رسمي، يحتاج تحقق من الجهة)\n- SVC عبر الصناديق (الشركة السعودية للاستثمار الجريء): استثمار غير مباشر عبر صناديق، منها صندوق SEEDRA الثاني (يستهدف SaaS). لمن: شركة تقنية عالية النمو في مرحلة مبكرة. الموعد: مستمر. (مصدره غير رسمي، يحتاج تحقق من الجهة)",
+  "en": "This is the Abkhas requirements page data, gathered by the team from public sources. Support programmes:\n- Estrdad (fee refund) (Monsha’at): Refund of paid government fees; first payouts at 80%; covers 10 fees. Who: Establishments that started between 2024 and 2026. Deadline: Registration ends end of 2026; payouts until 2028.\n- Kafalah financing guarantee (SME Bank): Guarantee to the lender up to 80% (90% for six sectors). Limit SAR 2.5M micro, 5M small, 15M medium. Who: Micro, small or medium establishment. Deadline: Ongoing. (unofficial source; check with the authority)\n- Employment support (HRDF) (Human Resources Development Fund (HRDF)): Covers up to 50% of a new Saudi employee’s monthly salary, max SAR 3,000/month. Who: New Saudi employee; minimum supported wage SAR 4,000 (5,000 from Apr 2027, 6,000 from Apr 2028). Deadline: Ongoing. (unofficial source; check with the authority)\n- Badir (Business incubators and accelerators): Incubation or acceleration: offices, admin, finance and legal services. Who: Tech founders; valid CR or ready to issue one after acceptance. Deadline: Periodic cohorts. (unofficial source; check with the authority)\n- SVC via funds (Saudi Venture Capital Company): Indirect investment through funds, including SEEDRA Fund II (targets SaaS). Who: High-growth early-stage tech company. Deadline: Ongoing. (unofficial source; check with the authority)",
+  "queries_ar": [
+   "وش برامج الدعم المناسبة لمشروعي",
+   "وش الدعم المتاح للشركات الناشئة",
+   "فيه تمويل أو احتضان"
+  ],
+  "queries_en": [
+   "which support programmes fit my startup",
+   "is there funding or incubation"
+  ],
+  "checked_on": "2026-12-07",
+  "evidence_type": "abkhas_site_requirement"
+ },
+ {
+  "id": "SITE_STEP_1",
+  "domain": "abkhas_site",
+  "authority": "وزارة التجارة — المركز السعودي للأعمال (business.sa)",
+  "url": "https://mc.gov.sa/ar/mediacenter/News/Pages/03-04-25-01.aspx",
+  "title": "إصدار السجل التجاري (صفحة المتطلبات في أبخص)",
+  "ar": "هذه بيانات صفحة المتطلبات في موقع أبخص، جمعها الفريق من مصادر عامة.\nالخطوة 1: إصدار السجل التجاري. الجهة: وزارة التجارة — المركز السعودي للأعمال (business.sa). الرسوم: 200 ريال/سنة للمؤسسة الفردية (مصادر غير رسمية). المدة: فوري إلكترونياً (مصادر غير رسمية). متى: قبل أي نشاط.",
+  "en": "This is the Abkhas requirements page data, gathered by the team from public sources.\nStep 1: Commercial Registration. Authority: Ministry of Commerce – Saudi Business Center. Fees: SAR 200/year for a sole proprietorship (unofficial sources). Time: Instant online (unofficial sources). When: Before any activity.",
+  "queries_ar": [
+   "إصدار السجل التجاري",
+   "كم رسوم إصدار السجل التجاري",
+   "متى أحتاج إصدار السجل التجاري"
+  ],
+  "queries_en": [
+   "Commercial Registration",
+   "Commercial Registration fees"
+  ],
+  "checked_on": "2026-12-07",
+  "evidence_type": "abkhas_site_requirement"
+ },
+ {
+  "id": "SITE_STEP_2",
+  "domain": "abkhas_site",
+  "authority": "الغرفة التجارية",
+  "url": "https://mc.gov.sa/ar/mediacenter/News/Pages/21-08-21-02.aspx",
+  "title": "اشتراك الغرفة التجارية (صفحة المتطلبات في أبخص)",
+  "ar": "هذه بيانات صفحة المتطلبات في موقع أبخص، جمعها الفريق من مصادر عامة.\nالخطوة 2: اشتراك الغرفة التجارية. الجهة: الغرفة التجارية. الرسوم: معفى أول 3 سنوات للسجل الجديد؛ السنة 4 و5 مخفضة: 500 ريال للمؤسسة، 200 للشركة (رأس مال أقل من 375 ألف و5 موظفين أو أقل). المدة: غير محدد. متى: مع السجل.",
+  "en": "This is the Abkhas requirements page data, gathered by the team from public sources.\nStep 2: Chamber of Commerce membership. Authority: Chamber of Commerce. Fees: Exempt for the first 3 years; years 4–5 reduced: SAR 500 (establishment), SAR 200 (company) for capital under SAR 375K and ≤5 employees. Time: not stated. When: With the registration.",
+  "queries_ar": [
+   "اشتراك الغرفة التجارية",
+   "كم رسوم اشتراك الغرفة التجارية",
+   "متى أحتاج اشتراك الغرفة التجارية"
+  ],
+  "queries_en": [
+   "Chamber of Commerce membership",
+   "Chamber of Commerce membership fees"
+  ],
+  "checked_on": "2026-12-07",
+  "evidence_type": "abkhas_site_requirement"
+ },
+ {
+  "id": "SITE_STEP_3",
+  "domain": "abkhas_site",
+  "authority": "قوى + GOSI",
+  "url": "https://payspace.com/blog/saudi-arabia-gosi-contribution-rates-increase-1-july-2026-new-employee-employer-rates",
+  "title": "فتح ملف المنشأة في قوى والتأمينات (صفحة المتطلبات في أبخص)",
+  "ar": "هذه بيانات صفحة المتطلبات في موقع أبخص، جمعها الفريق من مصادر عامة.\nالخطوة 3: فتح ملف المنشأة في قوى والتأمينات. الجهة: قوى + GOSI. الرسوم: اشتراكات شهرية على الرواتب. المدة: يتطلب تحقق. متى: عند أول موظف. (مصدره غير رسمي، يحتاج تحقق من الجهة)",
+  "en": "This is the Abkhas requirements page data, gathered by the team from public sources.\nStep 3: Open establishment file in Qiwa and GOSI. Authority: Qiwa + GOSI. Fees: Monthly contributions on salaries. Time: Needs verification. When: With the first employee. (unofficial source; check with the authority)",
+  "queries_ar": [
+   "فتح ملف المنشأة في قوى والتأمينات",
+   "كم رسوم فتح ملف المنشأة في قوى والتأمينات",
+   "متى أحتاج فتح ملف المنشأة في قوى والتأمينات"
+  ],
+  "queries_en": [
+   "Open establishment file in Qiwa and GOSI",
+   "Open establishment file in Qiwa and GOSI fees"
+  ],
+  "checked_on": "2026-12-07",
+  "evidence_type": "abkhas_site_requirement"
+ },
+ {
+  "id": "SITE_STEP_4",
+  "domain": "abkhas_site",
+  "authority": "هيئة الزكاة والضريبة والجمارك",
+  "url": "https://zatca.gov.sa/en/HelpCenter/FAQs/Pages/FAQ_024.aspx",
+  "title": "التسجيل في ضريبة القيمة المضافة (صفحة المتطلبات في أبخص)",
+  "ar": "هذه بيانات صفحة المتطلبات في موقع أبخص، جمعها الفريق من مصادر عامة.\nالخطوة 4: التسجيل في ضريبة القيمة المضافة. الجهة: هيئة الزكاة والضريبة والجمارك. الرسوم: لا رسوم تسجيل؛ الضريبة 15%؛ غرامة التأخر 10,000 ريال. المدة: خلال 30 يوم من بلوغ الحد. متى: إلزامي إذا الإيرادات فوق 375,000 ريال، واختياري بين 187,500 و375,000.",
+  "en": "This is the Abkhas requirements page data, gathered by the team from public sources.\nStep 4: VAT registration. Authority: Zakat, Tax and Customs Authority (ZATCA). Fees: No registration fee; VAT 15%; late penalty SAR 10,000. Time: Within 30 days of reaching the threshold. When: Mandatory above SAR 375,000 revenue; optional between SAR 187,500 and 375,000.",
+  "queries_ar": [
+   "التسجيل في ضريبة القيمة المضافة",
+   "كم رسوم التسجيل في ضريبة القيمة المضافة",
+   "متى أحتاج التسجيل في ضريبة القيمة المضافة"
+  ],
+  "queries_en": [
+   "VAT registration",
+   "VAT registration fees"
+  ],
+  "checked_on": "2026-12-07",
+  "evidence_type": "abkhas_site_requirement"
+ },
+ {
+  "id": "SITE_STEP_5",
+  "domain": "abkhas_site",
+  "authority": "سدايا — dgp.sdaia.gov.sa",
+  "url": "https://slaati.com/2024/12/02/p2587596.html",
+  "title": "التسجيل في السجل الوطني لجهات التحكم (صفحة المتطلبات في أبخص)",
+  "ar": "هذه بيانات صفحة المتطلبات في موقع أبخص، جمعها الفريق من مصادر عامة.\nالخطوة 5: التسجيل في السجل الوطني لجهات التحكم. الجهة: سدايا — dgp.sdaia.gov.sa. الرسوم: يتطلب تحقق. المدة: يتطلب تحقق. متى: إذا النشاط الرئيسي معالجة بيانات شخصية أو فيه بيانات حساسة. (مصدره غير رسمي، يحتاج تحقق من الجهة)",
+  "en": "This is the Abkhas requirements page data, gathered by the team from public sources.\nStep 5: National Register of Data Controllers. Authority: SDAIA – dgp.sdaia.gov.sa. Fees: Needs verification. Time: Needs verification. When: If the core activity processes personal or sensitive data. (unofficial source; check with the authority)",
+  "queries_ar": [
+   "التسجيل في السجل الوطني لجهات التحكم",
+   "كم رسوم التسجيل في السجل الوطني لجهات التحكم",
+   "متى أحتاج التسجيل في السجل الوطني لجهات التحكم"
+  ],
+  "queries_en": [
+   "National Register of Data Controllers",
+   "National Register of Data Controllers fees"
+  ],
+  "checked_on": "2026-12-07",
+  "evidence_type": "abkhas_site_requirement"
+ },
+ {
+  "id": "SITE_STEP_6",
+  "domain": "abkhas_site",
+  "authority": "هيئة الاتصالات والفضاء والتقنية (قائمة المزودين المسجلين)",
+  "url": "requirements.html",
+  "title": "استضافة البيانات عند مزود مسجل (صفحة المتطلبات في أبخص)",
+  "ar": "هذه بيانات صفحة المتطلبات في موقع أبخص، جمعها الفريق من مصادر عامة.\nالخطوة 6: استضافة البيانات عند مزود مسجل. الجهة: هيئة الاتصالات والفضاء والتقنية (قائمة المزودين المسجلين). الرسوم: حسب المزود. المدة: غير محدد. متى: قبل الإطلاق. (مصدره غير رسمي، يحتاج تحقق من الجهة)",
+  "en": "This is the Abkhas requirements page data, gathered by the team from public sources.\nStep 6: Host data with a registered provider. Authority: CST (list of registered providers). Fees: Depends on the provider. Time: not stated. When: Before launch. (unofficial source; check with the authority)",
+  "queries_ar": [
+   "استضافة البيانات عند مزود مسجل",
+   "كم رسوم استضافة البيانات عند مزود مسجل",
+   "متى أحتاج استضافة البيانات عند مزود مسجل"
+  ],
+  "queries_en": [
+   "Host data with a registered provider",
+   "Host data with a registered provider fees"
+  ],
+  "checked_on": "2026-12-07",
+  "evidence_type": "abkhas_site_requirement"
+ },
+ {
+  "id": "SITE_STEP_7",
+  "domain": "abkhas_site",
+  "authority": "الهيئة السعودية للملكية الفكرية",
+  "url": "https://www.wafeq.com/ar-eg/%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84/%D9%84%D8%A3%D8%B5%D8%AD%D8%A7%D8%A8-%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84/%D9%83%D9%8A%D9%81%D9%8A%D8%A9-%D8%AA%D8%B3%D8%AC%D9%8A%D9%84-%D8%B9%D9%84%D8%A7%D9%85%D8%A9-%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9",
+  "title": "تسجيل العلامة التجارية (صفحة المتطلبات في أبخص)",
+  "ar": "هذه بيانات صفحة المتطلبات في موقع أبخص، جمعها الفريق من مصادر عامة.\nالخطوة 7: تسجيل العلامة التجارية. الجهة: الهيئة السعودية للملكية الفكرية. الرسوم: 1,000 ريال لطلب التسجيل، و5,000 ريال للتسجيل وإصدار الشهادة. المدة: يتطلب تحقق. متى: قبل الإطلاق التسويقي. (مصدره غير رسمي، يحتاج تحقق من الجهة)",
+  "en": "This is the Abkhas requirements page data, gathered by the team from public sources.\nStep 7: Trademark registration. Authority: Saudi Authority for Intellectual Property. Fees: SAR 1,000 application, SAR 5,000 registration and certificate. Time: Needs verification. When: Before marketing launch. (unofficial source; check with the authority)",
+  "queries_ar": [
+   "تسجيل العلامة التجارية",
+   "كم رسوم تسجيل العلامة التجارية",
+   "متى أحتاج تسجيل العلامة التجارية"
+  ],
+  "queries_en": [
+   "Trademark registration",
+   "Trademark registration fees"
+  ],
+  "checked_on": "2026-12-07",
+  "evidence_type": "abkhas_site_requirement"
+ },
+ {
+  "id": "SITE_STEP_8",
+  "domain": "abkhas_site",
+  "authority": "وزارة المالية — اعتماد",
+  "url": "https://www.moh.gov.sa/eServices/Documents/Supplier.pdf",
+  "title": "التسجيل كمورد في منصة اعتماد (صفحة المتطلبات في أبخص)",
+  "ar": "هذه بيانات صفحة المتطلبات في موقع أبخص، جمعها الفريق من مصادر عامة.\nالخطوة 8: التسجيل كمورد في منصة اعتماد. الجهة: وزارة المالية — اعتماد. الرسوم: يتطلب تحقق. المدة: يتطلب تحقق. متى: إذا بتبيعون لجهات حكومية.",
+  "en": "This is the Abkhas requirements page data, gathered by the team from public sources.\nStep 8: Register as a supplier on Etimad. Authority: Ministry of Finance – Etimad. Fees: Needs verification. Time: Needs verification. When: If selling to government entities.",
+  "queries_ar": [
+   "التسجيل كمورد في منصة اعتماد",
+   "كم رسوم التسجيل كمورد في منصة اعتماد",
+   "متى أحتاج التسجيل كمورد في منصة اعتماد"
+  ],
+  "queries_en": [
+   "Register as a supplier on Etimad",
+   "Register as a supplier on Etimad fees"
+  ],
+  "checked_on": "2026-12-07",
+  "evidence_type": "abkhas_site_requirement"
+ },
+ {
+  "id": "SITE_STEP_9",
+  "domain": "abkhas_site",
+  "authority": "هيئة المحتوى المحلي + مكتب مراجعة مؤهل",
+  "url": "https://www.al-madina.com/article/999159/محليات/التوسع-في-تطبيق-اشتراط-نسب-حد-أدنى-للمحتوى-المحلي",
+  "title": "شهادة المحتوى المحلي (صفحة المتطلبات في أبخص)",
+  "ar": "هذه بيانات صفحة المتطلبات في موقع أبخص، جمعها الفريق من مصادر عامة.\nالخطوة 9: شهادة المحتوى المحلي. الجهة: هيئة المحتوى المحلي + مكتب مراجعة مؤهل. الرسوم: أتعاب مكتب المراجعة. المدة: يتطلب تحقق. متى: للاستفادة من تفضيل المحتوى المحلي. (مصدره غير رسمي، يحتاج تحقق من الجهة)",
+  "en": "This is the Abkhas requirements page data, gathered by the team from public sources.\nStep 9: Local content certificate. Authority: Local Content Authority + qualified audit firm. Fees: Audit firm fees. Time: Needs verification. When: To benefit from local content preference. (unofficial source; check with the authority)",
+  "queries_ar": [
+   "شهادة المحتوى المحلي",
+   "كم رسوم شهادة المحتوى المحلي",
+   "متى أحتاج شهادة المحتوى المحلي"
+  ],
+  "queries_en": [
+   "Local content certificate",
+   "Local content certificate fees"
+  ],
+  "checked_on": "2026-12-07",
+  "evidence_type": "abkhas_site_requirement"
+ },
+ {
+  "id": "SITE_STEP_10",
+  "domain": "abkhas_site",
+  "authority": "MISA",
+  "url": "https://misa.gov.sa/app/uploads/2026/11/Investor_Guide_13_04_AR.pdf",
+  "title": "ترخيص وزارة الاستثمار (صفحة المتطلبات في أبخص)",
+  "ar": "هذه بيانات صفحة المتطلبات في موقع أبخص، جمعها الفريق من مصادر عامة.\nالخطوة 10: ترخيص وزارة الاستثمار. الجهة: MISA. الرسوم: يتطلب تحقق. المدة: يتطلب تحقق. متى: فقط إذا فيه شريك أجنبي.",
+  "en": "This is the Abkhas requirements page data, gathered by the team from public sources.\nStep 10: MISA investment license. Authority: MISA. Fees: Needs verification. Time: Needs verification. When: Only if there is a foreign partner.",
+  "queries_ar": [
+   "ترخيص وزارة الاستثمار",
+   "كم رسوم ترخيص وزارة الاستثمار",
+   "متى أحتاج ترخيص وزارة الاستثمار"
+  ],
+  "queries_en": [
+   "MISA investment license",
+   "MISA investment license fees"
+  ],
+  "checked_on": "2026-12-07",
+  "evidence_type": "abkhas_site_requirement"
+ },
+ {
+  "id": "SITE_PROGRAM_1",
+  "domain": "abkhas_site",
+  "authority": "منشآت",
+  "url": "https://www.monshaat.gov.sa/sites/default/files/2026-02/%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D9%8A%20%D9%84%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9%20_%D8%A7%D8%B3%D8%AA%D8%B1%D8%AF%D8%A7%D8%AF%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB.pdf",
+  "title": "استرداد (برامج الدعم في أبخص)",
+  "ar": "هذه بيانات صفحة المتطلبات في موقع أبخص، جمعها الفريق من مصادر عامة.\nاسترداد (منشآت): إعادة رسوم حكومية مدفوعة؛ أول دفعات صُرفت بنسبة 80%؛ تشمل 10 رسوم. لمن: منشأة بدأت نشاطها بين 2024 و2026. الموعد: التسجيل ينتهي نهاية 2026، والصرف حتى 2028.",
+  "en": "This is the Abkhas requirements page data, gathered by the team from public sources.\nEstrdad (fee refund) (Monsha’at): Refund of paid government fees; first payouts at 80%; covers 10 fees. Who: Establishments that started between 2024 and 2026. Deadline: Registration ends end of 2026; payouts until 2028.",
+  "queries_ar": [
+   "استرداد",
+   "وش يقدم استرداد"
+  ],
+  "queries_en": [
+   "Estrdad (fee refund)"
+  ],
+  "checked_on": "2026-12-07",
+  "evidence_type": "abkhas_site_requirement"
+ },
+ {
+  "id": "SITE_PROGRAM_2",
+  "domain": "abkhas_site",
+  "authority": "بنك المنشآت الصغيرة والمتوسطة",
+  "url": "https://www.qoyod.com/blog/business-management/برنامج-كفالة/",
+  "title": "برنامج ضمان التمويل (كفالة) (برامج الدعم في أبخص)",
+  "ar": "هذه بيانات صفحة المتطلبات في موقع أبخص، جمعها الفريق من مصادر عامة.\nبرنامج ضمان التمويل (كفالة) (بنك المنشآت الصغيرة والمتوسطة): ضمان لجهة التمويل يصل 80% للمنتج العادي، و90% لستة قطاعات محددة. الحد 2.5 مليون للمتناهية الصغر، و5 مليون للصغيرة، و15 مليون للمتوسطة. لمن: منشأة متناهية الصغر/صغيرة/متوسطة (حسب عدد الموظفين والإيرادات). الموعد: مستمر. (مصدره غير رسمي، يحتاج تحقق من الجهة)",
+  "en": "This is the Abkhas requirements page data, gathered by the team from public sources.\nKafalah financing guarantee (SME Bank): Guarantee to the lender up to 80% (90% for six sectors). Limit SAR 2.5M micro, 5M small, 15M medium. Who: Micro, small or medium establishment. Deadline: Ongoing. (unofficial source; check with the authority)",
+  "queries_ar": [
+   "برنامج ضمان التمويل (كفالة)",
+   "وش يقدم برنامج ضمان التمويل (كفالة)"
+  ],
+  "queries_en": [
+   "Kafalah financing guarantee"
+  ],
+  "checked_on": "2026-12-07",
+  "evidence_type": "abkhas_site_requirement"
+ },
+ {
+  "id": "SITE_PROGRAM_3",
+  "domain": "abkhas_site",
+  "authority": "صندوق تنمية الموارد البشرية (هدف)",
+  "url": "https://okaz.com.sa/economy/na/2273024",
+  "title": "دعم التوظيف (برامج الدعم في أبخص)",
+  "ar": "هذه بيانات صفحة المتطلبات في موقع أبخص، جمعها الفريق من مصادر عامة.\nدعم التوظيف (صندوق تنمية الموارد البشرية (هدف)): يتحمل لين 50% من الراتب الشهري للموظف السعودي، وبحد أقصى 3,000 ريال بالشهر. لمن: موظف سعودي جديد؛ الحد الأدنى للأجر المدعوم 4,000 ريال، ويرتفع لـ 5,000 في 25 أبريل 2027، ولـ 6,000 في 25 أبريل 2028. الموعد: مستمر. (مصدره غير رسمي، يحتاج تحقق من الجهة)",
+  "en": "This is the Abkhas requirements page data, gathered by the team from public sources.\nEmployment support (HRDF) (Human Resources Development Fund (HRDF)): Covers up to 50% of a new Saudi employee’s monthly salary, max SAR 3,000/month. Who: New Saudi employee; minimum supported wage SAR 4,000 (5,000 from Apr 2027, 6,000 from Apr 2028). Deadline: Ongoing. (unofficial source; check with the authority)",
+  "queries_ar": [
+   "دعم التوظيف",
+   "وش يقدم دعم التوظيف"
+  ],
+  "queries_en": [
+   "Employment support (HRDF)"
+  ],
+  "checked_on": "2026-12-07",
+  "evidence_type": "abkhas_site_requirement"
+ },
+ {
+  "id": "SITE_PROGRAM_4",
+  "domain": "abkhas_site",
+  "authority": "حاضنات ومسرعات الأعمال",
+  "url": "https://www.genglobal.org/snap/badir-technology-incubator-program",
+  "title": "بادر (برامج الدعم في أبخص)",
+  "ar": "هذه بيانات صفحة المتطلبات في موقع أبخص، جمعها الفريق من مصادر عامة.\nبادر (حاضنات ومسرعات الأعمال): احتضان أو تسريع: مكاتب وخدمات إدارية ومالية وقانونية. لمن: رواد أعمال تقنيون؛ سجل تجاري ساري أو الاستعداد لإصداره بعد القبول. الموعد: دفعات دورية. (مصدره غير رسمي، يحتاج تحقق من الجهة)",
+  "en": "This is the Abkhas requirements page data, gathered by the team from public sources.\nBadir (Business incubators and accelerators): Incubation or acceleration: offices, admin, finance and legal services. Who: Tech founders; valid CR or ready to issue one after acceptance. Deadline: Periodic cohorts. (unofficial source; check with the authority)",
+  "queries_ar": [
+   "بادر",
+   "وش يقدم بادر"
+  ],
+  "queries_en": [
+   "Badir"
+  ],
+  "checked_on": "2026-12-07",
+  "evidence_type": "abkhas_site_requirement"
+ },
+ {
+  "id": "SITE_PROGRAM_5",
+  "domain": "abkhas_site",
+  "authority": "الشركة السعودية للاستثمار الجريء",
+  "url": "https://www.wamda.com/en/2026/07/svc-invests-seedra-ventures-fund-ii-saudi-tech-startups",
+  "title": "SVC عبر الصناديق (برامج الدعم في أبخص)",
+  "ar": "هذه بيانات صفحة المتطلبات في موقع أبخص، جمعها الفريق من مصادر عامة.\nSVC عبر الصناديق (الشركة السعودية للاستثمار الجريء): استثمار غير مباشر عبر صناديق، منها صندوق SEEDRA الثاني (يستهدف SaaS). لمن: شركة تقنية عالية النمو في مرحلة مبكرة. الموعد: مستمر. (مصدره غير رسمي، يحتاج تحقق من الجهة)",
+  "en": "This is the Abkhas requirements page data, gathered by the team from public sources.\nSVC via funds (Saudi Venture Capital Company): Indirect investment through funds, including SEEDRA Fund II (targets SaaS). Who: High-growth early-stage tech company. Deadline: Ongoing. (unofficial source; check with the authority)",
+  "queries_ar": [
+   "SVC عبر الصناديق",
+   "وش يقدم SVC عبر الصناديق"
+  ],
+  "queries_en": [
+   "SVC via funds"
+  ],
+  "checked_on": "2026-12-07",
+  "evidence_type": "abkhas_site_requirement"
+ }
+]
