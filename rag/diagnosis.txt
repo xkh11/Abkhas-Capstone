@@ -1,0 +1,147 @@
+Building local search index...
+Loading Qwen on mps...
+`torch_dtype` is deprecated! Use `dtype` instead!
+Watin RAG ready. /exit to quit. No conversation is saved by this program.
+
+Watin > The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+Before making a decision, this information needs to be verified. I can help identify the requirements and details to confirm, or explore another aspect of your project.
+Status: insufficient
+Diagnostics: {
+  "query_variants": [],
+  "retrieved": [
+    {
+      "id": "GUIDE_LLC_P02",
+      "title": "دليل خدمة تأسيس شركة ذات مسؤولية محدودة — الإصدار 1",
+      "url": "https://mc.gov.sa/ar/eservices/Pages/ServiceDetails.aspx?sID=99",
+      "page": 2,
+      "legal_status": "procedural_guide_not_law",
+      "evidence_type": "source_page_summary",
+      "source_file": "99.pdf",
+      "publication_date": "2025-05-29",
+      "checked_on": "2026-12-06",
+      "current_procedure_verified": false
+    },
+    {
+      "id": "D06_0007",
+      "title": "ضوابط الأمن السيبراني للحوسبة السحابية CCC-2:2024",
+      "url": "https://cdn.nca.gov.sa/api/files/public/upload/6d5408a3-d8e6-4e96-963b-2c7198e5b7c2_CCC-2-2024-EN-.pdf",
+      "page": 11.0,
+      "legal_status": "controls",
+      "verified_at": "2026-12-05",
+      "score": 5.568724511575401
+    },
+    {
+      "id": "D06_0004",
+      "title": "ضوابط الأمن السيبراني للحوسبة السحابية CCC-2:2024",
+      "url": "https://cdn.nca.gov.sa/api/files/public/upload/6d5408a3-d8e6-4e96-963b-2c7198e5b7c2_CCC-2-2024-EN-.pdf",
+      "page": 9.0,
+      "legal_status": "controls",
+      "verified_at": "2026-12-05",
+      "score": 2.5880870507896585
+    },
+    {
+      "id": "D06_0049",
+      "title": "ضوابط الأمن السيبراني للحوسبة السحابية CCC-2:2024",
+      "url": "https://cdn.nca.gov.sa/api/files/public/upload/6d5408a3-d8e6-4e96-963b-2c7198e5b7c2_CCC-2-2024-EN-.pdf",
+      "page": 38.0,
+      "legal_status": "controls",
+      "verified_at": "2026-12-05",
+      "score": 2.1963079822681277
+    },
+    {
+      "id": "N12_0232",
+      "title": "اللائحة التنفيذية لنظام العمل وملحقاتها",
+      "url": "https://www.hrsd.gov.sa/sites/default/files/2025-04/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9%20%D9%84%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%20%D9%88%D9%85%D9%84%D8%AD%D9%82%D8%A7%D8%AA%D9%87%D8%A7.pdf",
+      "page": 89.0,
+      "legal_status": "regulation",
+      "verified_at": "2026-12-06",
+      "score": 2.080670996462427
+    },
+    {
+      "id": "D06_0056",
+      "title": "ضوابط الأمن السيبراني للحوسبة السحابية CCC-2:2024",
+      "url": "https://cdn.nca.gov.sa/api/files/public/upload/6d5408a3-d8e6-4e96-963b-2c7198e5b7c2_CCC-2-2024-EN-.pdf",
+      "page": 40.0,
+      "legal_status": "controls",
+      "verified_at": "2026-12-05",
+      "score": 1.923814496289375
+    },
+    {
+      "id": "N08_0001",
+      "title": "News: ZATCA wave 25 criteria (English)",
+      "url": "https://zatca.gov.sa/en/MediaCenter/News/Pages/Wave25-E-invoicing.aspx",
+      "page": "",
+      "legal_status": "announcement",
+      "verified_at": "2026-12-06",
+      "score": 1.5446882906526396
+    },
+    {
+      "id": "D06_0047",
+      "title": "ضوابط الأمن السيبراني للحوسبة السحابية CCC-2:2024",
+      "url": "https://cdn.nca.gov.sa/api/files/public/upload/6d5408a3-d8e6-4e96-963b-2c7198e5b7c2_CCC-2-2024-EN-.pdf",
+      "page": 37.0,
+      "legal_status": "controls",
+      "verified_at": "2026-12-05",
+      "score": 1.482728410143596
+    },
+    {
+      "id": "D06_0000",
+      "title": "ضوابط الأمن السيبراني للحوسبة السحابية CCC-2:2024",
+      "url": "https://cdn.nca.gov.sa/api/files/public/upload/6d5408a3-d8e6-4e96-963b-2c7198e5b7c2_CCC-2-2024-EN-.pdf",
+      "page": 1.0,
+      "legal_status": "controls",
+      "verified_at": "2026-12-05",
+      "score": 1.4252472137564018
+    },
+    {
+      "id": "D06_0033",
+      "title": "ضوابط الأمن السيبراني للحوسبة السحابية CCC-2:2024",
+      "url": "https://cdn.nca.gov.sa/api/files/public/upload/6d5408a3-d8e6-4e96-963b-2c7198e5b7c2_CCC-2-2024-EN-.pdf",
+      "page": 26.0,
+      "legal_status": "controls",
+      "verified_at": "2026-12-05",
+      "score": 0.9191923556833401
+    },
+    {
+      "id": "N12_0231",
+      "title": "اللائحة التنفيذية لنظام العمل وملحقاتها",
+      "url": "https://www.hrsd.gov.sa/sites/default/files/2025-04/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9%20%D9%84%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D8%B9%D9%85%D9%84%20%D9%88%D9%85%D9%84%D8%AD%D9%82%D8%A7%D8%AA%D9%87%D8%A7.pdf",
+      "page": 89.0,
+      "legal_status": "regulation",
+      "verified_at": "2026-12-06",
+      "score": 0.7700384015774097
+    }
+  ],
+  "attempts": [
+    {
+      "depth": 3,
+      "evidence_ids": [
+        "GUIDE_LLC_P02"
+      ],
+      "reason": "malformed_json",
+      "raw_generation": "{\"status\":\"answered\",\"answer\":\"To establish a limited liability company (LLC) in Saudi Arabia, follow these steps based on the provided guide:\n\n1. **Sign In**: Access either the national access system or the separate investor sign-in.\n   \n2. **Choose Service**: Select the LLC incorporation service.\n\n3. **Enter Details**:\n   - Provide registration and office information.\n   - Accept the terms and conditions.\n   - Specify the type of company, duration of registration, and office location.\n   - Agree to the activities and provide any necessary licenses.\n   - Name the company, specify its financial year, address, and contact details.\n\n4. **Set Up Capital and Shares**:\n   - Enter the amount of capital required.\n   - Allocate shares among shareholders.\n   - Determine how profits and losses will be distributed.\n   - Set up management rights and contract provisions.\n\n5. **Review and Submit Application**:\n   - Review your application carefully.\n   - Submit the application online.\n   - Obtain approval from the parties involved by following the link and using a verification code.\n   - Pay the required fees.\n   - Complete the process and register with relevant authorities.\n\nThese steps outline the procedures outlined in the guide but do not guarantee that the LLC has been officially registered or that you have full legal standing. Always consult local laws and regulations for specific guidance.\""
+    },
+    {
+      "depth": 10,
+      "evidence_ids": [
+        "GUIDE_LLC_P02",
+        "KB10_01"
+      ],
+      "reason": "malformed_json",
+      "raw_generation": "To establish a limited liability company (LLC) in Saudi Arabia, follow these steps:\n\n1. **Sign In**: Access either the national access system or the investor sign-up platform.\n   \n2. **Choose Service**: Select the LLC incorporation service.\n\n3. **Enter Details**:\n   - Provide registration and office information.\n   - Accept the terms and conditions.\n   - Specify the type of company, duration of registration, and office location.\n   - Agree on the activities to be conducted and any necessary licenses.\n\n4. **Submit Application**: Fill out the application form completely.\n\n5. **Approve**: Submit the application and have it reviewed by the relevant authorities.\n\n6. **Pay Fees**: Pay the required fees.\n\n7. **Complete Registration**: After payment, proceed with completing the registration process.\n\nThis guide provides an overview of the procedures but does not guarantee that all requirements will be met. It's advisable to consult local laws and regulations for specific guidance."
+    },
+    {
+      "depth": 10,
+      "retry": "format",
+      "evidence_ids": [
+        "GUIDE_LLC_P02",
+        "KB10_01"
+      ],
+      "reason": "malformed_json",
+      "raw_generation": "To establish a limited liability company (LLC) in Saudi Arabia:\n\n1. Visit the National Access or Investor Sign-In platform.\n2. Select the LLC incorporation service.\n3. Fill out the registration and office details.\n4. Accept the terms and conditions.\n5. Specify the type of company, duration of registration, and office location.\n6. Provide information about activities, licenses, shareholders, trade name, financial year, address, and contact details.\n7. Enter capital, share allocation, profit/loss distribution, management rights, and contract clauses.\n8. Review and submit the application.\n9. Obtain approval from the parties involved via the link and verification code.\n10. Pay the required fees.\n11. Complete the process and register with relevant authorities.\n\nThis guide provides an overview but does not guarantee the current status of your LLC's eligibility or all necessary approvals. Always consult local regulations and seek professional advice before proceeding."
+    }
+  ]
+}
+
+Watin > 

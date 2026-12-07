@@ -1,0 +1,483 @@
+[
+ {
+  "id": "KB09_01",
+  "domain": "establishment",
+  "authority": "وزارة التجارة",
+  "url": "https://mc.gov.sa/ar/mediacenter/News/Pages/25-05-25-01.aspx",
+  "title": "الشكل الجديد للسجل التجاري",
+  "ar": "استُبدل تجديد السجل التجاري بالتأكيد السنوي الإلكتروني للبيانات، وأُلغي تاريخ انتهاء صلاحية السجل.",
+  "en": "Electronic annual confirmation of commercial registration data replaces renewal; the registration no longer has an expiry date.",
+  "queries_ar": [
+   "هل السجل التجاري يحتاج تجديد",
+   "هل أجدد السجل التجاري",
+   "وش الفرق بين تجديد السجل والتأكيد السنوي"
+  ],
+  "queries_en": [
+   "Do I need to renew my commercial registration",
+   "Does commercial registration expire",
+   "Is commercial registration renewal still required"
+  ]
+ },
+ {
+  "id": "KB09_02",
+  "domain": "compliance",
+  "authority": "وزارة التجارة",
+  "url": "https://mc.gov.sa/ar/mediacenter/News/Pages/06-07-25-03.aspx",
+  "title": "التأكيد السنوي للسجل التجاري",
+  "ar": "يستحق التأكيد السنوي بعد مرور سنة من تاريخ القيد. ويُعلّق القيد والخدمات المرتبطة به إذا لم يُقدم التأكيد خلال 90 يومًا من تاريخ الاستحقاق.",
+  "en": "Annual confirmation is due one year after registration. Registration and associated services are suspended if confirmation is not submitted within 90 days of the due date.",
+  "queries_ar": [
+   "متى يستحق التأكيد السنوي للسجل التجاري",
+   "ماذا يحدث إذا تأخرت عن التأكيد السنوي للسجل التجاري",
+   "كم مهلة التأكيد السنوي للسجل التجاري"
+  ],
+  "queries_en": [
+   "When is annual commercial registration confirmation due",
+   "What happens if I miss annual commercial registration confirmation",
+   "What is the grace period for annual commercial registration confirmation"
+  ]
+ },
+ {
+  "id": "KB09_03",
+  "domain": "establishment",
+  "authority": "وزارة التجارة",
+  "url": "https://mc.gov.sa/ar/eservices/Pages/ServiceDetails.aspx?sid=15",
+  "title": "خدمة التأكيد السنوي للمؤسسة الفردية",
+  "ar": "يمكن للمؤسسة الفردية تقديم التأكيد السنوي لبيانات سجلها إلكترونيًا من خلال منصة المركز السعودي للأعمال، دون زيارة مركز الخدمة.",
+  "en": "A sole proprietorship can confirm its commercial registration data online through the Saudi Business Center without visiting a service center.",
+  "queries_ar": [
+   "وين أسوي التأكيد السنوي للمؤسسة الفردية",
+   "كيف أؤكد بيانات السجل التجاري للمؤسسة الفردية",
+   "هل أحتاج زيارة المركز للتأكيد السنوي للمؤسسة الفردية"
+  ],
+  "queries_en": [
+   "Where can a sole proprietorship complete annual confirmation",
+   "Can a sole proprietorship confirm its registration online",
+   "How do I confirm a sole proprietorship commercial registration"
+  ]
+ },
+ {
+  "id": "KB09_04",
+  "domain": "funding",
+  "authority": "برنامج كفالة",
+  "url": "https://kafalah.gov.sa/",
+  "title": "برنامج كفالة لضمان التمويل",
+  "ar": "كفالة برنامج يدعم حصول المنشآت الصغيرة والمتوسطة على التمويل من خلال ضمان جزء من مخاطر الممولين. الضمان لا يعني موافقة تلقائية على التمويل.",
+  "en": "Kafalah supports SME access to financing by guaranteeing part of lenders’ financing risk. A guarantee is not automatic financing approval.",
+  "queries_ar": [
+   "وش برنامج كفالة",
+   "هل كفالة يضمن التمويل",
+   "ما هو برنامج كفالة"
+  ],
+  "queries_en": [
+   "What is Kafalah",
+   "What does the Kafalah programme do",
+   "Does Kafalah guarantee financing"
+  ]
+ },
+ {
+  "id": "KB09_05",
+  "domain": "funding",
+  "authority": "برنامج كفالة",
+  "url": "https://www.kafalah.gov.sa/ar/Products/Pages/%D9%85%D9%86%D8%AA%D8%AC-%D9%83%D9%81%D8%A7%D9%84%D8%A9-%D8%A7%D9%84%D8%A7%D8%B9%D8%AA%D9%8A%D8%A7%D8%AF%D9%8A-.aspx",
+  "title": "منتج كفالة الاعتيادي",
+  "ar": "تبدأ المنشأة بطلب التمويل من جهة تمويل متعاونة مع كفالة أو عبر بوابة التمويل. إذا احتاج الممول ضمانًا، يُحال الطلب إلى كفالة للدراسة، ويصدر الضمان لصالح الممول عند الموافقة.",
+  "en": "Apply through a participating lender or the financing portal. If the lender requires a guarantee, the application is referred to Kafalah for assessment; on approval, the guarantee is issued in favor of the lender.",
+  "queries_ar": [
+   "كيف أقدم على كفالة",
+   "وين أقدم طلب تمويل كفالة",
+   "كيف تتم إجراءات كفالة"
+  ],
+  "queries_en": [
+   "How do I apply for Kafalah",
+   "Where do I apply for Kafalah financing",
+   "How does the Kafalah application process work"
+  ]
+ },
+ {
+  "id": "KB09_06",
+  "domain": "support",
+  "authority": "منشآت",
+  "url": "https://www.monshaat.gov.sa/ar/ssc",
+  "title": "مراكز دعم المنشآت",
+  "ar": "تقدم مراكز دعم المنشآت برامج لرواد الأعمال والمنشآت الصغيرة والمتوسطة، منها تقييم الاحتياج وتوجيه المستفيد إلى الخدمات والبرامج المناسبة.",
+  "en": "Monsha’at SME Support Centers serve entrepreneurs and SMEs, including assessing their needs and directing them to relevant services and programmes.",
+  "queries_ar": [
+   "وش تقدم مراكز دعم المنشآت",
+   "كيف تساعدني مراكز دعم المنشآت",
+   "ما خدمات مراكز دعم المنشآت"
+  ],
+  "queries_en": [
+   "What do SME Support Centers offer",
+   "How can Monshaat support centers help",
+   "What are Monshaat SME Support Centers"
+  ]
+ },
+ {
+  "id": "KB09_07",
+  "domain": "support",
+  "authority": "منشآت",
+  "url": "https://www.monshaat.gov.sa/ar/node/12771",
+  "title": "الاستشارات والإرشاد من منشآت",
+  "ar": "يمكن الاستفادة من خدمات الاستشارات والإرشاد لدى منشآت عبر مراكز دعم المنشآت أو تطبيق نوافذ.",
+  "en": "Monsha’at advisory and mentoring services are accessible through SME Support Centers or the Nawafth application.",
+  "queries_ar": [
+   "وين أحصل على استشارات منشآت",
+   "هل منشآت تقدم استشارات",
+   "كيف أستفيد من الإرشاد في منشآت"
+  ],
+  "queries_en": [
+   "Where can I get Monshaat advice",
+   "Does Monshaat offer mentoring",
+   "How can I access Monshaat advisory services"
+  ]
+ },
+ {
+  "id": "KB10_01",
+  "domain": "establishment",
+  "authority": "وزارة التجارة",
+  "url": "https://mc.gov.sa/en/eservices/Pages/ServiceDetails.aspx?sid=99",
+  "title": "تأسيس شركة ذات مسؤولية محدودة",
+  "ar": "يمكن تقديم طلب تأسيس شركة ذات مسؤولية محدودة إلكترونيًا عبر منصة المركز السعودي للأعمال، ويمكن تأسيسها من شخص واحد أو أكثر.",
+  "en": "An LLC can be established electronically through the Saudi Business Center by one or more founders.",
+  "queries_ar": [
+   "كيف أؤسس شركة ذات مسؤولية محدودة",
+   "هل أقدر أفتح شركة ذات مسؤولية محدودة لحالي"
+  ],
+  "queries_en": [
+   "How do I establish an LLC",
+   "Can one person establish an LLC"
+  ],
+  "checked_on": "2026-12-06",
+  "translation_status": "authored_summary",
+  "source_type": "official_service_page"
+ },
+ {
+  "id": "KB10_02",
+  "domain": "establishment",
+  "authority": "وزارة التجارة",
+  "url": "https://mc.gov.sa/en/eservices/Pages/ServiceDetails.aspx?sid=99",
+  "title": "رسوم خدمة تأسيس شركة ذات مسؤولية محدودة",
+  "ar": "تعرض صفحة الخدمة رسومًا قدرها 1200 ريال للسجل التجاري و500 ريال للنشر، إضافة إلى ضريبة القيمة المضافة بنسبة 15%. هذه رسوم الخدمة المذكورة وليست إجمالي تكلفة إطلاق المشروع أو تراخيص نشاطه.",
+  "en": "The service page lists SAR 1,200 for commercial registration, SAR 500 for publication and 15% VAT. These are listed service fees, not the full cost of launching or licensing a business.",
+  "queries_ar": [
+   "كم رسوم تأسيس شركة ذات مسؤولية محدودة",
+   "وش رسوم خدمة تأسيس شركة ذات مسؤولية محدودة"
+  ],
+  "queries_en": [
+   "What are the LLC incorporation service fees",
+   "How much are the LLC registration and publication fees"
+  ],
+  "checked_on": "2026-12-06",
+  "translation_status": "authored_summary",
+  "source_type": "official_service_page"
+ },
+ {
+  "id": "KB10_03",
+  "domain": "establishment",
+  "authority": "وزارة التجارة",
+  "url": "https://mc.gov.sa/en/eservices/Pages/ServiceDetails.aspx?sid=99",
+  "title": "إجراءات التسجيل ضمن خدمة التأسيس",
+  "ar": "تتضمن الخدمة قيد السجل ووثيقة التأسيس والنشر، وفتح ملف لدى وزارة الموارد البشرية والتنمية الاجتماعية، والتسجيل لدى هيئة الزكاة والضريبة والجمارك والتأمينات الاجتماعية. لا يعني ذلك اكتمال جميع تراخيص النشاط.",
+  "en": "The service includes registration and publication of incorporation documents, opening an HRSD business file, and registration with ZATCA and social insurance. Activity-specific licences may still be required.",
+  "queries_ar": [
+   "وش التسجيلات اللي تشملها خدمة تأسيس شركة ذات مسؤولية محدودة",
+   "هل خدمة تأسيس الشركة ذات المسؤولية المحدودة تشمل التسجيل في التأمينات"
+  ],
+  "queries_en": [
+   "What registrations does the LLC incorporation service include",
+   "Does LLC incorporation include social insurance registration"
+  ],
+  "checked_on": "2026-12-06",
+  "translation_status": "authored_summary",
+  "source_type": "official_service_page"
+ },
+ {
+  "id": "KB10_04",
+  "domain": "establishment",
+  "authority": "وزارة التجارة",
+  "url": "https://mc.gov.sa/en/eservices/Pages/ServiceDetails.aspx?sid=99",
+  "title": "الموافقة المبدئية للبنك المركزي",
+  "ar": "إذا كان النشاط يتطلب موافقة أو ترخيصًا من البنك المركزي السعودي، تشترط خدمة التأسيس وجوده. يتوقف ذلك على طبيعة النشاط.",
+  "en": "Where the activity requires Saudi Central Bank licensing or preliminary approval, the incorporation service requires that approval or licence. Applicability depends on the activity.",
+  "queries_ar": [
+   "هل تأسيس شركة ذات مسؤولية محدودة يتطلب موافقة البنك المركزي",
+   "متى أحتاج موافقة البنك المركزي لتأسيس شركة ذات مسؤولية محدودة"
+  ],
+  "queries_en": [
+   "Does LLC incorporation require central bank approval",
+   "When does LLC incorporation require SAMA approval"
+  ],
+  "checked_on": "2026-12-06",
+  "translation_status": "authored_summary",
+  "source_type": "official_service_page"
+ },
+ {
+  "id": "ZATCA_VAT_MANDATORY",
+  "title": "ZATCA VAT Guideline for Electronic Contracts, §7.1",
+  "ar": "الحد الإلزامي للتسجيل في ضريبة القيمة المضافة في السعودية هو 375,000 ريال من التوريدات الخاضعة للضريبة. يجب على المقيم الذي يمارس نشاطًا اقتصاديًا التسجيل إذا تجاوزت توريداته هذا الحد في الاثني عشر شهرًا الماضية أو كان يُتوقع أن تتجاوزه في الاثني عشر شهرًا المقبلة.",
+  "en": "Saudi Arabia’s mandatory VAT registration threshold for residents carrying on an economic activity is SAR 375,000 in taxable supplies. Registration is required if taxable supplies exceeded that amount in the previous 12 months or are expected to exceed it in the next 12 months.",
+  "queries_ar": [
+   "كم حد التسجيل الإلزامي في ضريبة القيمة المضافة",
+   "وش حد التسجيل الإلزامي في ضريبة القيمة المضافة",
+   "ما هو حد التسجيل الإلزامي في ضريبة القيمة المضافة في السعودية"
+  ],
+  "queries_en": [
+   "What is the mandatory VAT registration threshold in Saudi Arabia",
+   "What is the mandatory VAT registration threshold",
+   "At what annual turnover is VAT registration compulsory"
+  ],
+  "domain": "compliance",
+  "authority": "هيئة الزكاة والضريبة والجمارك",
+  "url": "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/VAT-Guideline-for-Electronic-Contracts.pdf#page=11"
+ },
+ {
+  "id": "ZATCA_VAT_VOLUNTARY",
+  "title": "ZATCA VAT Guideline for Electronic Contracts, §7.2",
+  "ar": "الحد الاختياري للتسجيل في ضريبة القيمة المضافة في السعودية هو 187,500 ريال. يجوز للمقيم التسجيل اختياريًا إذا تجاوزت توريداته أو نفقاته الخاضعة للضريبة هذا الحد في الاثني عشر شهرًا الماضية أو كان يُتوقع أن تتجاوزه في الاثني عشر شهرًا المقبلة.",
+  "en": "Saudi Arabia’s voluntary VAT registration threshold is SAR 187,500. A Saudi resident may register voluntarily if taxable supplies or taxable expenses exceeded that amount in the previous 12 months or are expected to exceed it in the next 12 months.",
+  "queries_ar": [
+   "كم حد التسجيل الاختياري في ضريبة القيمة المضافة",
+   "وش حد التسجيل الاختياري في ضريبة القيمة المضافة",
+   "ما هو حد التسجيل الاختياري في ضريبة القيمة المضافة في السعودية"
+  ],
+  "queries_en": [
+   "What is the voluntary VAT registration threshold in Saudi Arabia",
+   "What is the voluntary VAT registration threshold",
+   "What is the optional VAT registration threshold"
+  ],
+  "domain": "compliance",
+  "authority": "هيئة الزكاة والضريبة والجمارك",
+  "url": "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/VAT-Guideline-for-Electronic-Contracts.pdf#page=11"
+ },
+ {
+  "id": "ZATCA_VAT_THRESHOLDS",
+  "title": "ZATCA VAT Guideline for Electronic Contracts, §§7.1–7.2",
+  "ar": "في السعودية، الحد الإلزامي للمقيم الذي يمارس نشاطًا اقتصاديًا هو 375,000 ريال من التوريدات الخاضعة للضريبة. الحد الاختياري للمقيم هو 187,500 ريال من التوريدات أو النفقات الخاضعة للضريبة. يُنظر إلى تجاوز الحد خلال الاثني عشر شهرًا الماضية أو توقع تجاوزه خلال الاثني عشر شهرًا المقبلة.",
+  "en": "In Saudi Arabia, the mandatory threshold for residents carrying on an economic activity is SAR 375,000 in taxable supplies. The voluntary threshold for residents is SAR 187,500 in taxable supplies or taxable expenses. The applicable amount must be exceeded in the previous 12 months or expected to be exceeded in the next 12 months.",
+  "queries_ar": [
+   "كم حد التسجيل في ضريبة القيمة المضافة",
+   "ما هو حد التسجيل في ضريبة القيمة المضافة في السعودية",
+   "كم حد التسجيل الإلزامي والاختياري في ضريبة القيمة المضافة"
+  ],
+  "queries_en": [
+   "What is the VAT registration threshold",
+   "What is the VAT registration threshold in Saudi Arabia",
+   "What are the mandatory and voluntary VAT registration thresholds in Saudi Arabia"
+  ],
+  "domain": "compliance",
+  "authority": "هيئة الزكاة والضريبة والجمارك",
+  "url": "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/VAT-Guideline-for-Electronic-Contracts.pdf#page=11"
+ },
+ {
+  "id": "SAIP_PROJECT_IP",
+  "domain": "intellectual_property",
+  "authority": "الهيئة السعودية للملكية الفكرية",
+  "url": "https://saip.gov.sa/ar/media-center/media-library/media-center/1876",
+  "title": "الهيئة السعودية للملكية الفكرية — الفرق بين الفكرة وحق الملكية الفكرية",
+  "ar": "الفكرة المجرّدة للمشروع ما تُحمى بحد ذاتها. ابدئي بتحديد الشيء اللي تبين تحمينه: اسم المشروع أو شعاره يمكن تسجيله علامة تجارية، والمحتوى الأصلي يُحمى بحق المؤلف، والشكل الخارجي للمنتج قد يُحمى بتصميم صناعي، والاختراع التقني يمكن التقديم له ببراءة إذا استوفى شروطها. وش تبين تحمين تحديدًا: الاسم، المحتوى، التصميم، أو الاختراع؟",
+  "en": "An abstract business idea by itself is not protected. Identify what you want to protect: a name or logo can be registered as a trademark, original content can be protected by copyright, a product’s appearance may qualify for industrial design protection, and a technical invention may qualify for a patent. Which part of your project do you want to protect?",
+  "queries_ar": [
+   "كيف اخذ ملكية فكريه على المشروع",
+   "كيف احصل على ملكية فكرية لمشروعي",
+   "كيف اسجل ملكية فكرية لمشروعي",
+   "كيف احمي فكرة مشروعي",
+   "هل اقدر اسجل فكرة مشروعي",
+   "كيف احمي الملكية الفكرية لمشروعي"
+  ],
+  "queries_en": [
+   "How do I protect my business idea",
+   "How can I protect my business idea",
+   "How do I get intellectual property protection for my project",
+   "Can I register my business idea"
+  ]
+ },
+ {
+  "id": "SAIP_TRADEMARK_NAME",
+  "domain": "intellectual_property",
+  "authority": "الهيئة السعودية للملكية الفكرية",
+  "url": "https://www.saip.gov.sa/ar/services/trademarks?tab=journey",
+  "title": "الهيئة السعودية للملكية الفكرية — رحلة العلامة التجارية",
+  "ar": "لحماية اسم مشروعك في السعودية، قدّم على تسجيله كعلامة تجارية لدى الهيئة السعودية للملكية الفكرية إذا كان الاسم مميزًا وقابلًا للتسجيل. ابحث أولًا عن الأسماء المطابقة أو المشابهة في سجل العلامات، ثم حدد فئة السلع أو الخدمات اللي يغطيها الاسم وقدّم طلب تسجيل علامة جديدة عبر منصة الملكية الفكرية. الطلب يخضع للفحص قبل التسجيل.",
+  "en": "To protect your project name in Saudi Arabia, apply to register it as a trademark with SAIP if the name is distinctive and eligible. Search for identical or similar marks, identify the class of goods or services the name will cover, and submit a new trademark application through the IP platform. The application is examined before registration.",
+  "queries_ar": [
+   "كيف اخذ ملكية فكريه على اسم المشروع",
+   "كيف اخذ ملكية فكرية على اسم المشروع",
+   "كيف احمي اسم مشروعي",
+   "كيف احمي اسم المشروع",
+   "كيف اسجل اسم مشروعي كعلامة تجارية",
+   "كيف اسجل علامة تجارية",
+   "كيف احمي شعار مشروعي"
+  ],
+  "queries_en": [
+   "How do I protect my project name",
+   "How do I protect my business name",
+   "How do I trademark my business name",
+   "How do I register a trademark in Saudi Arabia"
+  ]
+ },
+ {
+  "id": "MONSHAAT_LAUNCH_READINESS",
+  "domain": "entrepreneurship",
+  "authority": "منشآت",
+  "url": "https://www.monshaat.gov.sa/ar/steps",
+  "title": "منشآت — دليل النماذج والأدوات لتحليل الأعمال",
+  "ar": "تكون فكرتك أقرب لإطلاق تجريبي إذا عندك أدلة على ثلاث نقاط:\n\n1. المشكلة واضحة: تقدر تحدد مين العميل ومتى يواجه المشكلة وكيف يحلّها اليوم.\n2. فيه طلب فعلي: جرّبتي نموذجًا أوليًا مع عملاء من الفئة المستهدفة وشفتي سلوكًا مثل استخدامه، طلب تجربته مرة ثانية، أو استعدادهم للدفع.\n3. تقدر تقدّم الحل: تعرفين كيف توصلين للعميل، وكيف بتسعّرين المنتج وتغطين تكاليفه.\n\nإذا عندك هالمؤشرات، ابدئي بإطلاق محدود وقيسي الاستخدام وملاحظات العملاء قبل التوسع. إذا أكبر مجهول هو الطلب، اختبري نموذجًا أوليًا مع عملاء محتملين قبل ما تستثمرين في إطلاق كامل.",
+  "en": "Your idea is closer to a pilot launch when you can identify the target customer and their problem, have observed demand from real prospects testing a prototype, and know how you will deliver and price the product. If those signals are in place, start with a limited pilot and measure usage and customer feedback before expanding. If demand remains uncertain, test the prototype with prospective customers before investing in a full launch.",
+  "queries_ar": [
+   "كيف اعرف اذا فكرتي جاهزه للاطلاق",
+   "كيف اعرف اذا فكرتي جاهزة للاطلاق",
+   "كيف اعرف اذا مشروعي جاهز للاطلاق",
+   "هل فكرتي جاهزة للإطلاق",
+   "كيف اقيم جاهزية مشروعي للاطلاق",
+   "متى تكون فكرة المشروع جاهزة للإطلاق"
+  ],
+  "queries_en": [
+   "How do I know if my idea is ready to launch",
+   "How do I know if my business idea is ready to launch",
+   "How can I tell whether my product is ready to launch",
+   "Is my startup ready to launch"
+  ]
+ },
+ {
+  "id": "MONSHAAT_MARKET_VALIDATION",
+  "authority": "منشآت",
+  "url": "https://www.monshaat.gov.sa/ar/guide/6520/8727/8609",
+  "title": "منشآت — دراسة السوق واحتياجات العملاء",
+  "ar": "حدد العميل اللي عنده المشكلة، واسأليه عن آخر مرة واجهها وكيف حلّها ووش دفع أو بذل وقت عشان يحلها. قارني الحلول اللي يستخدمها الآن، ثم اعرضي تجربة بسيطة وقيسي هل يستخدمها أو يطلبها أو يقبل سعرًا مبدئيًا. حدد مسبقًا وش الإشارة اللي بتخلّيك تكملين أو تعدلين الفكرة.",
+  "en": "Identify the customer who has the problem. Ask about the last time it happened, their existing workaround, and the time or money they spent. Compare alternatives, offer a small trial, and measure actual use or willingness to pay. Decide beforehand what signal would justify continuing or changing the idea.",
+  "queries_ar": [],
+  "queries_en": []
+ },
+ {
+  "id": "MONSHAAT_PROTOTYPE",
+  "authority": "منشآت",
+  "url": "https://www.monshaat.gov.sa/ar/node/507277",
+  "title": "منشآت — النمذجة الأولية وتطوير المنتجات",
+  "ar": "ابدأ بأهم مهمة تبي العميل يجربها، مثل حجز موعد أو طلب منتج، وابنِ نسخة تختبر هالمهمة فقط. اختر الأداة السعودية حسب التجربة:\n\n• إطلاق (Etlaq): إذا تحتاج نموذج تطبيق أو موقع تفاعلي بدون برمجة. صف رحلة واحدة، مثل اختيار موعد وتأكيد الحجز، وخلّ العميل يجربها.\n• بي شور: إذا تحتاج نموذج اهتمام أو استبيانًا بعد التجربة لجمع الملاحظات.\n• زد: إذا الفكرة متجر وتبي تختبر عرض المنتجات وتجربة الطلب في متجر إلكتروني.\n\nخلّ عملاء من الفئة المستهدفة يجربون المهمة وسجّل وين توقفوا قبل ما تضيف مزايا.",
+  "en": "Start with one customer task, such as booking an appointment or ordering a product, and build only what is needed to test it. Choose a Saudi tool for that trial:\n\n• Etlaq: build an interactive app or website prototype without coding.\n• BSure: collect interest or feedback using a form or survey.\n• Zid: set up an online store when the trial is about browsing products and placing an order.\n\nAsk target customers to complete the task and note where they get stuck before adding features.",
+  "queries_ar": [],
+  "queries_en": [],
+  "additional_sources": [
+   {
+    "id": "ETLAQ_APP_BUILDER",
+    "authority": "إطلاق",
+    "title": "إطلاق — بناء التطبيقات والمواقع",
+    "url": "https://www.etlaq.sa/",
+    "evidence_type": "vendor_product_page"
+   },
+   {
+    "id": "BSURE_SURVEYS",
+    "authority": "بي شور",
+    "title": "بي شور — الاستبيانات وتجربة العميل",
+    "url": "https://bsure.sa/",
+    "evidence_type": "vendor_product_page"
+   },
+   {
+    "id": "ZID_STORE",
+    "authority": "زد",
+    "title": "زد — إنشاء متجر إلكتروني",
+    "url": "https://help.zid.sa/ar/getting-started/faq",
+    "evidence_type": "vendor_product_page"
+   }
+  ]
+ },
+ {
+  "id": "MONSHAAT_PRICING",
+  "authority": "منشآت",
+  "url": "https://www.monshaat.gov.sa/ar/node/13390",
+  "title": "منشآت — أداة تسعير المنتجات",
+  "ar": "ابدئي بحساب تكلفة تقديم المنتج أو الخدمة للوحدة، وحدد الهامش اللي تحتاجه. قارني السعر المبدئي ببدائل العميل، واختبريه بعرض تجريبي. راقبي أثر السعر على الطلب والهامش معًا قبل اعتماده.",
+  "en": "Estimate the cost of delivering one unit and the margin you need. Compare your provisional price with customer alternatives and test it with a limited offer. Review both demand and margin before committing.",
+  "queries_ar": [],
+  "queries_en": []
+ },
+ {
+  "id": "MOC_TRADE_NAME",
+  "authority": "وزارة التجارة",
+  "url": "https://mc.gov.sa/ar/eservices/Pages/ServiceDetails.aspx?sID=1",
+  "title": "وزارة التجارة — حجز اسم تجاري",
+  "ar": "لحجز اسم للمنشأة قبل إصدار السجل التجاري، استخدم خدمة «حجز اسم تجاري» التابعة لوزارة التجارة عبر منصة المركز السعودي للأعمال. راجع اشتراطات الاسم في صفحة الخدمة قبل تقديم الطلب.",
+  "en": "To reserve a business name before issuing the commercial registration, use the Ministry of Commerce trade-name reservation service through the Saudi Business Center. Check the naming requirements on the service page before applying.",
+  "queries_ar": [],
+  "queries_en": []
+ },
+ {
+  "id": "NAME_COMPARISON",
+  "authority": "وزارة التجارة",
+  "url": "https://mc.gov.sa/ar/eservices/Pages/ServiceDetails.aspx?sID=1",
+  "title": "وزارة التجارة — حجز اسم تجاري",
+  "ar": "حجز الاسم التجاري يخص اسم المنشأة قبل إصدار السجل التجاري. تسجيل العلامة التجارية إجراء مستقل لحماية اسم أو شعار يميّز سلعك أو خدماتك، ويقدّم لدى الهيئة السعودية للملكية الفكرية. إذا هدفك حماية الهوية في السوق، راجع مسار العلامة التجارية حتى لو حجزتِ الاسم التجاري.",
+  "en": "Trade-name reservation is for the business name before commercial registration. Trademark registration is a separate procedure to protect a name or logo that distinguishes goods or services, through SAIP. If you want brand protection, review the trademark procedure even if you have reserved the trade name.",
+  "queries_ar": [],
+  "queries_en": [],
+  "additional_sources": [
+   {
+    "id": "SAIP_TRADEMARK_GUIDE",
+    "authority": "الهيئة السعودية للملكية الفكرية",
+    "title": "الهيئة السعودية للملكية الفكرية — رحلة العلامة التجارية",
+    "url": "https://www.saip.gov.sa/ar/services/trademarks?tab=journey"
+   }
+  ]
+ },
+ {
+  "id": "SAIP_SOFTWARE_COPYRIGHT",
+  "authority": "الهيئة السعودية للملكية الفكرية",
+  "url": "https://www.saip.gov.sa/ar/services/copyrights/copyr1",
+  "title": "الهيئة السعودية للملكية الفكرية — تسجيل مصنف برمجيات",
+  "ar": "إذا تقصدين حماية الكود أو التطبيق بوصفه مصنفًا برمجيًا، راجع خدمة «تسجيل مصنف جديد (برمجيات وتطبيقات الحاسب الآلي)» لدى الهيئة. الخدمة توثّق المصنف وتصدر شهادة بعد فحص الطلب. راجع متطلبات الإيداع في صفحة الخدمة قبل تقديمه.",
+  "en": "For software or app code as a copyrighted work, see SAIP’s registration service for software and computer applications. It documents the work and issues a certificate after examination. Check the filing requirements on the service page.",
+  "queries_ar": [],
+  "queries_en": []
+ },
+ {
+  "id": "SAIP_PATENT",
+  "authority": "الهيئة السعودية للملكية الفكرية",
+  "url": "https://www.saip.gov.sa/ar/services/patents?tab=journey",
+  "title": "الهيئة السعودية للملكية الفكرية — رحلة براءة الاختراع",
+  "ar": "إذا عندك حل تقني محدد، ابحث أولًا عن الاختراعات المشابهة. أهلية البراءة تعتمد على الجدة والخطوة الابتكارية والقابلية للتطبيق الصناعي. إذا تبين تقديم طلب، راجع رحلة البراءة لدى الهيئة لتجهيز وصف الاختراع وعناصر الحماية وتقديمه عبر المنصة. تقديم الطلب ما يضمن منح البراءة.",
+  "en": "For a specific technical solution, search for similar inventions first. Patent eligibility depends on novelty, inventive step, and industrial applicability. Use SAIP’s patent guide to prepare the description and claims before filing. Filing does not guarantee grant.",
+  "queries_ar": [],
+  "queries_en": []
+ },
+ {
+  "id": "SAIP_TRADEMARK_FEES",
+  "domain": "intellectual_property",
+  "authority": "الهيئة السعودية للملكية الفكرية",
+  "url": "https://www.saip.gov.sa/en/services/trademarks/trademark-registration",
+  "title": "الهيئة السعودية للملكية الفكرية — خدمة تسجيل العلامة التجارية (الرسوم والمدد)",
+  "evidence_type": "official_page_excerpt",
+  "checked_on": "2026-12-07",
+  "ar": "نص صفحة خدمة تسجيل العلامة التجارية في موقع الهيئة السعودية للملكية الفكرية، اطّلع عليها في 7 ديسمبر 2026: رسوم طلب تسجيل العلامة التجارية 1000 ريال، ورسوم النشر 500 ريال، ورسوم تسجيل العلامة التجارية وإصدار الشهادة 5000 ريال. مدة تنفيذ الخدمة 90 يومًا. بعد دراسة الطلب يُقبل أو يُرفض أو يُقبل بشرط التعديل (مهلة التعديل 90 يومًا). مدة النشر 60 يومًا، وبعد انقضائها دون اعتراض يدفع مقدم الطلب الفاتورة النهائية خلال 30 يومًا من إصدارها ثم تُطبع الشهادة.",
+  "en": "SAIP Trademark Registration service page, viewed 7 December 2026: \"Trademark registration application fee: 1000 SAR – Publication fee: 500 SAR – Trademark registration and certificate issuance fee: 5000 SAR.\" Execution time: 90 days. After study the application is accepted, refused, or accepted on condition of modification (90 days to modify). \"Publication (period of publication is 60 days).\" After publication without objection, \"the client must pay the final invoice within 30 days of its issuance and the certificate shall be printed via the system.\"",
+  "queries_ar": [],
+  "queries_en": []
+ },
+ {
+  "id": "HRSD_QIWA_CONTRACTS",
+  "domain": "employment",
+  "authority": "وزارة الموارد البشرية والتنمية الاجتماعية",
+  "url": "https://www.hrsd.gov.sa/media-center/news/1171584",
+  "title": "وزارة الموارد البشرية — توثيق عقود العمل عبر منصة قوى وربطها بالتأمينات (10 ديسمبر 2022)",
+  "evidence_type": "official_page_excerpt",
+  "checked_on": "2026-12-07",
+  "publication_date": "2022-12-10",
+  "ar": "خبر وزارة الموارد البشرية والتنمية الاجتماعية المنشور في 10 ديسمبر 2022: اعتماد وتوثيق عقود العمل للسعوديين وغير السعوديين يكون عبر منصة قوى، وبذلك تكون المنصة المعتمدة لتوثيق واعتماد عقود العمل. تدير الوزارة العلاقة التعاقدية بين المنشأة والعامل من تسجيل وتوثيق العقد وحتى انتهاء العلاقة التعاقدية. وبمجرد توثيق العقد من خلال منصة قوى تتم مزامنة البيانات آليًا مع المؤسسة العامة للتأمينات الاجتماعية. وتعمل الوزارة مع الجهات المختصة على تسهيل رحلة تسجيل الموظفين وتوثيق عقود العمل، وتسجيل الموظفين في المؤسسة العامة للتأمينات الاجتماعية، عن طريق المنصة الموحدة لقطاع الأعمال قوى.",
+  "en": "English translation of the HRSD announcement of 10 December 2022: employment contracts for Saudis and non-Saudis are approved and documented through the Qiwa platform, which is the approved platform for documenting employment contracts. The ministry manages the contractual relationship between the establishment and the worker, from registering and documenting the contract until it ends. Once a contract is documented on Qiwa, the data is synchronised automatically with the General Organization for Social Insurance (GOSI). The ministry works with the competent authorities to ease employee registration and contract documentation, including registering employees with GOSI, through Qiwa, the unified business-sector platform.",
+  "queries_ar": [],
+  "queries_en": []
+ },
+ {
+  "id": "SDB_ENTREPRENEURS_FINANCING",
+  "domain": "funding",
+  "authority": "بنك التنمية الاجتماعية",
+  "url": "https://www.sdb.gov.sa/en/facilities-financing/financing-entrepreneurs",
+  "title": "بنك التنمية الاجتماعية — منتج تمويل رواد الأعمال (المبلغ والمدة والرسوم)",
+  "evidence_type": "official_page_excerpt",
+  "checked_on": "2026-12-07",
+  "ar": "صفحة منتج تمويل رواد الأعمال في موقع بنك التنمية الاجتماعية، اطّلع عليها في 7 ديسمبر 2026 (آخر تعديل في الصفحة 29/11/2026): تمويل طويل الأجل لدعم أصول وتكاليف تشغيل مشاريع ريادة الأعمال والمشاريع الناشئة. مبلغ التمويل يبدأ من 50,000 ريال ويصل إلى 500,000 ريال، بدون الحاجة لزيارة الفروع. مدة السداد حتى 9 سنوات (108 أشهر) بأقساط شهرية مجدولة. فترة السماح حتى 12 شهرًا. الرسوم الإدارية 9%، ورسوم الخدمة السنوية 2%. الفئة المستهدفة: الشباب وقطاع الأعمال ورواد الأعمال والمواطنون. تصنّف الصفحة حالة المشروع إلى ثلاث: «جديد» (مرحلة الفكرة أو دراسة الجدوى، أو عمر السجل التجاري لا يتجاوز 6 أشهر)، و«تحت التأسيس» (المشروع موجود وبدأ تأسيسه ولم يبدأ النشاط التجاري، وعمر السجل أكثر من 6 أشهر ولا يتجاوز 12 شهرًا)، و«ناشئ» (بدأ النشاط التجاري، وعمر السجل أكثر من 6 أشهر ولا يتجاوز 12 شهرًا). حالة المشروع وحدها لا تعني الأهلية: شروط ومتطلبات التقديم التفصيلية في تبويب منفصل في الصفحة ولم تُنقل هنا، فيُراجع البنك للتأكد منها.",
+  "en": "Social Development Bank (SDB) Entrepreneurs Financing page, viewed 7 December 2026 (page last modified 29/11/2026): \"The financing amount starts from 50,000 SAR and reaches up to 500,000 SAR, without the need to visit any bank branches.\" \"Repayment period up to 9 years (108 months).\" \"Repayment method is on a scheduled monthly basis.\" \"Grace period up to 12 months.\" \"Administrative fees: 9%.\" \"Annual service fees: 2%.\" Target category: Youth, Business, Entrepreneurs, Citizens. The page defines three project statuses: \"New: The project is in the ideation or feasibility study stage, or the commercial registration age does not exceed 6 months\"; \"Under Formation: The project physically exists on the ground and formation has begun, but it has not started commercial operations yet. The commercial registration age is more than 6 months and does not exceed 12 months\"; \"Start-up: The project is actively established and has started operations and commercial activities. The commercial registration age is more than 6 months and does not exceed 12 months.\" A project status alone does not mean eligibility: the detailed conditions and requirements are on a separate tab of the page, are not copied here, and should be confirmed with the bank.",
+  "queries_ar": [],
+  "queries_en": []
+ }
+]

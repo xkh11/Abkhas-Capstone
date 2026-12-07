@@ -1,0 +1,8 @@
+{
+  "positive_probes": 22,
+  "negative_probes": 6,
+  "exact_correct": 0,
+  "candidate_hit_at_2": 20,
+  "candidate_on_unsupported": 5,
+  "direct_answers_on_unsupported": 0
+}

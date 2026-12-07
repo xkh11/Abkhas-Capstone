@@ -1,0 +1,13 @@
+# M01 Before vs After
+
+| item                          | before                                                                      | after                                                                                                                       |
+|:------------------------------|:----------------------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------|
+| Evaluation split (B/C/D)      | group-aware by product                                                      | same + text-duplicate check + test marked 'seen before'                                                                     |
+| Matching CV                   | stratified folds (pairs of the same Saudi product could be split)           | grouped by Saudi product; any/full/3-level reported                                                                         |
+| Matching labels               | full / partial / none coverage                                              | strong / moderate / weak semantic match (similarity ≠ functions)                                                            |
+| Model fallback rule           | switched to keywords if prediction share > 2x labeled share                 | removed (distribution shift is a diagnostic only)                                                                           |
+| Feature gap status            | 'Confirmed Feature Gap' from descriptions                                   | renamed 'Strong Observed Documentation Gap'; Confirmed needs direct evidence                                                |
+| Gap score                     | partial = full coverage; Hybrid could double-count features                 | partial = 0.5; semantic-only matching part; parts kept NaN if missing                                                       |
+| Pain score                    | denominator = all reviews                                                   | denominator = valid reviews; Saudi-specific vs Arabic split; dominance check                                                |
+| Label status                  | machine-assisted (not stated everywhere)                                    | machine-assisted reference labels (no independent human verification)                                                       |
+| Feature gap counts (this run) | Confirmed 21 / Potential 45 / Insufficient 16 / No gap 164 (previous rules) | {'No Observed Gap': 182, 'Potential Feature Gap': 29, 'Strong Observed Documentation Gap': 19, 'Insufficient Evidence': 16} |

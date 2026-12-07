@@ -1,0 +1,117 @@
+[
+ {
+  "id": "HO-01",
+  "tab": "Value Added Tax",
+  "q": "What is Value Added Tax (VAT) ?",
+  "official": "VAT is an indirect tax levied on all goods and services purchased and sold by taxable persons. Value Added Tax (VAT) is applied in more than 160 countries around the world as a significant source of income, and is an essential pillar in our country's budget.",
+  "status": "answered",
+  "origin": "llm_general_guidance",
+  "seconds": 4.2,
+  "answer": "Value Added Tax (VAT) is a consumption tax levied on the value added to goods and services at each stage of the supply chain. It is ultimately borne by the end consumer. Businesses typically collect VAT on their sales (output tax) and can claim back the VAT they paid on their business purchases (input tax), remitting the difference to the tax authority.\n\nThis is general guidance, not based on a regulatory source.",
+  "sources": []
+ },
+ {
+  "id": "HO-02",
+  "tab": "Value Added Tax",
+  "q": "Is VAT levied on imported products?",
+  "official": "Pursuant to the provisions of Article 14 of the Implementing Regulations of VAT Law, VAT is levied on imported products to Saudi Arabia.",
+  "status": "answered",
+  "origin": "llm_grounded_text",
+  "seconds": 13.5,
+  "answer": "Yes, VAT is levied on imported products. The standard VAT rate of 15% applies to the value of the import.",
+  "sources": [
+   "N03_0002",
+   "N05_0034"
+  ]
+ },
+ {
+  "id": "HO-03",
+  "tab": "Value Added Tax",
+  "q": "Is VAT in Saudi Arabia levied on all goods and services?",
+  "official": "In general, all goods and services are subject to VAT in the Kingdom, some are exempt as provided in the VAT Implementing Regulations. For further information on exempt supplies, please refer to chapter five of VAT Implementing Regulations.",
+  "status": "answered",
+  "origin": "llm_grounded_text",
+  "seconds": 3.9,
+  "answer": "No, VAT in Saudi Arabia is not levied on all goods and services. While the standard rate applies to most taxable supplies, certain items are zero-rated or exempt. For example, qualified medical goods are subject to a 0% VAT rate, as shown in the provided invoice example. The law distinguishes between taxable supplies, zero-rated supplies, and exempt supplies.",
+  "sources": [
+   "N06_0107",
+   "N03_0000"
+  ]
+ },
+ {
+  "id": "HO-04",
+  "tab": "Value Added Tax",
+  "q": "What is the applicable VAT rate?",
+  "official": "The standard VAT rate is 15%, while certain goods and services are subject to a zero percent (0%) rate. For more information regarding these zero-rated supplies, please refer to Chapter Six of the VAT Implementing Regulations.",
+  "status": "answered",
+  "origin": "llm_grounded_text",
+  "seconds": 4.6,
+  "answer": "The standard VAT rate in Saudi Arabia is 15%.\n\nThis rate applies to most taxable supplies. However, specific goods and services may be subject to a 0% rate (zero-rated) or be exempt. For example, qualified medical goods are often zero-rated.",
+  "sources": [
+   "N06_0107",
+   "N06_0104",
+   "N06_0102",
+   "N06_0113"
+  ]
+ },
+ {
+  "id": "HO-05",
+  "tab": "Value Added Tax",
+  "q": "How long does take to process an objection?",
+  "official": "Any filed objection will be processed within 90 days from its submitted date.",
+  "status": "greeting",
+  "origin": "llm_small_talk",
+  "seconds": 5.3,
+  "answer": "The evidence provided doesn't specify a processing time for a general objection, as it depends on the context (e.g., government tenders, data privacy complaints, or labor issues). If you're referring to a specific type of objection, let me know, and I can help further!",
+  "sources": []
+ },
+ {
+  "id": "HO-06",
+  "tab": "Value Added Tax",
+  "q": "Are products purchased/sold at auctions subject to VAT (e.g., second-hand/amortized machines or cars)?",
+  "official": "It depends on the nature of the sale. If the seller carries out an economic activity, VAT applies. If an individual sells a personal car, then it is not subject to VAT. If an intermediary manages the auction and charges a commission without owning the goods, then it is a service and the commission expense is subject to a VAT fixed rate.",
+  "status": "answered",
+  "origin": "llm_grounded_text",
+  "seconds": 8.3,
+  "answer": "Yes, products sold at auctions are subject to VAT, but the calculation method depends on the type of goods and the seller's status. For qualified used goods, such as used cars, a licensed dealer may apply the profit margin method to calculate VAT, meaning tax is charged only on the profit rather than the full sale price, provided they have obtained prior approval from the Zakat, Tax and Customs Authority (ZATCA). This method applies if the goods were purchased from a non-taxable person, a taxable person for non-business purposes, or a supplier already using the profit margin method, and no input tax was deducted on the purchase. For other used goods like machinery, if the seller is a taxable person, VAT is generally applied to the full selling price unless specific conditions for the profit margin method are met and approved. If the seller is a non-taxable individual, the buyer (if taxable) may need to issue a tax invoice for the purchase under specific reverse-charge mechanisms for qualified used goods.",
+  "sources": [
+   "N04_0131",
+   "N06_0056",
+   "N04_0134",
+   "N03_0019"
+  ]
+ },
+ {
+  "id": "HO-07",
+  "tab": "Corporate Income Tax",
+  "q": "Are establishments obligated to file audited financial statements along with their tax returns?",
+  "official": "Establishments are not obligated to file financial statements along with tax returns. However, ZATCA may request them whenever it is deemed necessary.",
+  "status": "insufficient",
+  "origin": "llm_insufficient",
+  "seconds": 3.0,
+  "answer": "I don't have a verified official source on whether establishments must file audited financial statements with their tax returns.",
+  "sources": []
+ },
+ {
+  "id": "HO-08",
+  "tab": "Zakat",
+  "q": "What is the Zakat treatment for companies and establishments that hold a commercial registration but have not conducted any business activities or opened any bank accounts?",
+  "official": "The commencement of Zakat collection for the taxpayer is determined by the provisions of Article 10 of the Regulation, which is the earliest of: the issuance of the commercial registration, obtaining the first license, or the capital deposit. Accordingly, the start of Zakat collection is not affected by the actual commencement of business activities, the opening of bank accounts, or any other optional procedures undertaken by the taxpayer at their own discretion.",
+  "status": "insufficient",
+  "origin": "llm_insufficient",
+  "seconds": 10.4,
+  "answer": "I don't have a verified official source on the Zakat treatment for inactive companies.",
+  "sources": []
+ },
+ {
+  "id": "HO-09",
+  "tab": "Zakat",
+  "q": "In cases where Zakat is calculated based on the adjusted net profit, what is the Zakat rate used?",
+  "official": "In accordance with Article 15 of the Regulation, the Zakat rate is 2.5% if the taxpayer's fiscal year is Hijri. If the fiscal year is Gregorian, the rate is determined based on the actual number of days. This remains unchanged whether the Zakat base is calculated on the total base or on the adjusted net profit.",
+  "status": "insufficient",
+  "origin": "llm_insufficient",
+  "seconds": 5.0,
+  "answer": "I don't have a verified official source on the Zakat rate. I can help with other parts of your project.",
+  "sources": []
+ }
+]

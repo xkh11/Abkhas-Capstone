@@ -1,0 +1,69 @@
+﻿evidence_id,code,dimension,link_type,proposed_level,rationale_ar,rationale_en
+EV03,HR,C,explicit,1.0,حماية الأجور عبر مُدد تخص الرواتب مباشرة وتشمل كل منشآت القطاع الخاص,Mudad wage protection is the payroll function itself and applies to all private establishments
+EV01,ACC,C,explicit,1.0,الربط مع فاتورة يخص أنظمة الفوترة نصاً,FATOORA integration names invoicing solutions explicitly
+EV02,ACC,C,explicit,1.0,المرحلة الأولى سارية على كل المكلفين,Phase 1 in force for all VAT payers
+EV01,ERP,C,inferred_direct,0.75,ينطبق على تخطيط الموارد إذا كان يصدر الفواتير,Applies to ERP when it issues invoices
+EV01,POS,C,inferred_direct,0.75,ينطبق على نقاط البيع التي تصدر الفواتير,Applies to POS that issue invoices
+EV04,POS,C,explicit,1.0,إلزام منافذ التجزئة بالدفع الإلكتروني يخص نقاط البيع مباشرة,Retail e-payment mandate is a POS function
+EV05,PROC,C,inferred_indirect,0.5,يخص المشتريات الحكومية وليس برامج المشتريات في الشركات,"Concerns government procurement, not company procurement software"
+EV09,SEC,C,explicit,0.75,إلزامي لكنه على الجهات الحكومية والبنى الحساسة فقط,Mandatory but limited to government and CNI
+EV14,ESIGN,C,explicit,1.0,النظام يحكم التوقيع الإلكتروني ومقدمي التصديق نصاً,The law governs e-signatures and certification providers explicitly
+EV15,ESIGN,C,explicit,1.0,حجية التوقيع مشروطة بشهادة مرخصة,Legal force depends on a licensed certificate
+EV17,LMS,C,inferred_indirect,0.5,الترخيص على مقدم التدريب وليس على منصة LMS نفسها,"Licence falls on the training provider, not the LMS software"
+EV37,LMS,C,inferred_indirect,0.5,نفس الحالة,Same as above
+EV18,MKT,C,explicit,1.0,المادة 25 تخص المواد الدعائية نصاً,Art. 25 names marketing material explicitly
+EV35,MKT,C,explicit,1.0,اللائحة تخص المواد الدعائية نصاً,Regulation names promotional material explicitly
+EV19,MKT,C,explicit,1.0,تنظيم الرسائل يذكر الترويج لمنتج نصاً,SMS regulation names product promotion explicitly
+EV34,MKT,C,explicit,1.0,التصريح شرط لإرسال الرسائل الترويجية,Permit is a precondition for promotional SMS
+EV18,CRM,C,inferred_indirect,0.5,يمس أتمتة المبيعات والتواصل التسويقي داخل CRM,Touches sales automation and marketing outreach inside CRM
+EV19,SUPPORT,C,inferred_indirect,0.5,التنظيم يذكر الرد على الاستفسارات والإخطار عبر الرسائل,Regulation covers answering inquiries and notifications by SMS
+EV06,PM,L,explicit,1.0,برمجيات إدارة المشاريع مذكورة بالاسم,Project management software named
+EV06,DOC,L,explicit,1.0,برمجيات إدارة الوثائق مذكورة بالاسم,Document management software named
+EV06,COLLAB,L,inferred_direct,0.75,خدمة الرسائل الفورية جزء أساسي من التواصل الداخلي,Instant messaging is a core part of internal communication
+EV07,SEC,L,explicit,1.0,قطاع الأمن السيبراني مدرج,Cybersecurity sector listed
+EV08,SEC,L,explicit,1.0,تحديث 2025 يذكر الأمن السيبراني,2025 update names cybersecurity
+EV10,SEC,L,explicit,1.0,سعودة وظائف الأمن السيبراني إلزامية في الجهات المشمولة,Saudization of cybersecurity jobs mandatory for covered entities
+EV36,SEC,L,explicit,1.0,نفس الضابط في دليل التطبيق,Same control in the implementation guide
+EV16,ESIGN,L,inferred_direct,0.75,الحجية محصورة في مزودين مرخصين محلياً (كلاهما سعودي),Legal force limited to locally licensed providers (both Saudi)
+EV33,ESIGN,L,inferred_direct,0.75,الترخيص محلي من الهيئة,"Licensing is local, by DGA"
+EV38,HR,L,inferred_direct,0.75,محاسبة الوقت للموارد البشرية جزء من فئة الموارد البشرية وليست الفئة كاملة,"HR time accounting is part of the HR category, not all of it"
+EV39,DOC,L,explicit,1.0,إدارة الوثائق مذكورة بالاسم في الملف الرسمي,Document management named in the official file
+EV40,DOC,L,explicit,1.0,الأرشفة الإلكترونية مذكورة بالاسم,Electronic archiving named
+EV41,PM,L,explicit,1.0,إدارة المشاريع مذكورة بالاسم في الملف الرسمي,Project management named in the official file
+EV42,ERP,L,explicit,1.0,تخطيط موارد المؤسسات مذكور بالاسم,ERP named
+EV42,ACC,L,explicit,1.0,المحاسبة المالية مذكورة بالاسم في نفس البند,Finance accounting named in the same item
+EV43,BI,L,explicit,1.0,ذكاء الأعمال وتحليل البيانات مذكور بالاسم,BI and data analysis named
+EV44,COLLAB,L,inferred_direct,0.75,الرسائل الفورية جزء من التواصل الداخلي,Instant messaging is part of internal communication
+EV44,MKT,L,inferred_indirect,0.5,الوصف يشمل الإشعارات والربط مع مقدمي خدمات الرسائل، وهي قناة يستخدمها التسويق,"Description covers notifications and message-provider integration, a channel used by marketing"
+EV44,SUPPORT,L,inferred_indirect,0.5,الإشعارات والرسائل قناة لخدمة العملاء,Notifications and messages are a customer-service channel
+EV45,CRM,L,explicit,1.0,CRM مذكور بالاسم وساري من 2 ديسمبر 2026,"CRM named, in force from 2 Dec 2026"
+EV46,COLLAB,L,explicit,1.0,المؤتمرات المرئية من خصائص التواصل والتعاون الداخلي,Video conferencing is a core collaboration function
+EV47,COLLAB,L,inferred_direct,0.75,تطبيق محادثات مشفر قريب من التواصل الداخلي,Encrypted messaging app is close to internal communication
+EV48,SEC,L,explicit,1.0,ورقة كاملة لقطاع الأمن السيبراني,Whole cybersecurity sheet
+EV49,DOC,C,explicit,0.75,تسجيل إلزامي لمنتجات المراسلات لكنه يخص البيع للجهات الحكومية فقط,"Mandatory registration for correspondence products, limited to government buyers"
+EV50,COLLAB,C,explicit,0.75,شروط إلزامية على تطبيقات التراسل الحكومية (استضافة محلية وملكية محلية)، لكنها للجهات الحكومية فقط,"Mandatory conditions on government messaging apps (local hosting and ownership), government buyers only"
+EV51,LMS,S,inferred_direct,0.25,تقنيات التعليم تحتوي منصات التدريب الإلكتروني، لكن المسرعة منتهية (ضمن الإنجازات السابقة لمسرعات منشآت),"EdTech contains e-learning platforms, but the accelerator has ended (listed under Monsha'at past accelerators)"
+EV52,LMS,S,inferred_direct,0.25,وصول للسوق فقط (انضمام كمزود) بدون تمويل أو تسريع,"Market access only (provider onboarding), no funding or acceleration"
+EV53,LMS,S,inferred_direct,0.25,مذكرة تفاهم لتسهيل الاستثمار، وليست تمويلًا مباشرًا,"MoU to facilitate investment, not direct funding"
+EV54,BI,S,inferred_direct,0.75,البيانات مجال أوسع يحتوي تحليل البيانات وذكاء الأعمال,Data is a broader domain that contains analytics and BI
+EV55,BI,S,inferred_indirect,0.5,مسرعة للذكاء الاصطناعي، مجاور لتحليل البيانات,"AI accelerator, adjacent to analytics"
+EV56,BI,S,inferred_indirect,0.5,برنامج للذكاء الاصطناعي، مجاور لتحليل البيانات,"AI program, adjacent to analytics"
+EV57,ERP,S,explicit,0.75,ERP مذكور بالاسم، لكن الدعم للمصانع فقط,"ERP named, but support is for factories only"
+EV58,ERP,S,inferred_direct,0.75,أنظمة التخطيط في المصانع هي ERP غالبًا، والدعم للمصانع فقط,Factory planning systems are mostly ERP; factories only
+EV59,INV,S,inferred_direct,0.75,حلول التخزين التقنية تحتوي أنظمة إدارة المخزون والمستودعات,Storage tech solutions contain inventory and warehouse software
+EV60,INV,S,inferred_indirect,0.5,اللوجستيات مجاورة لإدارة المخزون,Logistics is adjacent to inventory management
+EV61,POS,S,inferred_indirect,0.25,التقنية المالية مجاورة لنقاط البيع، والمسرعة منتهية (ضمن الإنجازات السابقة لمسرعات منشآت),Fintech is adjacent to POS; the accelerator has ended (listed under Monsha'at past accelerators)
+EV61,PROC,S,inferred_indirect,0.25,إدارة الإنفاق من التقنية المالية، والمسرعة منتهية (ضمن الإنجازات السابقة لمسرعات منشآت),Spend management is fintech; the accelerator has ended (listed under Monsha'at past accelerators)
+EV21,PROC,S,inferred_indirect,0.25,إدارة الإنفاق والبطاقات من التقنية المالية,Spend management and corporate cards are fintech
+EV62,HR,S,inferred_indirect,0.25,سوق لخدمات الموارد البشرية ومنها الأنظمة الإلكترونية، وليس دعمًا لبناء المنتج,"Marketplace for HR services incl. electronic systems, not support for building the product"
+EV63,ACC,S,explicit,0.25,خاص بمزودي حلول الفوترة لكنه تمكين تقني فقط بدون تمويل,"Specific to invoicing solution providers but technical enablement only, no funding"
+EV64,ESIGN,S,explicit,0.25,خاص بشركات التصديق الرقمي لكنه استشارات فقط,Specific to digital-certification firms but advisory only
+EV74,CRM,S,inferred_indirect,0.25,منتج قائم على بيانات العملاء الشخصية يقدر يُختبر في البيئة التجريبية؛ دعم تنظيمي بدون تمويل,"Customer-data product that can be tested in the sandbox; regulatory support, no funding"
+EV74,MKT,S,inferred_indirect,0.25,التسويق الآلي يعالج بيانات شخصية ويقدر يُختبر في البيئة التجريبية؛ بدون تمويل,Marketing automation processes personal data and can be tested in the sandbox; no funding
+EV74,SUPPORT,S,inferred_indirect,0.25,أنظمة خدمة العملاء تعالج بيانات شخصية وتقدر تُختبر في البيئة التجريبية؛ بدون تمويل,Helpdesk systems process personal data and can be tested in the sandbox; no funding
+EV11,SEC,S,explicit,1.0,برامج موجهة للشركات الناشئة السيبرانية,Programs targeted at cybersecurity startups
+EV12,SEC,S,explicit,0.25,دعم مالي وإرشاد لشركات سيبرانية سعودية,Financial support and mentoring for Saudi cyber startups
+EV13,SEC,S,explicit,1.0,برنامج قائم لريادة الأعمال السيبرانية,Active cybersecurity entrepreneurship program
+EV20,POS,S,inferred_indirect,0.25,المدفوعات قريبة من نقاط البيع لكنها ليست نفس الفئة,Payments are adjacent to POS but not the same category
+EV21,POS,S,inferred_indirect,0.25,التقنية المالية قريبة من نقاط البيع,Fintech is adjacent to POS
+EV22,BI,S,inferred_indirect,0.25,الذكاء الاصطناعي قريب من تحليل البيانات لكنه ليس نفس الفئة,AI is adjacent to analytics/BI but not the same category

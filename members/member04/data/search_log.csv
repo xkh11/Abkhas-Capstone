@@ -1,0 +1,48 @@
+﻿search_id,query,language,allowed_domains,authority_target,dimension_target,results_returned,official_sources_found,outcome,notes
+Q01,القائمة الإلزامية منتجات تقنية المعلومات إدارة الوثائق إدارة المشاريع,ar,lcgpa.gov.sa|etimad.sa|mof.gov.sa|spa.gov.sa,LCGPA,L,10,SRC06|SRC08|SRC10,found,SPA confirms 4 named ICT products; other 4 unnamed
+Q02,NCA cybersecurity startups accelerator program CyberIC,en,nca.gov.sa|spa.gov.sa,NCA,S,10,SRC14|SRC15|SRC16,found,
+Q03,هيئة الحكومة الرقمية تسجيل منتجات المراسلات الحكومية,ar,dga.gov.sa|spa.gov.sa,DGA,C,10,,not_found,No official page for the 9 correspondence products (news only)
+Q04,المركز الوطني للتعليم الإلكتروني ترخيص التدريب الإلكتروني القطاع الخاص,ar,nelc.gov.sa|spa.gov.sa,NELC,C,10,SRC21|SRC22,found,May-2026 TVTC change not found officially
+Q05,Essential Cybersecurity Controls ECC-2:2024 Saudi nationals cybersecurity positions,en,nca.gov.sa,NCA,C|L,10,SRC12|SRC13|SRC35,found,
+Q06,نظام التعاملات الإلكترونية التوقيع الإلكتروني شهادة رقمية مقدم خدمات تصديق,ar,laws.boe.gov.sa|dga.gov.sa|ncdc.gov.sa,BOE/DGA,C,10,SRC17|SRC20,found,
+Q07,هيئة الحكومة الرقمية اعتماد تسجيل منتجات الاتصالات الإدارية تقييم فني,ar,dga.gov.sa|spa.gov.sa,DGA,C|L,10,SRC36,partial,Vendor classification only (cross-category)
+Q08,SAMA regulatory sandbox fintech payments startups Fintech Saudi,en,sama.gov.sa|fintechsaudi.com|spa.gov.sa,SAMA,S,10,SRC27,found,
+Q09,تنظيم خدمة الرسائل القصيرة SMS الرسائل الدعائية موافقة المستخدم هيئة الاتصالات,ar,cst.gov.sa|spa.gov.sa,CST,C,10,SRC25|SRC26,found,
+Q10,نظام حماية البيانات الشخصية المادة 25 المواد الدعائية موافقة المستلم,ar,sdaia.gov.sa|laws.boe.gov.sa|dgp.sdaia.gov.sa,SDAIA,C,10,SRC23|SRC24|SRC34,found,
+Q11,هيئة المحتوى المحلي تحديث القائمة الإلزامية تقنية المعلومات منتجات برمجيات 2025,ar,lcgpa.gov.sa|spa.gov.sa,LCGPA,L,10,SRC07|SRC08|SRC09,partial,Product names of IT updates not published in announcements
+Q12,برنامج تنمية القدرات الوطنية البرمجيات دعم الشركات الناشئة SaaS وزارة الاتصالات,ar,mcit.gov.sa|spa.gov.sa,MCIT/NTDP,S,10,SRC28|SRC29|SRC30|SRC31|SRC32,found,Only AI and fintech are category-adjacent; the rest are general
+Q13,تسجيل منتجات الاتصالات الإدارية الحكومية 9 منتجات هيئة الحكومة الرقمية 2026,ar,dga.gov.sa|spa.gov.sa,DGA,C,10,,not_found,Second attempt; still news-only
+Q14,DGA digital certification license granted companies trust services e-signature,en,dga.gov.sa|spa.gov.sa,DGA,L,10,SRC18|SRC19|SRC20,found,
+P01,(earlier session) ZATCA e-invoicing phases / Wave 25,en,zatca.gov.sa,ZATCA,C,,SRC01|SRC02,found,Query text not retained; URLs verified earlier
+P02,(earlier session) HRSD Mudad wage protection,ar,hrsd.gov.sa,HRSD,C,,SRC03,found,Query text not retained
+P03,(earlier session) MC mandatory e-payment retail,ar,mc.gov.sa,MC,C,,SRC04,found,Query text not retained
+P04,(earlier session) LCGPA / Etimad SME price preference FAQ,ar,lcgpa.gov.sa|etimad.sa,LCGPA,L,,SRC11,found,Query text not retained
+P05,(earlier session) LCGPA mandatory list document for ICT products,ar,lcgpa.gov.sa,LCGPA,L,,,not_found,Official list file not reachable; contents beyond named products unknown
+Q15,LCGPA mandatory list ICT sector products file,en,(open web),LCGPA,L,16,,not_found,No Saudi results
+Q16,القائمة الإلزامية قطاع الاتصالات وتقنية المعلومات ملف المنتجات هيئة المحتوى المحلي,ar,"(open web, extended)",LCGPA,L,9,SRC06,partial,"News only: IT 9 products, cyber 8 products; file not public"
+Q17,المعايير الفنية للمراسلات الحكومية,ar,dga.gov.sa|spa.gov.sa,DGA,C,10,,not_found,Standards document itself not found
+Q18,تعتمد تسجيل (9) منتجات للمراسلات الحكومية,ar,spa.gov.sa|dga.gov.sa (extended),DGA,C,8,SRC38|SRC39,found,Headline on dga.gov.sa news list; Raqmi messaging-app registration form found
+Q19,منشآت مسرعة أعمال قطاع تقنية الشركات الناشئة برنامج,ar,monshaat.gov.sa,Monsha'at,S,10,SRC40|SRC50|SRC54,found,EdTech and FinTech accelerators are category-adjacent; Promising Tech is general
+Q20,RDIA startups grant program technology,en,rdia.gov.sa,RDIA,S,10,SRC59,partial,"Grants by national priority (health, AI co-innovation for energy/industry/logistics, quantum, semiconductors); none for any of the 16 software categories"
+Q21,كود مسرعة حاضنة الشركات الناشئة التقنية قطاع,ar,mcit.gov.sa,MCIT/CODE,S,10,SRC45|SRC60,found,"Fintech (Tech Champions 4/5), AI (CODE AI, AI Catalyst), software and hardware accelerators"
+Q22,SDAIA startups program data AI accelerator support,en,sdaia.gov.sa,SDAIA,S,10,SRC43|SRC44,found,The Catalyst for data and AI startups; PDPL regulatory sandbox for privacy startups
+Q23,المركز الوطني للتعليم الإلكتروني الشركات الناشئة تقنيات التعليم مسرعة حاضنة,ar,nelc.gov.sa|spa.gov.sa|moe.gov.sa,NELC,S,10,SRC41|SRC42,found,
+Q24,بنك التنمية الاجتماعية تمويل المشاريع التقنية الناشئة,ar,sdb.gov.sa,SDB,S,10,SRC55|SRC56,found,General tech financing only
+Q25,تقنيات الموارد البشرية الشركات الناشئة برنامج دعم HR tech,ar,hrsd.gov.sa|hrdf.org.sa|monshaat.gov.sa|mcit.gov.sa|spa.gov.sa,HRSD/HRDF/MCIT,S,10,SRC51,partial,Tech Talent Hub only; HRDF support is wage subsidy (general)
+Q26,مسرعة الأعمال الحكومة الرقمية الشركات الناشئة GovTech,ar,dga.gov.sa|spa.gov.sa|mcit.gov.sa,DGA,S,10,,not_found,"DGA GovTech program is for government entities, not product startups; nothing for DOC, PM or COLLAB"
+Q27,تقنيات الخدمات اللوجستية الشركات الناشئة مسرعة برنامج دعم,ar,mot.gov.sa|monshaat.gov.sa|spa.gov.sa|mcit.gov.sa|nidlp.gov.sa,MOT/Monsha'at,S,10,SRC48|SRC49,found,
+Q28,Fintech Saudi accelerator program startups SAMA,en,sama.gov.sa|spa.gov.sa|cma.gov.sa,SAMA/CMA,S,10,SRC27,found,"Fintech accelerator cohorts and sandbox (fintech, not POS-specific)"
+Q29,منشآت مسرعة التجارة الإلكترونية التجزئة الشركات الناشئة,ar,monshaat.gov.sa|mc.gov.sa,Monsha'at,S,10,SRC58,partial,E-commerce programs are general (many solution types)
+Q30,برنامج التحول الرقمي للمصانع الصناعة 4.0 دعم أنظمة تخطيط الموارد,ar,mim.gov.sa|spa.gov.sa|modon.gov.sa,MIM,S,10,SRC46|SRC47,found,Grants explicitly covering ERP software for factories
+Q31,دعم المنشآت الصغيرة الفوترة الإلكترونية حلول تقنية منشآت هيئة الزكاة برنامج,ar,zatca.gov.sa|monshaat.gov.sa|spa.gov.sa,ZATCA/Monsha'at,S,10,SRC52,partial,Technical platform for solution providers; Mazaya discounts are vendor offers
+Q32,برنامج دعم الشركات الناشئة تجربة العملاء خدمة العملاء إدارة علاقات العملاء SaaS حكومي,ar,monshaat.gov.sa|mcit.gov.sa|spa.gov.sa|dga.gov.sa,Monsha'at/MCIT/DGA,S,10,,not_found,Only training courses for users of CRM/customer service; no support for CRM or helpdesk product makers
+Q33,هيئة الحكومة الرقمية الشركات الناشئة الثقة الرقمية التوقيع الإلكتروني دعم المنتجات الوطنية,ar,dga.gov.sa|spa.gov.sa,DGA,S,10,SRC53,partial,Licensing (15 firms licensed Dec 2024) and advisory service; no funding program
+Q34,منشآت الحلول الرقمية للمنشآت خصم أدوات إدارة الأعمال المحاسبة نقاط البيع,ar,monshaat.gov.sa,Monsha'at,S,10,SRC57,partial,Mazaya marketplace is general across service types
+Q35,تحفيز تبني الحلول الرقمية للمنشآت الصغيرة والمتوسطة دعم الاشتراك البرمجيات السحابية,ar,mcit.gov.sa|monshaat.gov.sa|spa.gov.sa,MCIT/Monsha'at,S,10,SRC61,partial,"Re-check for PM, CRM, DOC, COLLAB, SUPPORT, MKT: only general adoption incentives"
+Q36,برنامج دعم شركات البرمجيات الوطنية SaaS حوسبة سحابية مسرعة الحكومة,ar,mcit.gov.sa|dga.gov.sa|cst.gov.sa|spa.gov.sa|lcgpa.gov.sa,MCIT/DGA/CST,S,10,,not_found,Cloud First policy and DGA open-source program are general
+Q37,مسرعة تجربة العملاء التسويق الرقمي الشركات الناشئة برنامج حكومي,ar,gov.sa,all gov.sa,S,10,,not_found,"No CX, CRM or marketing-tech program; only training courses"
+Q38,صنع في السعودية البرمجيات الشركات التقنية الوطنية برنامج,ar,saudiexports.gov.sa|spa.gov.sa|lcgpa.gov.sa,Saudi Exports,S,10,SRC62,partial,Saudi Tech membership is general for all national tech products
+Q39,هيئة المحتوى المحلي برامج دعم المصنعين الوطنيين تطوير الموردين المحليين,ar,lcgpa.gov.sa|spa.gov.sa,LCGPA,S,10,SRC66,partial,Regulator of PM/DOC/COLLAB list: support is the mandatory list itself (already in L) plus general partnerships
+Q40,هيئة الاتصالات والفضاء والتقنية البيئة التجريبية الشركات الناشئة دعم الابتكار برنامج,ar,cst.gov.sa|spa.gov.sa,CST,S,10,SRC65,partial,Emerging-tech sandbox is general; space programs not relevant
+Q41,سدايا البيئة التجريبية التنظيمية حماية البيانات الشخصية الشركات الناشئة,ar,sdaia.gov.sa|dgp.sdaia.gov.sa|spa.gov.sa,SDAIA,S,10,SRC63|SRC64,found,"Regulator of PDPL (CRM/MKT/SUPPORT): data regulatory sandbox for KSA startups, no funding"
+T01,(team) official mandatory-list Excel supplied by the team 2026-12-05,ar,lcgpa.gov.sa,LCGPA,L,,SRC37,found,Resolves the unreadable-document nulls

@@ -1,0 +1,18 @@
+scenario,spearman,kendall,first_place,top5_overlap
+baseline,1.0,1.0,SEC,1.0
+equal,0.965,0.905,SEC,1.0
+compliance focus,0.905,0.795,SEC,1.0
+local preference focus,0.919,0.818,SEC,0.6
+support focus,0.921,0.827,SEC,0.6
+C -0.10,0.952,0.881,SEC,0.6
+C -0.05,0.97,0.917,SEC,0.6
+C +0.05,0.981,0.934,SEC,1.0
+C +0.10,0.967,0.899,SEC,1.0
+L -0.10,0.961,0.891,SEC,1.0
+L -0.05,0.993,0.969,SEC,1.0
+L +0.05,0.997,0.982,SEC,1.0
+L +0.10,0.979,0.944,SEC,0.6
+S -0.10,0.983,0.947,SEC,1.0
+S -0.05,0.991,0.97,SEC,1.0
+S +0.05,0.991,0.97,SEC,1.0
+S +0.10,0.973,0.934,SEC,0.6

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أبخص</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-title="landing.title" data-nav="home">
+<header class="topnav" id="topnav"></header>
+
+<main>
+  <section class="cover" id="top">
+    <img class="cover-image" src="assets/abkhas-hero-darker-1920.jpg" alt="" width="1920" height="1080" fetchpriority="high">
+    <div class="inner">
+      <div class="copy">
+        <span class="cover-wordmark" lang="en" dir="ltr">ABKHAS</span>
+        <h1><span class="cover-headline" data-i18n="l.title1"></span><span class="cover-subtitle" data-i18n="l.title2"></span></h1>
+        <div class="row cover-actions">
+          <a class="cover-link" href="register.html"><span data-i18n="l.heroIdea"></span><span class="route-arrow" aria-hidden="true">←</span></a>
+          <a class="cover-link" href="#categories"><span data-i18n="l.heroOpportunity"></span><span class="route-arrow" aria-hidden="true">←</span></a>
+        </div>
+      </div>
+    </div>
+    <a class="cover-discover" href="#how" data-i18n="l.heroDiscover"></a>
+  </section>
+
+  <section class="section vision-mission" id="vision-mission" aria-labelledby="vision-title mission-title">
+    <div class="container vision-mission-grid">
+      <article>
+        <h2 id="vision-title" data-i18n="l.visionTitle"></h2>
+        <p data-i18n="l.visionText"></p>
+      </article>
+      <article>
+        <h2 id="mission-title" data-i18n="l.missionTitle"></h2>
+        <p data-i18n="l.missionText"></p>
+      </article>
+    </div>
+  </section>
+
+  <hr class="vision-divider" aria-hidden="true">
+
+  <section class="section" id="who" style="padding-bottom:0">
+    <div class="container grid grid-3">
+      <article class="who-card">
+        <h3 data-i18n="l.who1"></h3>
+        <p class="muted" data-i18n="l.who1t"></p>
+        <a class="who-link" href="register.html"><span data-i18n="l.cta1"></span><span class="route-arrow" aria-hidden="true">←</span></a>
+      </article>
+      <article class="who-card">
+        <h3 data-i18n="l.who2"></h3>
+        <p class="muted" data-i18n="l.who2t"></p>
+        <a class="who-link" href="#categories"><span data-i18n="l.cta2"></span><span class="route-arrow" aria-hidden="true">←</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="how" style="padding-bottom:0">
+    <div class="container">
+      <div class="row-between" style="align-items:flex-end;margin-bottom:26px">
+        <div><span class="eyebrow display" style="color:var(--clay)" data-i18n="l.howK"></span><h2 style="font-size:clamp(1.8rem,3.4vw,2.8rem);margin:0" data-i18n="l.howTitle"></h2></div>
+        <p class="muted" style="max-width:420px;margin:0" data-i18n="l.howText"></p>
+      </div>
+      <ol class="stations" id="stations"></ol>
+    </div>
+  </section>
+
+  <section class="section" id="categories" style="padding-bottom:0">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:8px">
+        <span class="eyebrow display" style="color:var(--clay)" data-i18n="l.secK"></span>
+        <h2 style="font-size:clamp(1.8rem,3.4vw,2.8rem)" data-i18n="l.secTitle"></h2>
+        <p class="muted" style="margin:0" data-i18n="l.secText"></p>
+      </div>
+      <div class="ring" id="ring"></div>
+      <div id="ringBelow" class="ring-below"></div>
+      <div class="legend" style="justify-content:center">
+        <span><i style="background:#0E3B2E;border-radius:50%"></i><span data-i18n="l.secBig"></span></span>
+        <span><i style="background:#B98F55;border-radius:50%"></i><span data-i18n="l.secSmall"></span></span>
+      </div>
+      <p class="small muted" style="text-align:center;margin-top:10px" id="secNote"></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <div class="band sadu" aria-hidden="true"></div>
+        <div style="max-width:640px"><h2 data-i18n="l.ctaTitle"></h2><p style="margin:0;color:#D9D2C2" data-i18n="l.ctaText"></p></div>
+        <a class="btn btn-gold btn-lg" href="register.html" data-i18n="nav.start"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="legal" hidden>
+    <div class="container card">
+      <h2 id="legalTitle"></h2>
+      <p class="muted" id="legalText"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="footer"></footer>
+
+<script src="js/i18n.js"></script>
+<script src="js/data.js"></script>
+<script src="config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pages/landing.js"></script>
+</body>
+</html>

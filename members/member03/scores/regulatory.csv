@@ -1,0 +1,17 @@
+code,score,low_data
+SEC,0.925,False
+ERP,0.85,False
+ACC,0.775,False
+HR,0.675,False
+ESIGN,0.675,False
+CRM,0.625,False
+DOC,0.625,False
+COLLAB,0.625,False
+BI,0.625,False
+MKT,0.575,False
+SUPPORT,0.425,False
+PM,0.4,False
+POS,0.375,False
+LMS,0.225,False
+PROC,0.225,False
+INV,0.225,False

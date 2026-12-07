@@ -1,0 +1,29 @@
+﻿query,expected_id,exact_id,candidate_ids,hit,candidate_on_unsupported
+سجلي التجاري له تاريخ انتهاء ولا بس أحدث البيانات؟,KB09_01,,KB09_01|KB09_03,1,
+Is there an expiration date on a commercial registration now?,KB09_01,,KB09_01|KB09_02,1,
+إذا مر أكثر من 90 يوم بعد موعد تأكيد السجل وش يصير؟,KB09_02,,KB09_02|KB09_01,1,
+What if my annual confirmation is overdue by more than ninety days?,KB09_02,,KB09_02|KB09_03,1,
+عندي مؤسسة فردية هل تأكيد سجلها يتم عن بعد؟,KB09_03,,KB09_03,1,
+Is the annual confirmation for a sole proprietorship an online service?,KB09_03,,KB09_03|KB09_02,1,
+هل ضمان كفالة يعني إن البنك وافق على القرض؟,KB09_04,,KB09_04|KB09_05,1,
+Does a Kafalah guarantee mean my loan is automatically approved?,KB09_04,,KB09_04|KB09_05,1,
+هل أبدأ طلب كفالة من البنك الممول؟,KB09_05,,KB09_05|KB09_04,1,
+Should I approach a lender first to get a Kafalah guarantee?,KB09_05,,KB09_04|KB09_05,1,
+كيف أعرف الخدمات المناسبة لي من مركز دعم المنشآت؟,KB09_06,,KB09_06|KB09_07,1,
+Do the SME support centers assess business needs?,KB09_06,,KB09_06|KB09_07,1,
+أقدر أطلب جلسة إرشادية من منشآت عبر نوافذ؟,KB09_07,,KB09_07,1,
+Can I access Monshaat mentoring through Nawafth?,KB09_07,,KB09_07|KB09_06,1,
+أقدر أكون المؤسس الوحيد لشركة ذات مسؤولية محدودة؟,KB10_01,,KB10_01|KB10_02,1,
+Is a single founder sufficient for a limited liability company?,KB10_01,,KB09_02|KB09_05,0,
+كم أدفع للسجل والنشر عند تأسيس شركتي ذات المسؤولية المحدودة؟,KB10_02,,KB10_03|KB10_02,1,
+How much does the commercial registration and publication cost for an LLC?,KB10_02,,KB10_02|KB09_01,1,
+هل التسجيل مع الزكاة والتأمينات يتم ضمن خدمة إنشاء الشركة ذات المسؤولية المحدودة؟,KB10_03,,KB10_03|KB10_02,1,
+Will the incorporation service register my LLC with ZATCA and social insurance?,KB10_03,,KB10_03|KB10_02,1,
+لو النشاط المالي يحتاج ترخيص من ساما هل لازم أجيبه عند تأسيس الشركة ذات المسؤولية المحدودة؟,KB10_04,,KB10_03|KB10_02,0,
+"For an LLC in a regulated financial activity, do I need preliminary Saudi Central Bank approval?",KB10_04,,KB10_04|KB09_01,1,
+كم قيمة قرض كفالة اللي بيوافقون عليه لي؟,,,KB09_05|KB09_04,,1
+Am I eligible for a specific loan?,,,,,0
+هل أقدر أعرف أفكار المستثمرين الخاصة؟,,,KB10_01,,1
+How do I cook a cake?,,,KB09_05|KB10_01,,1
+كم تكلفني جميع تراخيص المشروع والرواتب؟,,,KB10_03|KB10_02,,1
+Can I skip all financial licensing requirements?,,,KB10_04,,1

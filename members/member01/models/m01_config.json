@@ -1,0 +1,36 @@
+{
+ "local_need_model": "LR (char)",
+ "local_need_input": "clean text",
+ "keywords_language": [
+  "عربي",
+  "العربيه",
+  "تعريب",
+  "ترجمه",
+  "الانجليزي",
+  "انجليزي"
+ ],
+ "keywords_saudi": [
+  "فاتوره",
+  "فواتير",
+  "زكاه",
+  "ضريبه",
+  "ضريبي",
+  "هجري",
+  "سعودي"
+ ],
+ "aspect_model": "SVM (char)",
+ "sentiment_choice": "Stars (baseline)",
+ "pain_negative_rule": "stars <= 2",
+ "matching_best_cv": "mpnet",
+ "matching_used_in_outputs": "mpnet",
+ "threshold_moderate": 0.192,
+ "threshold_strong": 0.338,
+ "integration_embeddings": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+ "gap_weights": [
+  0.5,
+  0.5
+ ],
+ "partial_match_gap": 0.5,
+ "label_status": "machine-assisted reference labels (no independent human verification)",
+ "seed": 42
+}

@@ -1,0 +1,641 @@
+﻿code,foreign_id,foreign_name,best_saudi_id,best_saudi_name,max_sim,feature_overlap,semantic_match,coverage_level,covered,functional_evidence,match_gap
+ACC,P284,QuickBooks Enterprise,P1099,Alwajeez Tech (الوجيز),0.446,0.8571428571428571,strong,strong,1,≥50% of foreign features also observed,0.0
+ACC,P285,Sage 50 Accounting,P126,Qoyod (قيود),0.595,0.6,strong,strong,1,≥50% of foreign features also observed,0.0
+ACC,P286,Sage 100,P1099,Alwajeez Tech (الوجيز),0.396,0.4444444444444444,strong,strong,1,<50% observed,0.0
+ACC,P287,ProfitBooks,P126,Qoyod (قيود),0.52,0.6,strong,strong,1,≥50% of foreign features also observed,0.0
+ACC,P288,TallyPrime,P126,Qoyod (قيود),0.493,0.7777777777777778,strong,strong,1,≥50% of foreign features also observed,0.0
+ACC,P289,ZarMoney,P126,Qoyod (قيود),0.452,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+ACC,P290,Accounting Seed,P173,Wafeq (وافِق),0.485,0.375,strong,strong,1,<50% observed,0.0
+ACC,P291,Synder,P126,Qoyod (قيود),0.475,0.7142857142857143,strong,strong,1,≥50% of foreign features also observed,0.0
+ACC,P292,A2X Accounting,P126,Qoyod (قيود),0.577,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+ACC,P294,Stampli,P126,Qoyod (قيود),0.479,0.4444444444444444,strong,strong,1,<50% observed,0.0
+ACC,P531,Bench,P173,Wafeq (وافِق),0.31,0.75,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ACC,P532,Refrens,P126,Qoyod (قيود),0.487,0.8333333333333334,strong,strong,1,≥50% of foreign features also observed,0.0
+ACC,P533,SaasAnt Transactions,P126,Qoyod (قيود),0.389,0.8333333333333334,strong,strong,1,≥50% of foreign features also observed,0.0
+ACC,P534,Sage 300,P173,Wafeq (وافِق),0.437,0.3333333333333333,strong,strong,1,<50% observed,0.0
+ACC,P535,Yooz,P126,Qoyod (قيود),0.542,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+ACC,P536,AvidXchange,P126,Qoyod (قيود),0.616,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+ACC,P759,Blackbaud Financial Edge NXT,P173,Wafeq (وافِق),0.444,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+ACC,P760,MYOB,P1099,Alwajeez Tech (الوجيز),0.372,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+ACC,P763,Link My Books,P1100,CashIn,0.428,0.6,strong,strong,1,≥50% of foreign features also observed,0.0
+ACC,P764,ZipBooks,P1099,Alwajeez Tech (الوجيز),0.38,0.3333333333333333,strong,strong,1,<50% observed,0.0
+ACC,P766,FloQast,P126,Qoyod (قيود),0.418,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+ACC,P767,Neat,P173,Wafeq (وافِق),0.49,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+ACC,P768,AccountEdge,P126,Qoyod (قيود),0.552,0.7142857142857143,strong,strong,1,≥50% of foreign features also observed,0.0
+ACC,P769,Workday Financial Management,P173,Wafeq (وافِق),0.527,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+ACC,P773,Manager.io,P107,NITCO EAMS,0.469,0.16666666666666666,strong,strong,1,<50% observed,0.0
+ACC,P774,botkeeper,P173,Wafeq (وافِق),0.437,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+BI,P357,Grow,P1101,Rintel,0.643,0.16666666666666666,strong,strong,1,<50% observed,0.0
+BI,P358,Simba Embedded Analytics,P1101,Rintel,0.527,0.16666666666666666,strong,strong,1,<50% observed,0.0
+BI,P359,Databox,P1101,Rintel,0.502,0.375,strong,strong,1,<50% observed,0.0
+BI,P360,Reportei,P069,EDIX by Intelmatix,0.369,0.4,strong,strong,1,<50% observed,0.0
+BI,P361,Google Analytics 360,P1101,Rintel,0.512,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+BI,P587,Klips,P1101,Rintel,0.326,0.16666666666666666,moderate,moderate,1,<50% observed,0.5
+BI,P589,ClicData,P1101,Rintel,0.434,0.2857142857142857,strong,strong,1,<50% observed,0.0
+BI,P590,IBM Cognos Analytics,P1101,Rintel,0.596,0.3333333333333333,strong,strong,1,<50% observed,0.0
+BI,P591,Board,P069,EDIX by Intelmatix,0.416,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+BI,P592,Phocas,P1101,Rintel,0.661,0.2222222222222222,strong,strong,1,<50% observed,0.0
+BI,P593,Geckoboard,P1101,Rintel,0.313,0.2,moderate,moderate,1,<50% observed,0.5
+BI,P596,Alteryx,P069,EDIX by Intelmatix,0.52,0.5714285714285714,strong,strong,1,≥50% of foreign features also observed,0.0
+BI,P597,Mode,P1101,Rintel,0.325,0.2,moderate,moderate,1,<50% observed,0.5
+BI,P598,Holistics,P069,EDIX by Intelmatix,0.555,0.375,strong,strong,1,<50% observed,0.0
+BI,P876,NinjaCat,P069,EDIX by Intelmatix,0.475,0.42857142857142855,strong,strong,1,<50% observed,0.0
+BI,P877,Planful,P069,EDIX by Intelmatix,0.475,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+BI,P878,Solver,P069,EDIX by Intelmatix,0.494,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+BI,P879,Sigma,P069,EDIX by Intelmatix,0.483,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+BI,P880,Cyfe,P1101,Rintel,0.424,0.0,strong,strong,1,<50% observed,0.0
+BI,P881,Cluvio,P1101,Rintel,0.375,0.0,strong,strong,1,<50% observed,0.0
+BI,P882,Evisions Argos,P1101,Rintel,0.305,0.2857142857142857,moderate,moderate,1,<50% observed,0.5
+BI,P883,Reach Reporting,P069,EDIX by Intelmatix,0.388,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+BI,P885,Spotfire,P1101,Rintel,0.416,0.4,strong,strong,1,<50% observed,0.0
+BI,P887,Glew,P1101,Rintel,0.574,0.2,strong,strong,1,<50% observed,0.0
+BI,P888,Informer,P1101,Rintel,0.421,0.25,strong,strong,1,<50% observed,0.0
+BI,P889,ClearPoint Strategy,P069,EDIX by Intelmatix,0.325,0.5,moderate,moderate,1,≥50% of foreign features also observed,0.5
+BI,P890,InsightSquared,P1101,Rintel,0.566,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+BI,P891,DBxtra,P1101,Rintel,0.269,0.0,moderate,moderate,1,<50% observed,0.5
+BI,P893,ChartMogul,P069,EDIX by Intelmatix,0.498,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+BI,P894,Two Minute Reports,P069,EDIX by Intelmatix,0.375,0.42857142857142855,strong,strong,1,<50% observed,0.0
+BI,P896,Heap,P1101,Rintel,0.427,0.2,strong,strong,1,<50% observed,0.0
+BI,P897,Fullstory,P069,EDIX by Intelmatix,0.539,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+BI,P898,Matomo,P069,EDIX by Intelmatix,0.537,0.6,strong,strong,1,≥50% of foreign features also observed,0.0
+BI,P899,Dreamdata,P1101,Rintel,0.427,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P204,Google Drive,P141,Seamless Enterprise (سيملس),0.342,0.5714285714285714,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P227,Slack,P141,Seamless Enterprise (سيملس),0.401,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P234,Webex,P085,Madar (مدار التواصل) by Misraj,0.198,0.3333333333333333,moderate,moderate,1,<50% observed,0.5
+COLLAB,P237,Zoom,P141,Seamless Enterprise (سيملس),0.565,0.5714285714285714,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P337,GoTo Meeting,P141,Seamless Enterprise (سيملس),0.357,0.4,strong,strong,1,<50% observed,0.0
+COLLAB,P338,Connecteam,P141,Seamless Enterprise (سيملس),0.299,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+COLLAB,P339,Evernote Teams,P141,Seamless Enterprise (سيملس),0.387,0.4,strong,strong,1,<50% observed,0.0
+COLLAB,P341,Zoho Workplace,P141,Seamless Enterprise (سيملس),0.464,0.6,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P342,Lucidspark,P141,Seamless Enterprise (سيملس),0.543,0.6,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P343,TeamViewer ONE,P141,Seamless Enterprise (سيملس),0.36,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P344,GoTo Webinar,P141,Seamless Enterprise (سيملس),0.228,0.6666666666666666,moderate,moderate,1,≥50% of foreign features also observed,0.5
+COLLAB,P346,Zoho Meeting,P141,Seamless Enterprise (سيملس),0.403,0.5555555555555556,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P347,Ringover,P085,Madar (مدار التواصل) by Misraj,0.514,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P348,Adobe Connect,P141,Seamless Enterprise (سيملس),0.43,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P351,Livestorm,P141,Seamless Enterprise (سيملس),0.407,0.375,strong,strong,1,<50% observed,0.0
+COLLAB,P353,BigMarker,P141,Seamless Enterprise (سيملس),0.378,0.8,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P354,Vonage Business Communications,P141,Seamless Enterprise (سيملس),0.438,0.5714285714285714,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P630,Miro,P141,Seamless Enterprise (سيملس),0.525,0.4,strong,strong,1,<50% observed,0.0
+COLLAB,P631,Microsoft Viva Engage,P141,Seamless Enterprise (سيملس),0.502,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P632,GoTo Connect,P085,Madar (مدار التواصل) by Misraj,0.387,0.6,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P633,Loom,P141,Seamless Enterprise (سيملس),0.167,0.6,weak,weak,0,≥50% of foreign features also observed,1.0
+COLLAB,P634,Flock,P141,Seamless Enterprise (سيملس),0.44,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P635,Pumble,P141,Seamless Enterprise (سيملس),0.499,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P636,Zulip,P141,Seamless Enterprise (سيملس),0.362,0.8333333333333334,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P637,ClickMeeting,P141,Seamless Enterprise (سيملس),0.253,0.5714285714285714,moderate,moderate,1,≥50% of foreign features also observed,0.5
+COLLAB,P638,Mattermost,P141,Seamless Enterprise (سيملس),0.472,0.5714285714285714,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P639,Rocket.Chat,P085,Madar (مدار التواصل) by Misraj,0.414,0.42857142857142855,strong,strong,1,<50% observed,0.0
+COLLAB,P640,MangoApps,P141,Seamless Enterprise (سيملس),0.339,0.6,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P642,Talkspirit,P141,Seamless Enterprise (سيملس),0.46,0.3333333333333333,strong,strong,1,<50% observed,0.0
+COLLAB,P643,Wimi,P141,Seamless Enterprise (سيملس),0.375,0.42857142857142855,strong,strong,1,<50% observed,0.0
+COLLAB,P856,Blink,P141,Seamless Enterprise (سيملس),0.439,0.4,strong,strong,1,<50% observed,0.0
+COLLAB,P857,ThoughtFarmer,P141,Seamless Enterprise (سيملس),0.536,0.5714285714285714,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P858,Zoho Cliq,P141,Seamless Enterprise (سيملس),0.509,0.5714285714285714,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P859,Bria,P141,Seamless Enterprise (سيملس),0.271,0.5,moderate,moderate,1,≥50% of foreign features also observed,0.5
+COLLAB,P860,Dailybot,P085,Madar (مدار التواصل) by Misraj,0.369,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P861,Bluescape,P141,Seamless Enterprise (سيملس),0.484,0.6,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P862,Axero,P085,Madar (مدار التواصل) by Misraj,0.328,0.75,moderate,moderate,1,≥50% of foreign features also observed,0.5
+COLLAB,P863,Brosix,P141,Seamless Enterprise (سيملس),0.425,0.4,strong,strong,1,<50% observed,0.0
+COLLAB,P864,Staffbase,P141,Seamless Enterprise (سيملس),0.379,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P865,Jostle,P141,Seamless Enterprise (سيملس),0.513,0.8,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P866,Collaboard,P141,Seamless Enterprise (سيملس),0.238,0.5714285714285714,moderate,moderate,1,≥50% of foreign features also observed,0.5
+COLLAB,P868,Wire,P085,Madar (مدار التواصل) by Misraj,0.345,0.4,strong,strong,1,<50% observed,0.0
+COLLAB,P869,Haiilo,P141,Seamless Enterprise (سيملس),0.437,0.4,strong,strong,1,<50% observed,0.0
+COLLAB,P870,Spike,P085,Madar (مدار التواصل) by Misraj,0.328,0.42857142857142855,moderate,moderate,1,<50% observed,0.5
+COLLAB,P871,Crew,P141,Seamless Enterprise (سيملس),0.425,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+COLLAB,P872,Zello,P085,Madar (مدار التواصل) by Misraj,0.409,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+CRM,P193,Bigin by Zoho,P059,Hollat,0.464,0.625,strong,strong,1,≥50% of foreign features also observed,0.0
+CRM,P194,Bitrix24,P059,Hollat,0.251,0.35714285714285715,moderate,moderate,1,<50% observed,0.5
+CRM,P208,Kommo,P059,Hollat,0.623,0.7142857142857143,strong,strong,1,≥50% of foreign features also observed,0.0
+CRM,P312,HubSpot CRM,P059,Hollat,0.551,0.4,strong,strong,1,<50% observed,0.0
+CRM,P314,Keap,P019,Chatberry (شات بيري),0.367,0.42857142857142855,strong,strong,1,<50% observed,0.0
+CRM,P316,EngageBay CRM,P059,Hollat,0.54,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+CRM,P317,eWay-CRM,P059,Hollat,0.445,0.8,strong,strong,1,≥50% of foreign features also observed,0.0
+CRM,P318,Less Annoying CRM,P059,Hollat,0.48,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+CRM,P319,Nutshell,P019,Chatberry (شات بيري),0.416,0.36363636363636365,strong,strong,1,<50% observed,0.0
+CRM,P320,Kylas Sales CRM,P059,Hollat,0.372,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+CRM,P321,folk,P059,Hollat,0.464,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+CRM,P322,Agile CRM,P059,Hollat,0.396,0.42857142857142855,strong,strong,1,<50% observed,0.0
+CRM,P324,Creatio AI CRM,P059,Hollat,0.579,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+CRM,P554,Pipeline CRM,P059,Hollat,0.51,0.4,strong,strong,1,<50% observed,0.0
+CRM,P555,Apptivo,P019,Chatberry (شات بيري),0.404,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+CRM,P556,Streak,P059,Hollat,0.469,0.4444444444444444,strong,strong,1,<50% observed,0.0
+CRM,P558,Ploomes CRM,P059,Hollat,0.403,0.625,strong,strong,1,≥50% of foreign features also observed,0.0
+CRM,P559,Sugar Sell,P059,Hollat,0.457,0.6,strong,strong,1,≥50% of foreign features also observed,0.0
+CRM,P560,Maximizer CRM,P059,Hollat,0.416,0.5714285714285714,strong,strong,1,≥50% of foreign features also observed,0.0
+CRM,P561,Vtiger CRM,P059,Hollat,0.507,0.4,strong,strong,1,<50% observed,0.0
+CRM,P562,OpenCRM,P059,Hollat,0.518,0.4,strong,strong,1,<50% observed,0.0
+CRM,P564,Claritysoft CRM,P059,Hollat,0.386,0.4,strong,strong,1,<50% observed,0.0
+CRM,P801,Xactly,P059,Hollat,0.412,0.5714285714285714,strong,strong,1,≥50% of foreign features also observed,0.0
+CRM,P803,Snov.io,P059,Hollat,0.402,0.625,strong,strong,1,≥50% of foreign features also observed,0.0
+CRM,P804,BigContacts,P059,Hollat,0.504,0.5714285714285714,strong,strong,1,≥50% of foreign features also observed,0.0
+CRM,P806,VipeCloud,P059,Hollat,0.548,0.6,strong,strong,1,≥50% of foreign features also observed,0.0
+CRM,P807,Teamgate,P059,Hollat,0.475,0.3333333333333333,strong,strong,1,<50% observed,0.0
+CRM,P808,BenchmarkONE,P059,Hollat,0.431,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+CRM,P809,GreenRope,P059,Hollat,0.494,0.5714285714285714,strong,strong,1,≥50% of foreign features also observed,0.0
+CRM,P810,Ringy,P059,Hollat,0.455,0.5714285714285714,strong,strong,1,≥50% of foreign features also observed,0.0
+CRM,P812,Prospect CRM,P059,Hollat,0.431,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+CRM,P814,Salesflare,P059,Hollat,0.439,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+CRM,P815,SuperOffice CRM,P059,Hollat,0.388,0.4444444444444444,strong,strong,1,<50% observed,0.0
+CRM,P817,Gold-Vision,P059,Hollat,0.32,0.6666666666666666,moderate,moderate,1,≥50% of foreign features also observed,0.5
+CRM,P819,OnePageCRM,P059,Hollat,0.445,0.5555555555555556,strong,strong,1,≥50% of foreign features also observed,0.0
+CRM,P820,OneHash CRM,P059,Hollat,0.282,0.6666666666666666,moderate,moderate,1,≥50% of foreign features also observed,0.5
+DOC,P198,Dropbox,P107,NITCO EAMS,0.391,0.8333333333333334,strong,strong,1,≥50% of foreign features also observed,0.0
+DOC,P204,Google Drive,P089,Masar (مسار) by Tafeel IT,0.301,0.2857142857142857,moderate,moderate,1,<50% observed,0.5
+DOC,P327,Square 9,P107,NITCO EAMS,0.268,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+DOC,P329,Confluence,P160,Tarasol (تراسل) by NVSSoft,0.3,0.6666666666666666,moderate,moderate,1,≥50% of foreign features also observed,0.5
+DOC,P330,Clinked,P107,NITCO EAMS,0.304,0.75,moderate,moderate,1,≥50% of foreign features also observed,0.5
+DOC,P331,Glasscubes,P107,NITCO EAMS,0.38,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+DOC,P332,Zoho WorkDrive,P160,Tarasol (تراسل) by NVSSoft,0.381,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+DOC,P333,Revver,P107,NITCO EAMS,0.487,0.625,strong,strong,1,≥50% of foreign features also observed,0.0
+DOC,P334,Plumsail Documents,P107,NITCO EAMS,0.409,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+DOC,P336,Qualityze Suite,P089,Masar (مسار) by Tafeel IT,0.342,0.4,strong,strong,1,<50% observed,0.0
+DOC,P619,Firmex Virtual Data Room,P107,NITCO EAMS,0.369,0.0,strong,strong,1,<50% observed,0.0
+DOC,P620,FileCloud,P107,NITCO EAMS,0.402,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+DOC,P621,pCloud Business,P107,NITCO EAMS,0.391,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+DOC,P622,Digify,P107,NITCO EAMS,0.455,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+DOC,P623,SmartVault,P107,NITCO EAMS,0.467,0.625,strong,strong,1,≥50% of foreign features also observed,0.0
+DOC,P624,Qualio,P089,Masar (مسار) by Tafeel IT,0.448,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+DOC,P837,KAWAK,P080,Leenamar archiving,0.171,0.5,weak,weak,0,≥50% of foreign features also observed,1.0
+DOC,P838,IT Glue,P107,NITCO EAMS,0.356,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+DOC,P842,Tungsten Power PDF,P107,NITCO EAMS,0.224,0.8571428571428571,moderate,moderate,1,≥50% of foreign features also observed,0.5
+DOC,P844,Bynder,P107,NITCO EAMS,0.391,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+DOC,P845,Shoeboxed,P107,NITCO EAMS,0.291,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+DOC,P846,Quip,P089,Masar (مسار) by Tafeel IT,0.202,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+DOC,P847,Veryfi,P089,Masar (مسار) by Tafeel IT,0.325,0.2857142857142857,moderate,moderate,1,<50% observed,0.5
+DOC,P848,Ideagen Quality Management,P107,NITCO EAMS,0.383,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+DOC,P851,GoFormz,P107,NITCO EAMS,0.324,0.8333333333333334,moderate,moderate,1,≥50% of foreign features also observed,0.5
+DOC,P852,DataSnipper,P089,Masar (مسار) by Tafeel IT,0.344,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+DOC,P853,Tresorit,P107,NITCO EAMS,0.422,0.8,strong,strong,1,≥50% of foreign features also observed,0.0
+DOC,P854,onPhase,P107,NITCO EAMS,0.414,0.8,strong,strong,1,≥50% of foreign features also observed,0.0
+ERP,P295,MRPeasy,P029,Dafater (دفاتر),0.61,0.2857142857142857,strong,strong,1,<50% observed,0.0
+ERP,P299,Holded,P056,HAL CRM/ERP,0.372,0.5384615384615384,strong,strong,1,≥50% of foreign features also observed,0.0
+ERP,P303,Sage X3,P029,Dafater (دفاتر),0.498,0.3,strong,strong,1,<50% observed,0.0
+ERP,P304,weclapp,P029,Dafater (دفاتر),0.688,0.2857142857142857,strong,strong,1,<50% observed,0.0
+ERP,P305,Xentral,P1527,Sutumatic ERP (صتماتيك),0.393,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+ERP,P306,Genius ERP,P029,Dafater (دفاتر),0.447,0.25,strong,strong,1,<50% observed,0.0
+ERP,P308,Cetec ERP,P029,Dafater (دفاتر),0.546,0.375,strong,strong,1,<50% observed,0.0
+ERP,P309,ProShop ERP,P029,Dafater (دفاتر),0.418,0.3333333333333333,strong,strong,1,<50% observed,0.0
+ERP,P310,Striven,P120,Penny Software,0.398,0.25,strong,strong,1,<50% observed,0.0
+ERP,P311,QT9 ERP,P029,Dafater (دفاتر),0.36,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+ERP,P539,ePROMIS ERP,P029,Dafater (دفاتر),0.592,0.3333333333333333,strong,strong,1,<50% observed,0.0
+ERP,P543,DELMIAWorks,P029,Dafater (دفاتر),0.372,0.2857142857142857,strong,strong,1,<50% observed,0.0
+ERP,P545,MIE Trak Pro,P1527,Sutumatic ERP (صتماتيك),0.44,0.8571428571428571,strong,strong,1,≥50% of foreign features also observed,0.0
+ERP,P546,xTuple,P029,Dafater (دفاتر),0.691,0.3333333333333333,strong,strong,1,<50% observed,0.0
+ERP,P547,Dolibarr,P029,Dafater (دفاتر),0.589,0.3333333333333333,strong,strong,1,<50% observed,0.0
+ERP,P548,SYSPRO,P029,Dafater (دفاتر),0.378,0.25,strong,strong,1,<50% observed,0.0
+ERP,P550,Epicor Prophet 21,P029,Dafater (دفاتر),0.568,0.25,strong,strong,1,<50% observed,0.0
+ERP,P779,Global Shop Solutions,P029,Dafater (دفاتر),0.495,0.3333333333333333,strong,strong,1,<50% observed,0.0
+ERP,P780,Unanet ERP AE,P029,Dafater (دفاتر),0.466,0.42857142857142855,strong,strong,1,<50% observed,0.0
+ERP,P781,billage,P1527,Sutumatic ERP (صتماتيك),0.296,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ERP,P782,DDI System,P120,Penny Software,0.426,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+ERP,P785,AIMS360,P029,Dafater (دفاتر),0.466,0.2857142857142857,strong,strong,1,<50% observed,0.0
+ERP,P786,Wherefour,P120,Penny Software,0.498,0.42857142857142855,strong,strong,1,<50% observed,0.0
+ERP,P787,CANIAS ERP,P029,Dafater (دفاتر),0.576,0.25,strong,strong,1,<50% observed,0.0
+ERP,P788,Priority Software,P029,Dafater (دفاتر),0.599,0.2727272727272727,strong,strong,1,<50% observed,0.0
+ERP,P789,Bind ERP,P1527,Sutumatic ERP (صتماتيك),0.296,,moderate,moderate,1,no feature evidence,0.5
+ERP,P793,Velneo,P1527,Sutumatic ERP (صتماتيك),0.296,,moderate,moderate,1,no feature evidence,0.5
+ERP,P794,Sage 200,P120,Penny Software,0.368,0.4,strong,strong,1,<50% observed,0.0
+ERP,P796,abas ERP,P029,Dafater (دفاتر),0.469,0.25,strong,strong,1,<50% observed,0.0
+ERP,P797,TOPIX,P029,Dafater (دفاتر),0.449,0.3333333333333333,strong,strong,1,<50% observed,0.0
+ERP,P799,Infor VISUAL,P1527,Sutumatic ERP (صتماتيك),0.296,0.5,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ERP,P800,ECOUNT,P029,Dafater (دفاتر),0.518,0.375,strong,strong,1,<50% observed,0.0
+ESIGN,P481,Xodo Sign,P1079,emdha (إمضاء),0.189,0.7777777777777778,weak,weak,0,≥50% of foreign features also observed,1.0
+ESIGN,P482,OneSpan Sign,P1079,emdha (إمضاء),0.24,0.6363636363636364,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P483,SignWell,P1079,emdha (إمضاء),0.234,0.7777777777777778,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P484,DigiSigner,P1079,emdha (إمضاء),0.313,0.8333333333333334,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P485,pdfFiller,P1079,emdha (إمضاء),0.069,1.0,weak,weak,0,≥50% of foreign features also observed,1.0
+ESIGN,P486,Foxit eSign,P1079,emdha (إمضاء),0.163,0.6363636363636364,weak,weak,0,≥50% of foreign features also observed,1.0
+ESIGN,P487,Nitro Sign,P1079,emdha (إمضاء),0.288,0.6363636363636364,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P488,Signeasy,P1079,emdha (إمضاء),0.251,0.7,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P628,Concord,P1079,emdha (إمضاء),0.246,0.75,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P629,Webdox,P1079,emdha (إمضاء),0.296,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P708,Signaturely,P1079,emdha (إمضاء),0.239,0.8333333333333334,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P709,DocHub,P1079,emdha (إمضاء),0.184,0.7142857142857143,weak,weak,0,≥50% of foreign features also observed,1.0
+ESIGN,P711,Blueink,P1079,emdha (إمضاء),0.28,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P712,Mifiel,P1079,emdha (إمضاء),0.281,0.6666666666666666,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P713,Signable,P1079,emdha (إمضاء),0.327,0.7142857142857143,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P714,Formstack Sign,P1079,emdha (إمضاء),0.259,0.7777777777777778,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P715,SIGNiX,P1079,emdha (إمضاء),0.315,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P717,BoldSign,P1079,emdha (إمضاء),0.284,0.7,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P719,SigniFlow,P1079,emdha (إمضاء),0.253,0.6666666666666666,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P1035,eZsign,P1079,emdha (إمضاء),0.253,0.8571428571428571,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P1036,Infocert Sign,P1079,emdha (إمضاء),0.228,0.6666666666666666,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P1038,PDCflow,P1079,emdha (إمضاء),0.211,0.8571428571428571,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P1040,inSign,P1079,emdha (إمضاء),0.264,0.75,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P1043,CINCEL,P1079,emdha (إمضاء),0.271,0.75,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P1044,Encyro,P1079,emdha (إمضاء),0.211,0.5714285714285714,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P1046,RazorSign,P1079,emdha (إمضاء),0.274,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P1048,Legalesign,P1079,emdha (إمضاء),0.264,0.8333333333333334,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P1049,ContractHero,P1079,emdha (إمضاء),0.291,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P1050,Signority,P1079,emdha (إمضاء),0.306,0.625,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P1053,GetAccept,P1079,emdha (إمضاء),0.215,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P1060,MOXIS,P1079,emdha (إمضاء),0.2,0.6666666666666666,moderate,moderate,1,≥50% of foreign features also observed,0.5
+ESIGN,P1061,SpotDraft,P1079,emdha (إمضاء),0.284,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+HR,P238,TalentHR,P1078,Resal (رصال),0.407,0.2222222222222222,strong,strong,1,<50% observed,0.0
+HR,P240,Leapsome,P074,Jisr (جسر),0.48,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P241,Paycom,P179,ZenHR,0.42,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P242,Oyster,P179,ZenHR,0.472,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P244,Multiplier,P179,ZenHR,0.424,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P245,HR Partner,P074,Jisr (جسر),0.507,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P246,PerformYard,P1078,Resal (رصال),0.376,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P247,ADP Workforce Now,P074,Jisr (جسر),0.404,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P249,isolved,P074,Jisr (جسر),0.559,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P250,Workable,P179,ZenHR,0.496,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P251,Dayforce,P074,Jisr (جسر),0.324,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+HR,P252,Deputy,P179,ZenHR,0.403,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P253,PurelyHR,P117,palm.hr,0.487,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P254,Remote,P179,ZenHR,0.515,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P256,RUN Powered by ADP,P074,Jisr (جسر),0.454,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P257,Homebase,P074,Jisr (جسر),0.402,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P258,Zoho Payroll,P090,Menaitech (MenaHR/MenaPAY),0.451,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P260,Justworks,P179,ZenHR,0.489,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P261,OnPay,P074,Jisr (جسر),0.347,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P489,QuickBooks Time,P179,ZenHR,0.309,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+HR,P490,Achievers,P1078,Resal (رصال),0.48,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P491,CEIPAL ATS,P179,ZenHR,0.397,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P493,Workleap,P1078,Resal (رصال),0.481,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P494,Access PeopleHR,P179,ZenHR,0.455,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P495,Square Payroll,P074,Jisr (جسر),0.405,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P496,Calamari,P117,palm.hr,0.393,0.4,strong,strong,1,<50% observed,0.0
+HR,P497,APS Payroll,P179,ZenHR,0.548,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P498,WebHR,P117,palm.hr,0.498,0.4,strong,strong,1,<50% observed,0.0
+HR,P499,Sprout,P074,Jisr (جسر),0.46,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P500,HotSchedules,P1078,Resal (رصال),0.382,0.3333333333333333,strong,strong,1,<50% observed,0.0
+HR,P503,Humanity Schedule,P179,ZenHR,0.435,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P504,Sage HR,P117,palm.hr,0.481,0.4,strong,strong,1,<50% observed,0.0
+HR,P505,Buk,P179,ZenHR,0.543,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P506,Reward Gateway,P1078,Resal (رصال),0.411,0.3333333333333333,strong,strong,1,<50% observed,0.0
+HR,P507,Proliant,P179,ZenHR,0.503,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P508,SurePayroll,P074,Jisr (جسر),0.329,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+HR,P509,greytHR,P074,Jisr (جسر),0.53,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P510,Bizneo HR,P074,Jisr (جسر),0.493,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P511,Mitratech Perform,P117,palm.hr,0.461,0.3333333333333333,strong,strong,1,<50% observed,0.0
+HR,P512,When I Work,P1078,Resal (رصال),0.348,0.2,strong,strong,1,<50% observed,0.0
+HR,P722,Arcoro,P074,Jisr (جسر),0.387,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P723,TimeClock Plus,P179,ZenHR,0.476,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P724,ADP Comprehensive Services,P1078,Resal (رصال),0.341,0.25,strong,strong,1,<50% observed,0.0
+HR,P725,Xoxoday,P1078,Resal (رصال),0.462,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P728,Cezanne HR,P117,palm.hr,0.511,0.36363636363636365,strong,strong,1,<50% observed,0.0
+HR,P729,BrightHR,P074,Jisr (جسر),0.462,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P730,Employment Hero,P1078,Resal (رصال),0.505,0.2222222222222222,strong,strong,1,<50% observed,0.0
+HR,P731,AssessTEAM,P117,palm.hr,0.423,0.42857142857142855,strong,strong,1,<50% observed,0.0
+HR,P733,Rotageek,P179,ZenHR,0.481,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P734,Sling,P179,ZenHR,0.304,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+HR,P735,Agendrix,P074,Jisr (جسر),0.342,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P737,Pandapé,P179,ZenHR,0.491,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P738,Employee Navigator,P117,palm.hr,0.456,0.6,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P739,OrangeHRM,P074,Jisr (جسر),0.471,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P742,Info-Tech HRMS,P117,palm.hr,0.431,0.3333333333333333,strong,strong,1,<50% observed,0.0
+HR,P743,Worky,P117,palm.hr,0.544,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P744,Netchex,P179,ZenHR,0.573,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P745,JobAdder,P1078,Resal (رصال),0.452,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P746,Rise,P179,ZenHR,0.47,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P747,Qulture.Rocks,P117,palm.hr,0.338,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P748,Runa,P074,Jisr (جسر),0.48,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P749,Mirro,P074,Jisr (جسر),0.594,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P750,Payworks,P179,ZenHR,0.484,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P752,ClockIt,P179,ZenHR,0.29,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+HR,P754,CEIPAL Workforce,P179,ZenHR,0.397,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P756,BerniePortal,P074,Jisr (جسر),0.501,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P757,Vacation Tracker,P074,Jisr (جسر),0.283,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+HR,P758,Napta,P179,ZenHR,0.452,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+HR,P823,Loxo,P117,palm.hr,0.256,0.3333333333333333,moderate,moderate,1,<50% observed,0.5
+INV,P288,TallyPrime,P126,Qoyod (قيود),0.493,0.7777777777777778,strong,strong,1,≥50% of foreign features also observed,0.0
+INV,P299,Holded,P126,Qoyod (قيود),0.575,0.46153846153846156,strong,strong,1,<50% observed,0.0
+INV,P457,Stocksmith,P126,Qoyod (قيود),0.302,0.5,moderate,moderate,1,≥50% of foreign features also observed,0.5
+INV,P458,ShipHero,P1072,Omniful,0.485,0.6,strong,strong,1,≥50% of foreign features also observed,0.0
+INV,P459,Wasp Inventory,P1072,Omniful,0.369,0.5454545454545454,strong,strong,1,≥50% of foreign features also observed,0.0
+INV,P461,SKU IQ,P126,Qoyod (قيود),0.409,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+INV,P463,CartonCloud,P1072,Omniful,0.483,0.5454545454545454,strong,strong,1,≥50% of foreign features also observed,0.0
+INV,P464,Thrive Inventory,P130,Rewaa (رواء),0.299,0.4444444444444444,moderate,moderate,1,<50% observed,0.5
+INV,P552,Acctivate Inventory Management,P126,Qoyod (قيود),0.357,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+INV,P553,Extensiv Order Management,P1072,Omniful,0.4,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+INV,P684,Finale Inventory,P126,Qoyod (قيود),0.539,0.5555555555555556,strong,strong,1,≥50% of foreign features also observed,0.0
+INV,P685,Linnworks,P1072,Omniful,0.462,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+INV,P686,CoreIMS,P1072,Omniful,0.411,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+INV,P687,SalesWarp,P1072,Omniful,0.348,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+INV,P778,Marketman,P1072,Omniful,0.308,0.5555555555555556,moderate,moderate,1,≥50% of foreign features also observed,0.5
+INV,P1003,GoCodes,P126,Qoyod (قيود),0.357,0.5555555555555556,strong,strong,1,≥50% of foreign features also observed,0.0
+INV,P1004,Statii,P1072,Omniful,0.317,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+INV,P1005,Vyapar,P126,Qoyod (قيود),0.571,0.6,strong,strong,1,≥50% of foreign features also observed,0.0
+INV,P1006,Trunk,P126,Qoyod (قيود),0.325,0.75,moderate,moderate,1,≥50% of foreign features also observed,0.5
+INV,P1008,Cavallo,P1072,Omniful,0.394,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+INV,P1010,Timly,P1072,Omniful,0.321,0.5714285714285714,moderate,moderate,1,≥50% of foreign features also observed,0.5
+INV,P1011,InfoPlus,P1072,Omniful,0.375,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+INV,P1012,SellerChamp,P1072,Omniful,0.28,0.5,moderate,moderate,1,≥50% of foreign features also observed,0.5
+LMS,P021,Classera (+ LeadXera),P071,Jadarat (جدارات) by ENTLAQA,0.463,0.25,strong,strong,1,<50% observed,0.0
+LMS,P197,Docebo,P106,Naseej (نسيج),0.278,0.3,moderate,moderate,1,<50% observed,0.5
+LMS,P230,TalentLMS,P103,MSAAQ (مساق),0.426,0.0,strong,strong,1,<50% observed,0.0
+LMS,P400,LearnWorlds,P103,MSAAQ (مساق),0.441,0.0,strong,strong,1,<50% observed,0.0
+LMS,P401,SkyPrep,P103,MSAAQ (مساق),0.357,0.0,strong,strong,1,<50% observed,0.0
+LMS,P404,iSpring LMS,P103,MSAAQ (مساق),0.44,0.0,strong,strong,1,<50% observed,0.0
+LMS,P405,CYPHER Learning,P103,MSAAQ (مساق),0.324,0.0,moderate,moderate,1,<50% observed,0.5
+LMS,P406,WorkRamp,P103,MSAAQ (مساق),0.414,0.0,strong,strong,1,<50% observed,0.0
+LMS,P407,GoSkills,P103,MSAAQ (مساق),0.347,0.0,strong,strong,1,<50% observed,0.0
+LMS,P408,Continu,P106,Naseej (نسيج),0.356,0.3333333333333333,strong,strong,1,<50% observed,0.0
+LMS,P409,Coursebox,P103,MSAAQ (مساق),0.253,0.0,moderate,moderate,1,<50% observed,0.5
+LMS,P410,Zoho Learn,P103,MSAAQ (مساق),0.351,0.0,strong,strong,1,<50% observed,0.0
+LMS,P411,Absorb,P103,MSAAQ (مساق),0.387,0.0,strong,strong,1,<50% observed,0.0
+LMS,P412,Schoox,P103,MSAAQ (مساق),0.415,0.0,strong,strong,1,<50% observed,0.0
+LMS,P413,LearnUpon,P106,Naseej (نسيج),0.303,0.375,moderate,moderate,1,<50% observed,0.5
+LMS,P415,Easy LMS,P103,MSAAQ (مساق),0.493,0.0,strong,strong,1,<50% observed,0.0
+LMS,P416,TrainerCentral,P103,MSAAQ (مساق),0.469,0.125,strong,strong,1,<50% observed,0.0
+LMS,P417,LatitudeLearning,P103,MSAAQ (مساق),0.473,0.0,strong,strong,1,<50% observed,0.0
+LMS,P418,Thought Industries,P038,Elham (إلهام),0.214,0.25,moderate,moderate,1,<50% observed,0.5
+LMS,P419,eFront,P106,Naseej (نسيج),0.452,0.3333333333333333,strong,strong,1,<50% observed,0.0
+LMS,P420,Academy Of Mine,P103,MSAAQ (مساق),0.506,0.0,strong,strong,1,<50% observed,0.0
+LMS,P600,Trainual,P103,MSAAQ (مساق),0.308,0.0,moderate,moderate,1,<50% observed,0.5
+LMS,P601,iHasco,P103,MSAAQ (مساق),0.426,0.0,strong,strong,1,<50% observed,0.0
+LMS,P602,Litmos,P106,Naseej (نسيج),0.363,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+LMS,P603,LearnDash,P103,MSAAQ (مساق),0.326,0.0,moderate,moderate,1,<50% observed,0.5
+LMS,P875,Axonify,P106,Naseej (نسيج),0.423,0.6,strong,strong,1,≥50% of foreign features also observed,0.0
+LMS,P944,Udemy Business,P103,MSAAQ (مساق),0.298,0.0,moderate,moderate,1,<50% observed,0.5
+LMS,P946,Chronus,P103,MSAAQ (مساق),0.3,0.0,moderate,moderate,1,<50% observed,0.5
+LMS,P947,Arlo Training Management Software,P103,MSAAQ (مساق),0.407,0.0,strong,strong,1,<50% observed,0.0
+LMS,P948,Mindtickle,P106,Naseej (نسيج),0.342,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+LMS,P949,Thrive,P038,Elham (إلهام),0.284,0.3,moderate,moderate,1,<50% observed,0.5
+LMS,P950,WizIQ LMS,P103,MSAAQ (مساق),0.39,0.0,strong,strong,1,<50% observed,0.0
+LMS,P951,Pluralsight,P106,Naseej (نسيج),0.291,0.5,moderate,moderate,1,≥50% of foreign features also observed,0.5
+LMS,P952,Trakstar Learn,P106,Naseej (نسيج),0.155,1.0,weak,weak,0,≥50% of foreign features also observed,1.0
+LMS,P953,Looop,P103,MSAAQ (مساق),0.376,0.0,strong,strong,1,<50% observed,0.0
+LMS,P955,DigitalChalk,P103,MSAAQ (مساق),0.437,0.0,strong,strong,1,<50% observed,0.0
+LMS,P956,Tovuti,P103,MSAAQ (مساق),0.553,0.0,strong,strong,1,<50% observed,0.0
+LMS,P957,Cloud Assess,P103,MSAAQ (مساق),0.302,0.0,moderate,moderate,1,<50% observed,0.5
+LMS,P958,eloomi,P106,Naseej (نسيج),0.282,0.75,moderate,moderate,1,≥50% of foreign features also observed,0.5
+LMS,P959,Kallidus Learn,P038,Elham (إلهام),0.396,0.6,strong,strong,1,≥50% of foreign features also observed,0.0
+LMS,P960,LearningStone,P103,MSAAQ (مساق),0.24,0.0,moderate,moderate,1,<50% observed,0.5
+LMS,P961,Acadle,P106,Naseej (نسيج),0.321,0.4,moderate,moderate,1,<50% observed,0.5
+LMS,P962,BRIDGE,P103,MSAAQ (مساق),0.356,0.0,strong,strong,1,<50% observed,0.0
+MKT,P468,Xtremepush,P170,Unifonic,0.427,0.8571428571428571,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P469,CleverTap,P1075,4jawaly (فورجوالي),0.39,0.5555555555555556,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P470,Customer.io,P1075,4jawaly (فورجوالي),0.45,0.7142857142857143,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P473,MailerLite,P1075,4jawaly (فورجوالي),0.378,0.5714285714285714,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P474,SendPulse,P1075,4jawaly (فورجوالي),0.505,0.6363636363636364,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P475,SendGrid,P1075,4jawaly (فورجوالي),0.377,0.7142857142857143,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P476,GetResponse,P1075,4jawaly (فورجوالي),0.353,0.5714285714285714,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P477,iContact,P1075,4jawaly (فورجوالي),0.381,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P478,EmailOctopus,P1075,4jawaly (فورجوالي),0.343,0.6,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P479,Systeme.io,P170,Unifonic,0.295,0.75,moderate,moderate,1,≥50% of foreign features also observed,0.5
+MKT,P688,Mailjet,P1075,4jawaly (فورجوالي),0.414,0.5714285714285714,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P689,Campaigner,P1075,4jawaly (فورجوالي),0.397,0.625,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P690,Robly,P1075,4jawaly (فورجوالي),0.297,0.625,moderate,moderate,1,≥50% of foreign features also observed,0.5
+MKT,P691,lemlist,P1074,Taqnyat (تقنيات),0.423,0.7142857142857143,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P692,Poptin,P1075,4jawaly (فورجوالي),0.345,0.625,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P693,ContactPigeon,P170,Unifonic,0.409,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P694,Encharge,P1075,4jawaly (فورجوالي),0.383,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P695,Cyberimpact,P1075,4jawaly (فورجوالي),0.409,0.5714285714285714,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P698,Kit,P1074,Taqnyat (تقنيات),0.24,0.42857142857142855,moderate,moderate,1,<50% observed,0.5
+MKT,P699,VBOUT,P170,Unifonic,0.372,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P700,Dotdigital,P1075,4jawaly (فورجوالي),0.384,0.7272727272727273,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P703,Braze,P1076,Msegat (مسجات),0.321,0.75,moderate,moderate,1,≥50% of foreign features also observed,0.5
+MKT,P704,LeadSquared,P084,Lucidya (لوسيديا),0.37,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P705,Bird,P1075,4jawaly (فورجوالي),0.497,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P706,Acumbamail,P1075,4jawaly (فورجوالي),0.392,0.625,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P1016,Attentive,P1075,4jawaly (فورجوالي),0.43,0.5555555555555556,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P1017,OneSignal,P1075,4jawaly (فورجوالي),0.578,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P1018,Salesmate,P084,Lucidya (لوسيديا),0.413,0.4444444444444444,strong,strong,1,<50% observed,0.0
+MKT,P1019,Envoke,P1075,4jawaly (فورجوالي),0.343,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P1020,emBlue,P1075,4jawaly (فورجوالي),0.343,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P1021,HighLevel,P084,Lucidya (لوسيديا),0.416,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P1022,Ontraport,P1075,4jawaly (فورجوالي),0.346,0.625,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P1023,Platformly,P170,Unifonic,0.292,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+MKT,P1024,Whatagraph,P170,Unifonic,0.401,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P1025,Wisepops,P1075,4jawaly (فورجوالي),0.303,0.625,moderate,moderate,1,≥50% of foreign features also observed,0.5
+MKT,P1026,ActiveDEMAND,P1078,Resal (رصال),0.289,0.3333333333333333,moderate,moderate,1,<50% observed,0.5
+MKT,P1027,OptinMonster,P170,Unifonic,0.201,0.625,moderate,moderate,1,≥50% of foreign features also observed,0.5
+MKT,P1028,Elastic Email,P1075,4jawaly (فورجوالي),0.333,0.5714285714285714,moderate,moderate,1,≥50% of foreign features also observed,0.5
+MKT,P1029,Connectif,P1075,4jawaly (فورجوالي),0.461,0.8,strong,strong,1,≥50% of foreign features also observed,0.0
+MKT,P1031,Zenvia,P170,Unifonic,0.335,0.8333333333333334,moderate,moderate,1,≥50% of foreign features also observed,0.5
+MKT,P1032,Involve.me,P1075,4jawaly (فورجوالي),0.268,0.5714285714285714,moderate,moderate,1,≥50% of foreign features also observed,0.5
+MKT,P1033,SalesNexus,P084,Lucidya (لوسيديا),0.417,0.4444444444444444,strong,strong,1,<50% observed,0.0
+MKT,P1034,Iterable,P1075,4jawaly (فورجوالي),0.291,0.5714285714285714,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PM,P194,Bitrix24,P008,AstenAI,0.318,0.5,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PM,P263,Zoho Projects,P008,AstenAI,0.376,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+PM,P264,Airtable,P008,AstenAI,0.263,0.8571428571428571,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PM,P265,Accelo,P008,AstenAI,0.315,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PM,P266,kintone,P008,AstenAI,0.186,1.0,weak,weak,0,≥50% of foreign features also observed,1.0
+PM,P267,Zoho Sprints,P008,AstenAI,0.28,0.8571428571428571,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PM,P268,Quire,P008,AstenAI,0.397,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+PM,P269,GitLab,P008,AstenAI,0.197,0.6666666666666666,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PM,P270,GanttPRO,P008,AstenAI,0.38,0.8888888888888888,strong,strong,1,≥50% of foreign features also observed,0.0
+PM,P271,Avaza,P008,AstenAI,0.299,0.9,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PM,P272,Businessmap,P008,AstenAI,0.389,0.8333333333333334,strong,strong,1,≥50% of foreign features also observed,0.0
+PM,P273,OpenProject,P008,AstenAI,0.424,0.8181818181818182,strong,strong,1,≥50% of foreign features also observed,0.0
+PM,P274,Aha!,P008,AstenAI,0.285,0.75,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PM,P275,ProofHub,P008,AstenAI,0.279,0.875,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PM,P276,Scoro,P008,AstenAI,0.378,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+PM,P277,YouTrack,P008,AstenAI,0.312,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PM,P278,Freedcamp,P008,AstenAI,0.22,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PM,P279,Quickbase,P008,AstenAI,0.25,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PM,P280,BigTime,P008,AstenAI,0.524,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+PM,P281,Productive,P008,AstenAI,0.348,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+PM,P282,Podio,P008,AstenAI,0.367,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+PM,P283,Celoxis,P008,AstenAI,0.498,0.9,strong,strong,1,≥50% of foreign features also observed,0.0
+PM,P513,Paymo,P008,AstenAI,0.341,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+PM,P514,Harvest,P008,AstenAI,0.293,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PM,P516,Kantata,P008,AstenAI,0.293,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PM,P517,IBM Targetprocess,P008,AstenAI,0.445,0.8571428571428571,strong,strong,1,≥50% of foreign features also observed,0.0
+PM,P518,Birdview,P008,AstenAI,0.289,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PM,P519,Nifty,P008,AstenAI,0.274,0.8888888888888888,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PM,P520,Favro,P008,AstenAI,0.362,0.8333333333333334,strong,strong,1,≥50% of foreign features also observed,0.0
+PM,P521,ActiveCollab,P008,AstenAI,0.286,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PM,P522,Flowlu,P008,AstenAI,0.242,0.875,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PM,P523,Shortcut,P008,AstenAI,0.271,0.8333333333333334,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PM,P524,ProjectManager,P008,AstenAI,0.479,0.9090909090909091,strong,strong,1,≥50% of foreign features also observed,0.0
+PM,P527,Freelo,P008,AstenAI,0.246,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PM,P528,ProWorkflow,P008,AstenAI,0.313,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PM,P529,Todoist,P008,AstenAI,0.316,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PM,P530,MeisterTask,P044,Eyenak (عيناك),0.111,0.4444444444444444,weak,weak,0,<50% observed,1.0
+PM,P821,Hive,P008,AstenAI,0.387,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+PM,P822,WorkflowMAX,P008,AstenAI,0.469,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+PM,P824,Time Doctor,P044,Eyenak (عيناك),0.179,0.0,weak,weak,0,<50% observed,1.0
+PM,P825,Deltek Replicon Time Tracking,P008,AstenAI,0.345,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+PM,P827,Workamajig,P008,AstenAI,0.441,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+PM,P828,Agiled,P008,AstenAI,0.293,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PM,P829,ConnectWise PSA,P008,AstenAI,0.3,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PM,P830,Open DevOps,P008,AstenAI,0.345,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+PM,P831,Streamtime,P008,AstenAI,0.439,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+PM,P832,Zenkit,P008,AstenAI,0.424,0.8333333333333334,strong,strong,1,≥50% of foreign features also observed,0.0
+PM,P834,Workzone,P008,AstenAI,0.327,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PM,P835,Prism PPM,P008,AstenAI,0.365,0.8571428571428571,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P439,RetailEdge,P1100,CashIn,0.609,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P440,KORONA POS,P1100,CashIn,0.453,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P441,eHopper,P126,Qoyod (قيود),0.378,0.5454545454545454,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P443,PayPal Point of Sale,P1100,CashIn,0.536,0.625,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P444,CAKE POS,P1100,CashIn,0.252,0.625,moderate,moderate,1,≥50% of foreign features also observed,0.5
+POS,P445,Square for Retail,P1100,CashIn,0.471,0.5454545454545454,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P446,Rezku POS,P1100,CashIn,0.362,0.6,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P447,GoTab POS,P1100,CashIn,0.416,0.4444444444444444,strong,strong,1,<50% observed,0.0
+POS,P448,Restroworks,P1064,Noqqat POS (نقاط),0.65,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P449,SpotOn,P1100,CashIn,0.476,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P451,Lavu,P1100,CashIn,0.394,0.6,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P452,Aloha Cloud,P1100,CashIn,0.413,0.625,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P453,Lightspeed Restaurant,P1100,CashIn,0.484,0.5454545454545454,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P454,Gofrugal,P130,Rewaa (رواء),0.437,0.8888888888888888,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P455,Bindo POS,P1100,CashIn,0.516,0.5555555555555556,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P673,PHP Point of Sale,P1100,CashIn,0.458,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P675,WooPOS,P126,Qoyod (قيود),0.373,0.5555555555555556,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P676,POS Nation for Retail,P1100,CashIn,0.505,0.7142857142857143,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P677,Rain POS,P1100,CashIn,0.356,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P678,LS Retail,P130,Rewaa (رواء),0.375,0.7777777777777778,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P680,XEPOS,P1100,CashIn,0.534,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P681,Flipdish,P130,Rewaa (رواء),0.356,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P682,NCR Voyix,P1100,CashIn,0.385,0.6,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P683,Retail Pro,P1100,CashIn,0.324,0.5714285714285714,moderate,moderate,1,≥50% of foreign features also observed,0.5
+POS,P777,Poster POS,P126,Qoyod (قيود),0.349,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P986,Cassa In Cloud,P126,Qoyod (قيود),0.552,0.6,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P987,eposbuddy,P1523,Neo Leap,0.363,0.3333333333333333,strong,strong,1,<50% observed,0.0
+POS,P989,RQ Retail Management,P1100,CashIn,0.471,0.7142857142857143,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P992,POSIM,P1063,Nearpay (نيرباي),0.323,0.25,moderate,moderate,1,<50% observed,0.5
+POS,P993,Hike,P126,Qoyod (قيود),0.45,0.5714285714285714,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P996,AccuPOS,P1063,Nearpay (نيرباي),0.35,0.2857142857142857,strong,strong,1,<50% observed,0.0
+POS,P998,Sapaad,P1100,CashIn,0.363,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+POS,P999,ready2order,P1100,CashIn,0.298,0.5714285714285714,moderate,moderate,1,≥50% of foreign features also observed,0.5
+POS,P1002,Invu POS,P1100,CashIn,0.467,0.0,strong,strong,1,<50% observed,0.0
+PROC,P223,Rydoo,P120,Penny Software,0.419,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P225,SAP Concur,P120,Penny Software,0.412,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P235,Zoho Expense,P120,Penny Software,0.374,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P294,Stampli,P120,Penny Software,0.512,0.4444444444444444,strong,strong,1,<50% observed,0.0
+PROC,P421,Precoro,P120,Penny Software,0.642,0.7272727272727273,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P424,ProcureDesk,P120,Penny Software,0.416,0.7,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P425,Tradogram,P120,Penny Software,0.497,0.8,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P426,Spendwise,P120,Penny Software,0.459,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P427,Procurify,P120,Penny Software,0.49,0.7,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P429,Expeni,P120,Penny Software,0.418,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P431,Navan,P120,Penny Software,0.273,0.5,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PROC,P433,BILL Spend & Expense,P120,Penny Software,0.448,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P434,Perk,P120,Penny Software,0.315,0.5,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PROC,P435,Expensya,P144,SiFi,0.459,0.8,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P436,TravelBank,P120,Penny Software,0.294,0.25,moderate,moderate,1,<50% observed,0.5
+PROC,P437,Moss,P120,Penny Software,0.4,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P438,Spendesk,P144,SiFi,0.49,0.7142857142857143,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P604,Ramp,P144,SiFi,0.465,0.8,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P605,Payhawk,P144,SiFi,0.435,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P606,Tipalti,P120,Penny Software,0.398,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P607,Order.co,P120,Penny Software,0.495,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P608,Fraxion,P120,Penny Software,0.562,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P611,TYASuite,P120,Penny Software,0.388,0.8888888888888888,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P612,Eyvo eBuyerAssist 2.0,P120,Penny Software,0.469,0.8888888888888888,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P613,ProcurePro,P120,Penny Software,0.463,0.8333333333333334,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P615,Spendflo,P120,Penny Software,0.455,0.8571428571428571,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P616,PayEm,P120,Penny Software,0.442,0.7142857142857143,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P617,Esker,P120,Penny Software,0.415,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P618,Hivebuy,P120,Penny Software,0.42,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P775,Rindegastos,P144,SiFi,0.12,0.5,weak,weak,0,≥50% of foreign features also observed,1.0
+PROC,P964,Zip,P120,Penny Software,0.531,0.8333333333333334,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P965,ApprovalMax,P120,Penny Software,0.461,0.7142857142857143,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P967,Promena,P120,Penny Software,0.567,0.8333333333333334,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P968,Simfoni,P120,Penny Software,0.522,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P970,Spendbase,P144,SiFi,0.337,0.8,moderate,moderate,1,≥50% of foreign features also observed,0.5
+PROC,P972,GoProcure,P120,Penny Software,0.5,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P974,Basware,P120,Penny Software,0.389,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P976,Claritum,P109,Nqoodlet (نقودلت),0.48,0.4,strong,strong,1,<50% observed,0.0
+PROC,P977,Pivot,P120,Penny Software,0.4,0.3333333333333333,strong,strong,1,<50% observed,0.0
+PROC,P979,Approveit,P120,Penny Software,0.371,0.8333333333333334,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P980,Vendr,P120,Penny Software,0.597,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P981,Kodiak Hub,P120,Penny Software,0.466,0.8333333333333334,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P982,Corcentric,P144,SiFi,0.384,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+PROC,P984,SourceDay,P120,Penny Software,0.517,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P196,Cisco Secure Client,P025,COGNNA Nexus,0.479,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P380,ManageEngine Endpoint Central,P025,COGNNA Nexus,0.392,0.7777777777777778,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P382,NinjaOne,P028,Cyberani (Aramco Digital),0.327,0.875,moderate,moderate,1,≥50% of foreign features also observed,0.5
+SEC,P386,Acronis Cyber Protect,P025,COGNNA Nexus,0.427,0.875,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P387,OpenText Core Endpoint Protection,P028,Cyberani (Aramco Digital),0.389,0.5714285714285714,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P389,JumpCloud,P028,Cyberani (Aramco Digital),0.404,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P390,Auth0,P025,COGNNA Nexus,0.533,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P391,Keeper Business Password Manager,P025,COGNNA Nexus,0.291,0.875,moderate,moderate,1,≥50% of foreign features also observed,0.5
+SEC,P392,Bitwarden,P028,Cyberani (Aramco Digital),0.103,0.6,weak,weak,0,≥50% of foreign features also observed,1.0
+SEC,P393,LastPass,P025,COGNNA Nexus,0.31,0.6,moderate,moderate,1,≥50% of foreign features also observed,0.5
+SEC,P394,1Password,P028,Cyberani (Aramco Digital),0.454,0.6,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P395,Jamf Pro,P025,COGNNA Nexus,0.396,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P396,Dashlane for Business,P025,COGNNA Nexus,0.397,0.8333333333333334,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P397,ManageEngine ADManager Plus,P025,COGNNA Nexus,0.413,0.7142857142857143,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P398,Zoho Vault,P028,Cyberani (Aramco Digital),0.251,0.5,moderate,moderate,1,≥50% of foreign features also observed,0.5
+SEC,P399,Netskope One Platform,P028,Cyberani (Aramco Digital),0.534,0.8333333333333334,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P645,WatchGuard Endpoint Security,P028,Cyberani (Aramco Digital),0.429,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P646,ThreatLocker Zero Trust Platform,P028,Cyberani (Aramco Digital),0.565,0.625,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P647,OneLogin,P025,COGNNA Nexus,0.532,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P649,DNSFilter,P028,Cyberani (Aramco Digital),0.435,0.7142857142857143,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P650,Check Point SASE,P028,Cyberani (Aramco Digital),0.433,0.8571428571428571,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P652,Microsoft Defender XDR,P028,Cyberani (Aramco Digital),0.369,0.5714285714285714,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P653,ConnectWise SIEM,P028,Cyberani (Aramco Digital),0.482,0.5454545454545454,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P655,IBM Security MaaS360,P028,Cyberani (Aramco Digital),0.429,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P656,Microsoft Defender for Endpoint,P028,Cyberani (Aramco Digital),0.344,0.7777777777777778,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P657,Cisco Secure Endpoint,P028,Cyberani (Aramco Digital),0.411,0.7142857142857143,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P659,Heimdal Next-Gen Endpoint Antivirus,P028,Cyberani (Aramco Digital),0.334,0.6666666666666666,moderate,moderate,1,≥50% of foreign features also observed,0.5
+SEC,P660,OpenVPN Access Server,P025,COGNNA Nexus,0.367,0.8333333333333334,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P661,WatchGuard AuthPoint,P028,Cyberani (Aramco Digital),0.307,0.6,moderate,moderate,1,≥50% of foreign features also observed,0.5
+SEC,P663,RSA SecurID,P025,COGNNA Nexus,0.408,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P665,ManageEngine ADAudit Plus,P025,COGNNA Nexus,0.331,0.75,moderate,moderate,1,≥50% of foreign features also observed,0.5
+SEC,P667,Zscaler,P102,"Mozn (OSOS, FOCAL)",0.45,0.42857142857142855,strong,strong,1,<50% observed,0.0
+SEC,P668,Ping Identity,P025,COGNNA Nexus,0.354,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P670,miniOrange,P025,COGNNA Nexus,0.48,0.7,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P671,NordLayer,P028,Cyberani (Aramco Digital),0.473,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P672,FusionAuth,P025,COGNNA Nexus,0.42,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P934,DriveLock,P028,Cyberani (Aramco Digital),0.401,0.5555555555555556,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P935,Uptycs,P028,Cyberani (Aramco Digital),0.439,0.7142857142857143,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P938,Emsisoft Anti-Malware,P028,Cyberani (Aramco Digital),0.447,0.6,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P941,Teleport,P025,COGNNA Nexus,0.457,0.8,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P942,Harmony Endpoint,P028,Cyberani (Aramco Digital),0.338,0.625,strong,strong,1,≥50% of foreign features also observed,0.0
+SEC,P943,HP Wolf Security,P028,Cyberani (Aramco Digital),0.255,0.6666666666666666,moderate,moderate,1,≥50% of foreign features also observed,0.5
+SUPPORT,P202,Freshchat,P170,Unifonic,0.399,0.7142857142857143,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P209,LiveChat,P1074,Taqnyat (تقنيات),0.493,0.5555555555555556,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P222,respond.io,P036,DOO,0.598,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P232,tawk.to,P059,Hollat,0.57,0.7777777777777778,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P362,HappyFox Help Desk,P036,DOO,0.374,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P363,LiveAgent,P170,Unifonic,0.501,0.7,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P364,ManageEngine ServiceDesk Plus,P1096,WideBot AI (وايد بوت),0.467,0.5,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P366,Freshservice,P059,Hollat,0.426,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P367,Vivantio,P1096,WideBot AI (وايد بوت),0.295,0.7142857142857143,moderate,moderate,1,≥50% of foreign features also observed,0.5
+SUPPORT,P368,InvGate Service Management,P059,Hollat,0.398,0.8333333333333334,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P370,Vision Helpdesk,P059,Hollat,0.406,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P372,Tidio,P059,Hollat,0.476,0.8333333333333334,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P374,Crisp,P059,Hollat,0.425,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P375,HelpDesk,P059,Hollat,0.426,0.875,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P376,Missive,P1074,Taqnyat (تقنيات),0.448,0.6666666666666666,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P377,SysAid,P059,Hollat,0.462,0.8333333333333334,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P378,Kustomer,P059,Hollat,0.58,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P379,BOSSDesk,P059,Hollat,0.408,0.5714285714285714,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P567,SolarWinds Service Desk,P1096,WideBot AI (وايد بوت),0.326,0.6666666666666666,moderate,moderate,1,≥50% of foreign features also observed,0.5
+SUPPORT,P568,Five9,P084,Lucidya (لوسيديا),0.471,0.8888888888888888,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P569,Superchat,P036,DOO,0.462,0.8333333333333334,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P570,Milvus,P059,Hollat,0.283,1.0,moderate,moderate,1,≥50% of foreign features also observed,0.5
+SUPPORT,P571,Genesys Cloud CX,P170,Unifonic,0.582,0.8333333333333334,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P573,JustCall,P059,Hollat,0.456,0.875,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P574,LogMeIn Resolve,P1096,WideBot AI (وايد بوت),0.26,0.6666666666666666,moderate,moderate,1,≥50% of foreign features also observed,0.5
+SUPPORT,P575,Issuetrak,P059,Hollat,0.421,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P576,HelpCrunch,P059,Hollat,0.532,0.7777777777777778,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P577,Kayako,P059,Hollat,0.521,0.9,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P578,TeamDynamix,P170,Unifonic,0.535,0.8,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P579,Tiledesk,P170,Unifonic,0.465,0.9,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P580,Gist,P1096,WideBot AI (وايد بوت),0.342,0.7777777777777778,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P581,Hiver,P059,Hollat,0.532,0.9,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P582,Teamwork Desk,P1096,WideBot AI (وايد بوت),0.336,0.5,moderate,moderate,1,≥50% of foreign features also observed,0.5
+SUPPORT,P583,Gladly,P059,Hollat,0.535,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P584,UJET,P059,Hollat,0.454,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P585,Supportbench,P059,Hollat,0.32,0.8571428571428571,moderate,moderate,1,≥50% of foreign features also observed,0.5
+SUPPORT,P900,Glassix,P1096,WideBot AI (وايد بوت),0.604,0.875,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P901,OTRS,P1096,WideBot AI (وايد بوت),0.448,0.8,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P903,Sprinklr,P059,Hollat,0.434,0.8888888888888888,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P904,Groove,P1096,WideBot AI (وايد بوت),0.404,0.7,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P905,Assembled,P1096,WideBot AI (وايد بوت),0.519,0.7142857142857143,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P907,osTicket,P059,Hollat,0.394,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P908,Lansweeper,P084,Lucidya (لوسيديا),0.301,0.75,moderate,moderate,1,≥50% of foreign features also observed,0.5
+SUPPORT,P909,Mojo Helpdesk,P059,Hollat,0.399,0.8333333333333334,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P911,eDesk,P1096,WideBot AI (وايد بوت),0.498,0.7272727272727273,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P913,SherpaDesk,P059,Hollat,0.334,0.6,moderate,moderate,1,≥50% of foreign features also observed,0.5
+SUPPORT,P914,Giva,P036,DOO,0.406,0.8571428571428571,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P915,Deepser,P1096,WideBot AI (وايد بوت),0.354,0.7,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P916,Froged,P170,Unifonic,0.542,0.8333333333333334,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P917,CloudRadial,P059,Hollat,0.488,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P921,HaloITSM,P1096,WideBot AI (وايد بوت),0.37,0.6,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P922,Locobuzz,P059,Hollat,0.518,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P923,GLPI,P059,Hollat,0.274,0.75,moderate,moderate,1,≥50% of foreign features also observed,0.5
+SUPPORT,P925,Kapture CX,P059,Hollat,0.534,1.0,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P926,Deskpro,P059,Hollat,0.477,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P927,ThriveDesk,P1096,WideBot AI (وايد بوت),0.467,0.7272727272727273,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P928,UseResponse,P059,Hollat,0.361,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P929,SupportBee,P059,Hollat,0.47,0.75,strong,strong,1,≥50% of foreign features also observed,0.0
+SUPPORT,P930,Jitbit Helpdesk,P059,Hollat,0.506,0.75,strong,strong,1,≥50% of foreign features also observed,0.0

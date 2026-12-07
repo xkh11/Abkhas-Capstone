@@ -1,0 +1,76 @@
+[
+  {
+    "question": "What are the requirements for transferring personal data outside Saudi Arabia?",
+    "before": [
+      "D06_0007",
+      "D06_0001",
+      "D06_0027"
+    ],
+    "after": [
+      "D03_0001",
+      "D04_0002",
+      "D04_0011"
+    ]
+  },
+  {
+    "question": "What safeguards apply to personal data transfers abroad?",
+    "before": [
+      "D06_0058",
+      "D06_0041",
+      "D06_0059"
+    ],
+    "after": [
+      "D04_0006",
+      "D04_0000",
+      "D03_0006"
+    ]
+  },
+  {
+    "question": "Do I need a risk assessment for transferring personal information overseas?",
+    "before": [
+      "D06_0028",
+      "D06_0010",
+      "D05_0009"
+    ],
+    "after": [
+      "D03_0014",
+      "D03_0013",
+      "D04_0011"
+    ]
+  },
+  {
+    "question": "How can I establish a limited liability company in Saudi Arabia?",
+    "before": [
+      "D06_0007",
+      "D06_0004",
+      "D06_0049"
+    ],
+    "after": [
+      "GUIDE_LLC_P02"
+    ]
+  },
+  {
+    "question": "كيف أؤسس شركة ذات مسؤولية محدودة؟",
+    "before": [
+      "D03_0008",
+      "D08_0017",
+      "N04_0343"
+    ],
+    "after": [
+      "GUIDE_LLC_P02"
+    ]
+  },
+  {
+    "question": "كم رسوم تأسيس شركة ذات مسؤولية محدودة؟",
+    "before": [
+      "N12_0144",
+      "N12_0145",
+      "N12_0143"
+    ],
+    "after": [
+      "N12_0144",
+      "N12_0145",
+      "N12_0143"
+    ]
+  }
+]

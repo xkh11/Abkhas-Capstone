@@ -1,0 +1,16 @@
+{
+ "selected_model": "Holt-Winters",
+ "selection_rule": "lowest validation MAE over 12 months",
+ "xgb_params": {
+  "max_depth": 6,
+  "n_estimators": 200,
+  "learning_rate": 0.03
+ },
+ "lstm_units": 64,
+ "gru_units": 16,
+ "last_complete_month": "2026-10",
+ "forecast_months": "2026-11 to 2027-10",
+ "score_formula": "clip(0.5 + growth, 0, 1)",
+ "interval_test_coverage": 0.67,
+ "seed": 42
+}

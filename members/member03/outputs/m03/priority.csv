@@ -1,0 +1,17 @@
+﻿code,category,gap,pain,demand,regulatory,priority,priority_min,priority_max,level,missing,low_data,weak,evidence,saudi_products,gap_rel,pain_rel,demand_rel,regulatory_rel,gap_low,pain_low,demand_low,regulatory_low,name,score
+PM,إدارة المشاريع,0.1765986394557823,0.22448979591836735,1.0,0.4,66,66,66,high,False,True,False,exploratory,10,25.0,100.0,100.0,25.0,False,True,False,False,Project management,0.66
+ACC,المحاسبة والفوترة,0.07500000000000001,0.02147239263803681,0.948073394495413,0.775,44,44,44,high,False,False,False,supported,31,6.0,9.0,93.0,79.0,False,False,False,False,Accounting and invoicing,0.44
+BI,تحليل البيانات وذكاء الأعمال,0.12058823529411763,0.12244897959183673,0.30303140096618353,0.625,26,26,26,medium,False,True,False,exploratory,8,14.0,54.0,0.0,57.0,False,True,False,False,Business intelligence,0.26
+DOC,إدارة الوثائق والأرشفة,0.1105952380952381,0.0022935779816513763,0.5844186046511626,0.625,25,25,25,medium,False,True,False,exploratory,7,12.0,1.0,40.0,57.0,False,True,False,False,Document management,0.25
+ERP,تخطيط موارد المؤسسات,0.04645833333333333,0.006329113924050633,0.5100916380297824,0.85,23,23,23,medium,False,False,False,supported,15,0.0,2.0,30.0,89.0,False,False,False,False,ERP,0.23
+SEC,الأمن السيبراني,0.11830357142857142,0.0072992700729927005,0.33322033898305103,0.925,21,21,21,medium,False,False,False,supported,9,14.0,3.0,4.0,100.0,False,False,False,False,Cybersecurity,0.21
+LMS,التدريب الإلكتروني للموظفين,0.2149345930232558,0.00099601593625498,0.5638528896672506,0.225,21,21,21,medium,False,True,False,exploratory,6,33.0,0.0,37.0,0.0,False,True,False,False,Employee training,0.21
+HR,الموارد البشرية والرواتب,0.049758454106280194,0.006900517538815411,0.512577030812325,0.675,20,20,20,low,False,False,False,supported,12,1.0,3.0,30.0,64.0,False,False,False,False,HR and payroll,0.2
+POS,نقاط البيع,0.09528186274509803,0.010126582278481013,0.5229054054054054,0.375,17,17,17,low,False,False,False,supported,21,9.0,4.0,32.0,21.0,False,False,False,False,Point of sale,0.17
+ESIGN,التوقيع الإلكتروني,0.5625,0.0297951582867784,,0.675,61,43,73,high,True,True,True,insufficient,3,100.0,13.0,,64.0,True,False,True,False,E-signature,0.61
+CRM,إدارة علاقات العملاء,0.13842592592592592,0.09174311926605505,,0.625,34,24,54,high,True,True,False,exploratory,10,18.0,41.0,,57.0,False,False,True,False,CRM,0.34
+MKT,التسويق الآلي,0.13311531007751937,0.07142857142857142,,0.575,29,20,50,high,True,True,True,insufficient,9,17.0,32.0,,50.0,False,True,True,False,Marketing automation,0.29
+COLLAB,التواصل والتعاون الداخلي,0.09265010351966874,0.017678708685626442,,0.625,19,13,43,low,True,True,True,insufficient,4,9.0,7.0,,57.0,False,True,True,False,Team communication,0.19
+INV,إدارة المخزون,0.12126358695652174,0.03418803418803419,,0.225,12,8,38,low,True,True,True,insufficient,9,14.0,15.0,,0.0,False,True,True,False,Inventory,0.12
+SUPPORT,خدمة العملاء والدعم الفني,0.06002824858757063,0.023255813953488372,,0.425,11,8,38,low,True,True,True,insufficient,12,3.0,10.0,,29.0,False,True,True,False,Customer support,0.11
+PROC,المشتريات وإدارة الإنفاق,0.04772727272727272,0.02702702702702703,,0.225,4,3,33,low,True,True,True,insufficient,7,0.0,12.0,,0.0,False,True,True,False,Procurement,0.04

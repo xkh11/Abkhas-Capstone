@@ -1,0 +1,17 @@
+code,score,low_data,method,growth_pct,historical_mean,forecast_mean,reliability_level
+ACC,0.948073394495413,False,"Holt-Winters, 12-month forecast; score = 0.5 + growth",44.81,54.5,78.92,Medium
+BI,0.30303140096618353,False,"Holt-Winters, 12-month forecast; score = 0.5 + growth",-19.7,69.0,55.41,Low
+COLLAB,,True,no usable Saudi series,,,,Insufficient Data
+CRM,,True,no usable Saudi series,,,,Insufficient Data
+DOC,0.5844186046511626,False,"Holt-Winters, 12-month forecast; score = 0.5 + growth",8.44,53.75,58.29,Medium
+ERP,0.5100916380297824,False,"Holt-Winters, 12-month forecast; score = 0.5 + growth",1.01,72.75,73.48,Low
+ESIGN,,True,no usable Saudi series,,,,Insufficient Data
+HR,0.512577030812325,False,"Holt-Winters, 12-month forecast; score = 0.5 + growth",1.26,59.5,60.25,High
+INV,,True,no usable Saudi series,,,,Insufficient Data
+LMS,0.5638528896672506,False,"Holt-Winters, 12-month forecast; score = 0.5 + growth",6.39,47.58,50.62,Low
+MKT,,True,no usable Saudi series,,,,Insufficient Data
+PM,1.0,False,"Holt-Winters, 12-month forecast; score = 0.5 + growth",63.27,51.42,83.95,Medium
+POS,0.5229054054054054,False,"Holt-Winters, 12-month forecast; score = 0.5 + growth",2.29,86.33,88.31,Low
+PROC,,True,no usable Saudi series,,,,Insufficient Data
+SEC,0.33322033898305103,False,"Holt-Winters, 12-month forecast; score = 0.5 + growth",-16.68,34.42,28.68,Medium
+SUPPORT,,True,no usable Saudi series,,,,Insufficient Data
