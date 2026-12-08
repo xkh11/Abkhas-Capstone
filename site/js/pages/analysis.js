@@ -103,7 +103,7 @@ W.boot(async function () {
         <div class="chat-log" data-log aria-live="polite"></div>
         <div class="chips hur-prompts">${[1, 2, 3].map(n => `<button type="button" data-hq="${n}">${esc(t(hq + n, { cat: cn }))}</button>`).join("")}</div>
         <form class="chat-input" data-form><label for="hq" class="sr-only">${t("hur.ask")}</label>
-          <input class="input" id="hq" data-input autocomplete="off" maxlength="1000" placeholder="${t("hur.ask")}">
+          <textarea class="input" rows="1" id="hq" data-input autocomplete="off" maxlength="1000" placeholder="${t("hur.ask")}"></textarea>
           <button class="btn btn-primary" type="submit" aria-label="${t("chat.send")}">${icon("send", 18).replace("<svg", '<svg class="flip"')}</button></form>
       </aside></div>`;
     const hur = W.mountChat(content.querySelector(".hur"), { key: "chat_hur_" + (project?.id || code), role: "hur", hello: t("hur.hello", { cat: cn }),

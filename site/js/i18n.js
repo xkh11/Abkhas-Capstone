@@ -6,7 +6,7 @@ window.I18N = {
     "project.loadError": "تعذّر تحميل بيانات الصفحة. تحقّق من الاتصال أو سجّل الدخول مرة ثانية.",
     "project.saveError": "تعذّر الحفظ. تحقّق من الاتصال وحاول مرة ثانية.",
     "project.dbSetup": "جداول المشاريع غير متاحة في اتصال Supabase الحالي.",
-    "project.noServer": "الحفظ يحتاج السيرفر. افتح الموقع من http://localhost:8000 بدل Live Server.",
+    "project.noServer": "حفظ المشاريع ما هو مفعّل: السيرفر يحتاج إعدادات Supabase (SUPABASE_URL وSUPABASE_ANON_KEY)، وافتح الموقع من السيرفر مو من Live Server.",
     "project.sessionError": "جلسة الحساب غير متاحة. سجّل الدخول من جديد وحاول مرة ثانية.",
     "project.accessError": "قاعدة البيانات رفضت حفظ المشروع لهذا الحساب. تحقّق من صلاحيات جدول المشاريع.",
     "project.notFound": "المشروع غير موجود في حسابك.",

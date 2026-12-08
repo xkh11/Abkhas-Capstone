@@ -940,3 +940,6 @@ html[dir="ltr"] .hur-head img { left: auto; right: 0; }
   .shaheen-fab button { transition: transform .24s ease; }
   .shaheen-fab button:hover { transform: scale(1.06); }
 }
+/* chat boxes grow with the text (app.js sets the height) */
+.chat-input { align-items: flex-end; }
+.chat-input textarea { resize: none; line-height: 1.5; max-height: 9.5em; overflow-y: auto; }

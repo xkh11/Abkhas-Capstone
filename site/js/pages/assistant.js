@@ -15,7 +15,7 @@ W.boot(function () {
         <section class="chat-panel" id="chatBox">
           <div class="chat-log" data-log aria-live="polite"></div>
           <form class="chat-input" data-form><label for="q" class="sr-only">${t("chat.placeholder")}</label>
-            <input class="input" id="q" data-input autocomplete="off" maxlength="1000" placeholder="${t("shaheen.ask")}">
+            <textarea class="input" rows="1" id="q" data-input autocomplete="off" maxlength="1000" placeholder="${t("shaheen.ask")}"></textarea>
             <button class="btn btn-primary" type="submit" aria-label="${t("chat.send")}">${icon("send", 18).replace("<svg", '<svg class="flip"')}</button></form>
         </section>
       </div>`;

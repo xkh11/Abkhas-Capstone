@@ -431,7 +431,7 @@
           <button class="icon-btn" type="button" data-close aria-label="${t("common.close")}" style="background:transparent;border:0">${icon("close", 20)}</button></div>
         <div class="chat-log" data-log aria-live="polite"></div>
         <form class="chat-input" data-form><label class="sr-only" for="shq">${t("chat.placeholder")}</label>
-          <input class="input" id="shq" data-input autocomplete="off" placeholder="${t("shaheen.ask")}" maxlength="1000">
+          <textarea class="input" rows="1" id="shq" data-input autocomplete="off" placeholder="${t("shaheen.ask")}" maxlength="1000"></textarea>
           <button class="btn btn-primary" type="submit" aria-label="${t("chat.send")}">${icon("send", 18).replace("<svg", '<svg class="flip"')}</button></form>
       </section>`;
     document.body.appendChild(wrap);
@@ -520,6 +520,24 @@
       }
     });
   }
+
+  // chat boxes: grow with the text, Enter sends, Shift+Enter adds a new line
+  const growChat = e => {
+    const box = e.target.closest?.(".chat-input textarea");
+    if (box) { box.style.height = "auto"; box.style.height = box.scrollHeight + 2 + "px"; }
+  };
+  document.addEventListener("input", growChat);
+  document.addEventListener("focusin", growChat);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.target.matches?.(".chat-input textarea")) {
+      e.preventDefault();
+      e.target.form.requestSubmit();
+    }
+  });
+  document.addEventListener("submit", e => {
+    const box = e.target.querySelector?.("textarea");
+    if (box) box.style.height = "";
+  });
 
   window.W = { t, lang: () => lang, onLang, textPreferences, setTextPreference, icon, esc, fmt, L, qs, cats, catByCode, catName, monthName, currentCat, badge, statusBadge, toast,
     priceLabel, arabicLabel, pct, evaluate, scores, suggestedPrice, suggestCategory, gauge, lineChart, hbars, recommendations, retrieve, boot, applyLang, D, mountChat, msgHtml, askAssistant };

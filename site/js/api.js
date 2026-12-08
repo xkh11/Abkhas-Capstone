@@ -242,7 +242,8 @@ window.CONFIG = Object.assign({
     },
     async saveIdea(idea, { requireRemote = false } = {}) {
       const userId = await projectOwner();
-      if (requireRemote && !sb) {
+      // no Supabase settings at all (local accounts): keep the project in this browser instead of blocking Hur
+      if (requireRemote && !sb && hasAuthConfig) {
         throw Object.assign(new Error("Project database unavailable"), { code: "PROJECT_CONFIG" });
       }
       if (sb) {

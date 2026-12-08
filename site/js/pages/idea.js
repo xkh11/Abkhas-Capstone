@@ -136,8 +136,8 @@ W.boot(async function () {
           ${question.options?.length ? `<div class="chips hur-prompts">${question.options.map(([value, label]) =>
             `<button type="button" data-choice="${esc(value)}" ${busy ? "disabled" : ""}>${esc(label)}</button>`).join("")}</div>` : ""}
           <form class="chat-input" data-answer><label class="sr-only" for="idea-answer">إجابتك</label>
-            <input class="input" id="idea-answer" name="answer" maxlength="1000" required autocomplete="off"
-              placeholder="${question.options?.length ? "اختر من الخيارات أو اكتب إجابتك…" : "اكتب إجابتك…"}" ${busy ? "disabled" : ""}>
+            <textarea class="input" rows="1" id="idea-answer" name="answer" maxlength="1000" required autocomplete="off"
+              placeholder="${question.options?.length ? "اختر من الخيارات أو اكتب إجابتك…" : "اكتب إجابتك…"}" ${busy ? "disabled" : ""}></textarea>
             <button class="btn btn-primary" ${busy ? "disabled" : ""}>إرسال</button></form>
           ${question.optional ? `<button class="btn btn-ghost" type="button" data-skip ${busy ? "disabled" : ""}>تخطّي السؤال</button>` : ""}
           ${status}
@@ -170,7 +170,7 @@ W.boot(async function () {
           ${project.analysis ? `<div class="chips hur-prompts">${[1, 2, 3].map(n =>
             `<button type="button" data-hq="${n}">${esc(t("hur.p" + n))}</button>`).join("")}</div>` : ""}
           <form class="chat-input" data-form><label class="sr-only" for="idea-chat">اسأل حُرّ</label>
-            <input class="input" id="idea-chat" data-input maxlength="1000" autocomplete="off" placeholder="اسأل حُرّ عن نتائج التحليل…">
+            <textarea class="input" rows="1" id="idea-chat" data-input maxlength="1000" autocomplete="off" placeholder="اسأل حُرّ عن نتائج التحليل…"></textarea>
             <button class="btn btn-primary" aria-label="إرسال">${icon("send", 18)}</button></form>
           ${project.analysis ? status : ""}
         </aside>
@@ -202,7 +202,7 @@ W.boot(async function () {
   function saveError(error, fallback) {
     if (error.code === "PROJECT_SESSION") return t("project.sessionError");
     if (error.code === "42501") return t("project.accessError");
-    // No Supabase settings: the page was opened without the backend (Live Server or a file), which serves /config.js
+    // No Supabase settings: the backend has no SUPABASE_URL/ANON_KEY, or the page was opened without the backend (it serves /config.js)
     if (error.code === "PROJECT_CONFIG") return t("project.noServer");
     if (["PGRST205", "42P01"].includes(error.code)) return t("project.dbSetup");
     return fallback;
