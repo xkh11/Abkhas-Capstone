@@ -212,10 +212,9 @@ def create_app(assistant=None, recommender=None, store=None, environ=os.environ,
     async def security_headers(request, call_next):
         response = await call_next(request)
         response.headers['X-Content-Type-Options'] = 'nosniff'
-        if request.url.path in {
-            '/founder-profile.html', '/login.html', '/register.html',
-            '/js/pages/profile.js', '/js/pages/auth.js', '/css/styles.css', '/css/frontend-pages.css',
-        }:
+        # site files: the browser checks for a newer copy each time (a cheap 304 if unchanged),
+        # so an update shows without Ctrl+F5
+        if not request.url.path.startswith('/api/') and 'cache-control' not in response.headers:
             response.headers['Cache-Control'] = 'no-cache'
         return response
 

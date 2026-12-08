@@ -130,6 +130,13 @@ def test_site_is_served(setup):
     assert client.get('/js/app.js').status_code == 200
 
 
+def test_site_files_are_rechecked_so_updates_show(setup):
+    client = setup[0]
+    for path in ['/', '/js/app.js', '/css/styles.css', '/js/pages/market.js']:
+        assert client.get(path).headers['cache-control'] == 'no-cache'
+    assert client.get('/config.js').headers['cache-control'] == 'no-store'  # its own header stays
+
+
 def test_memory_store_keeps_order_and_limits():
     s = MemoryStore(conversations=2, messages=3)
     a = s.start()

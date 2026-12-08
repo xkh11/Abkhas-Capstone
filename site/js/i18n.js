@@ -342,7 +342,7 @@ window.I18N = {
 
     "analysis.title": "تحليل فرصة التوطين", "analysis.sub": "مؤشر أولوية التوطين وأبعاده الأربعة، مع الأدلة والمصادر.", "analysis.choose": "المجال",
     "analysis.score": "مؤشر أولوية التوطين", "analysis.of": "من 100", "analysis.level.high": "أولوية مرتفعة", "analysis.level.mid": "أولوية متوسطة", "analysis.level.low": "أولوية منخفضة",
-    "analysis.meaning": "يجمع المؤشر أربعة أبعاد بأوزان: فجوة التغطية 30%، وألم العميل 25%، ونمو الطلب 30%، والدفع التنظيمي 15%. كل ما زاد الرقم، زادت فرصة نجاح بديل سعودي.",
+    "analysis.meaning": "يجمع المؤشر أربعة أبعاد بأوزان: فجوة التغطية 30%، وألم العميل 25%، ونمو الطلب 30%، والدفع التنظيمي 15%. كل ما زاد الرقم، زادت أولوية المجال للتوطين مقارنة بباقي المجالات. وهو ترتيب نسبي، وليس احتمال نجاح.",
     "analysis.prelimNote": "هذا مؤشر أولي: محسوب من البيانات المتوفرة الحين. بُعد ألم العميل بانتظار نموذج تحليل المراجعات، فتوزع وزنه على الأبعاد الموجودة. الرقم النهائي يظهر بعد ربط النماذج.",
     "analysis.dims": "الأبعاد الأربعة",
     "dim.gap": "فجوة السوق المحلية", "dim.pain": "ألم العميل", "dim.demand": "نمو الطلب", "dim.reg": "الدفع التنظيمي",
@@ -744,7 +744,7 @@ window.I18N = {
 
     "analysis.title": "Localization Opportunity Analysis", "analysis.sub": "The localization priority index and its four dimensions, with evidence and sources.", "analysis.choose": "Category",
     "analysis.score": "Localization Priority Score", "analysis.of": "out of 100", "analysis.level.high": "High priority", "analysis.level.mid": "Medium priority", "analysis.level.low": "Low priority",
-    "analysis.meaning": "The index combines four weighted dimensions: coverage gap 30%, customer pain 25%, demand growth 30% and regulatory push 15%. The higher the number, the better the chance for a Saudi alternative.",
+    "analysis.meaning": "The index combines four weighted dimensions: coverage gap 30%, customer pain 25%, demand growth 30% and regulatory push 15%. The higher the number, the higher the category ranks for localization against the others. It is a relative ranking, not a chance of success.",
     "analysis.prelimNote": "This is a preliminary index computed from the data available now. The customer pain dimension is awaiting the review-analysis model, so its weight is spread over the other dimensions. The final score appears once the models are connected.",
     "analysis.dims": "The four dimensions",
     "dim.gap": "Local Market Gap", "dim.pain": "Customer Pain Points", "dim.demand": "Demand Growth", "dim.reg": "Regulatory Support",

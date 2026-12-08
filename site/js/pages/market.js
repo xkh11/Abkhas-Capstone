@@ -4,7 +4,10 @@ W.boot(function () {
   const rows = cats.map(c => ({ c, e: evaluate(c.code) }));
   const dimensions = ["gap", "pain", "demand", "reg"];
   let sortBy = "priority";
-  let selected = rows.reduce((best, row) => row.e.priority > best.e.priority ? row : best, rows[0]);
+  // a category missing a score has a partial priority, so it comes after the complete ones (as in recommender.priority_table)
+  const partial = e => dimensions.some(dim => !Number.isFinite(e[dim]));
+  const order = (a, b) => (sortBy === "priority" ? partial(a.e) - partial(b.e) : 0) || (b.e[sortBy] ?? -1) - (a.e[sortBy] ?? -1);
+  let selected = [...rows].sort(order)[0];
 
   function renderDetails() {
     const { c, e } = selected;
@@ -32,7 +35,7 @@ W.boot(function () {
   }
 
   function render() {
-    const sorted = [...rows].sort((a, b) => (b.e[sortBy] ?? -1) - (a.e[sortBy] ?? -1));
+    const sorted = [...rows].sort(order);
     content.innerHTML = `
       <div class="page-head"><div><h1 style="font-size:1.6rem">${t("market.title")}</h1></div>
         <div class="field market-sort"><label for="sort">${t("market.sort")}</label>
