@@ -129,10 +129,7 @@ W.boot(function () {
   if (login) {
     bindForm(login, {
       email: emailError,
-      password: () => {
-        if (!password.value) return required;
-        if (password.value.length < 8) return "auth.err.password";
-      }
+      password: () => !password.value && required
     }, async () => {
       await AuthService.login({ email: $("email").value.trim(), password: password.value });
       go();

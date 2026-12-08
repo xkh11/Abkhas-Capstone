@@ -182,6 +182,7 @@ html[dir="rtl"] .flip { transform: scaleX(-1); }
 .form-section { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-bottom: 18px; background: var(--paper); }
 .form-section legend { font-weight: 700; padding: 0 8px; }
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 18px; }
+.profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 16px 20px; }
 
 /* ---------- tables ---------- */
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }

@@ -212,6 +212,11 @@ def create_app(assistant=None, recommender=None, store=None, environ=os.environ,
     async def security_headers(request, call_next):
         response = await call_next(request)
         response.headers['X-Content-Type-Options'] = 'nosniff'
+        if request.url.path in {
+            '/founder-profile.html', '/login.html', '/js/pages/profile.js',
+            '/js/pages/auth.js', '/css/styles.css',
+        }:
+            response.headers['Cache-Control'] = 'no-cache'
         return response
 
     app.mount('/', StaticFiles(directory=SITE, html=True), name='site')  # last, so the API routes win

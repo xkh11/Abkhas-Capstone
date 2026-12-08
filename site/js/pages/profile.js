@@ -5,21 +5,29 @@ W.boot(function () {
   function render() {
     const user = AuthService.current() || {};
     const canChangePassword = AuthService.mode() === "live";
+    const gender = ["male", "female"].includes(user.gender)
+      ? t("auth.gender." + user.gender)
+      : t("common.none");
     content.innerHTML = `
       <div class="page-head"><h1>${t("accountProfile.title")}</h1></div>
-      <div class="stack" style="max-inline-size:520px">
-        <section class="card">
-          <h2>${t("settings.personal")}</h2>
-          <div class="field"><label for="profile-name">${t("auth.name")}</label>
-            <input class="input" id="profile-name" value="${esc(user.name || "")}" readonly></div>
-          <div class="field"><label for="profile-email">${t("auth.email")}</label>
-            <input class="input ltr" id="profile-email" type="email" value="${esc(user.email || "")}" readonly></div>
-        </section>
-        <section class="card">
-          <h2>${t("settings.password")}</h2>
-          <p aria-hidden="true">••••••••</p>
-          <button class="btn btn-outline" type="button" id="change-password" aria-controls="password-panel" aria-expanded="false">${t("accountProfile.change")}</button>
-          <div id="password-panel" hidden style="margin-block-start:14px">
+      <section class="card" style="max-inline-size:760px">
+        <h2>${t("settings.personal")}</h2>
+        <div class="profile-grid">
+          <div>
+            <div class="field"><label for="profile-name">${t("auth.name")}</label>
+              <input class="input" id="profile-name" value="${esc(user.name || "")}" readonly></div>
+            <div class="field"><label for="profile-email">${t("auth.email")}</label>
+              <input class="input ltr" id="profile-email" type="email" value="${esc(user.email || "")}" readonly></div>
+            <div class="field"><label for="profile-gender">${t("auth.gender")}</label>
+              <input class="input" id="profile-gender" value="${esc(gender)}" readonly></div>
+          </div>
+          <div>
+            <div class="field">
+              <span class="label">${t("settings.password")}</span>
+              <div class="input" aria-hidden="true">••••••••</div>
+            </div>
+            <button class="btn btn-outline" type="button" id="change-password" aria-controls="password-panel" aria-expanded="false">${t("accountProfile.change")}</button>
+            <div id="password-panel" hidden style="margin-block-start:14px">
             ${canChangePassword ? `
               <form id="password-form">
                 <div class="field"><label for="current-password">${t("settings.current")}</label>
@@ -29,9 +37,10 @@ W.boot(function () {
                 <button class="btn btn-primary" type="submit">${t("common.save")}</button>
                 <p role="status"></p>
               </form>` : `<p class="muted">${t("settings.pwNote")}</p>`}
+            </div>
           </div>
-        </section>
-      </div>`;
+        </div>
+      </section>`;
 
     const panel = content.querySelector("#password-panel");
     const toggle = content.querySelector("#change-password");
