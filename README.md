@@ -121,6 +121,7 @@ export OPENROUTER_API_KEY="المفتاح"
 1. **الجداول:** في Supabase افتح **SQL Editor**، والصق `supabase/001_conversations.sql`، واضغط **Run**.
 2. **ذاكرة المحادثات:** حط رابط قاعدة البيانات في متغير `DATABASE_URL`. تلقاه في Project Settings، بعدها Database، بعدها Connection string. هذا فيه كلمة سر قاعدة البيانات، فيبقى في السيرفر بس.
 3. **تسجيل الدخول من الموقع:** `SUPABASE_URL` و`SUPABASE_ANON_KEY`. هذي قيم عامة، والسيرفر يعطيها للموقع عن طريق `/config.js`.
+4. **التحقق من البريد عند التسجيل:** اضبط `DATABASE_URL` على نفس مشروع Supabase المستخدم لتسجيل الدخول. السيرفر يستخدمه للبحث في `auth.users` قبل إنشاء الحساب.
 
 **قاعدة الأمان:** جداول Supabase مقفلة عن الـ Data API، والسيرفر بس يقرا ويكتب. لا تفتح جدول للموقع مباشرة إلا ومعه RLS وpolicy مكتوبة.
 

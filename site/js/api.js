@@ -16,6 +16,19 @@ window.CONFIG = Object.assign({
   let sb = null;
   if (isLive()) sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
 
+  let recoveryUserId;
+  let showPasswordRecovery;
+  if (sb && document.getElementById("resetUpdateForm")) {
+    sb.auth.onAuthStateChange((event, session) => {
+      if (event === "PASSWORD_RECOVERY" && session?.user) {
+        recoveryUserId = session.user.id;
+        showPasswordRecovery?.();
+      } else if (event === "SIGNED_OUT" || (session && session.user.id !== recoveryUserId)) {
+        recoveryUserId = undefined;
+      }
+    });
+  }
+
   /* ---------- safe local storage ---------- */
   const store = {
     get(key, fallback) {
@@ -26,27 +39,47 @@ window.CONFIG = Object.assign({
     remove(key) { try { localStorage.removeItem("abkhas_" + key); } catch (e) { /* ignore */ } }
   };
 
+  function demoEmailRegistered(email) {
+    const current = store.get("user", null);
+    return store.get("registeredEmails", []).includes(email) ||
+      Boolean(current?.id?.startsWith("local-") && current.firstName && current.email.toLowerCase() === email);
+  }
+
   /* ---------- Auth ---------- */
   const AuthService = {
     mode: () => (isLive() ? "live" : "demo"),
     current() { return store.get("user", null); },
-    async register({ name, email, password, type }) {
+    async registrationEmailAvailable(email) {
+      const normalized = email.toLowerCase();
+      if (!sb) return !demoEmailRegistered(normalized);
+      const result = await call("/api/auth/email-availability", { email: normalized }, { timeout: 8500 });
+      return typeof result.data?.available === "boolean" ? result.data.available : null;
+    },
+    async register({ firstName, lastName, email, password, gender, type }) {
+      const profile = { name: firstName + " " + lastName, firstName, lastName, gender, type };
       if (sb) {
-        const { data, error } = await sb.auth.signUp({ email, password, options: { data: { name, type } } });
+        const { data, error } = await sb.auth.signUp({ email, password, options: { data: profile } });
+        if (["user_already_exists", "email_exists"].includes(error?.code) || data?.user?.identities?.length === 0) {
+          return { emailInUse: true };
+        }
         if (error) throw error;
-        store.set("user", { id: data.user.id, name, email, type });
-        return data.user;
+        if (data.session) store.set("user", { id: data.user.id, email, ...profile });
+        return { requiresEmailConfirmation: !data.session };
       }
-      const user = { id: "local-" + Date.now(), name, email, type };
+      const normalized = email.toLowerCase();
+      if (demoEmailRegistered(normalized)) return { emailInUse: true };
+      const user = { id: "local-" + Date.now(), email, ...profile };
+      store.set("registeredEmails", [...store.get("registeredEmails", []), normalized]);
       store.set("user", user);
-      return user;
+      return { requiresEmailConfirmation: false };
     },
     async login({ email, password }) {
       if (sb) {
         const { data, error } = await sb.auth.signInWithPassword({ email, password });
         if (error) throw error;
         const meta = data.user.user_metadata || {};
-        store.set("user", { id: data.user.id, name: meta.name || email, email, type: meta.type || "founder" });
+        store.set("user", { id: data.user.id, name: meta.name || email, email, type: meta.type || "founder",
+          firstName: meta.firstName, lastName: meta.lastName, gender: meta.gender });
         return data.user;
       }
       const existing = store.get("user", null);
@@ -65,7 +98,27 @@ window.CONFIG = Object.assign({
       const { error } = await sb.auth.updateUser({ password: newPassword });
       return !error;
     },
-    async resetPassword(email) { if (sb) { const { error } = await sb.auth.resetPasswordForEmail(email); if (error) throw error; } return true; },
+    async resetPassword(email, redirectTo) {
+      if (!sb) return false;
+      const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo });
+      if (error) throw error;
+      return true;
+    },
+    onPasswordRecovery(callback) {
+      showPasswordRecovery = callback;
+      if (recoveryUserId) callback();
+    },
+    async updateRecoveredPassword(password) {
+      if (!sb || !recoveryUserId) return false;
+      const { data } = await sb.auth.getUser();
+      if (!recoveryUserId || data.user?.id !== recoveryUserId) return false;
+      const { error } = await sb.auth.updateUser({ password });
+      if (error) throw error;
+      recoveryUserId = undefined;
+      store.remove("user");
+      await sb.auth.signOut({ scope: "local" });
+      return true;
+    },
     async logout() { if (sb) await sb.auth.signOut(); store.remove("user"); }
   };
 

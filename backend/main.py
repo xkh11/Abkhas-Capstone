@@ -9,6 +9,7 @@ except the public Supabase URL and anon key, through /config.js.
 """
 import json
 import os
+import re
 import threading
 import time
 from collections import defaultdict, deque
@@ -42,6 +43,27 @@ class Question(BaseModel):
 
 class IdeaText(BaseModel):
     text: str = Field(min_length=3, max_length=2000)
+
+
+class RegistrationEmail(BaseModel):
+    email: str = Field(min_length=3, max_length=254)
+
+    @field_validator('email')
+    @classmethod
+    def valid_email(cls, value):
+        if not re.fullmatch(r'[^@\s]+@[^@\s.]+(?:\.[^@\s.]+)+', value):
+            raise ValueError('invalid email')
+        return value.lower()
+
+
+def registered_email(database_url, email):
+    import psycopg
+
+    with psycopg.connect(database_url, connect_timeout=4) as connection:
+        connection.execute('set local statement_timeout = 3000')
+        return connection.execute(
+            'select exists (select 1 from auth.users where lower(email) = %s)', (email,)
+        ).fetchone()[0]
 
 
 class Analysis(BaseModel, extra='allow'):
@@ -81,9 +103,10 @@ def create_app(assistant=None, recommender=None, store=None, environ=os.environ,
     app = FastAPI(title='Abkhas API')
     hits = defaultdict(deque)
 
-    def limited(request):
-        client = request.headers.get('x-forwarded-for', request.client.host if request.client else '?').split(',')[0].strip()
-        now, q = time.time(), hits[client]
+    def limited(request, scope='assistant'):
+        peer = request.client.host if request.client else '?'
+        client = request.headers.get('x-forwarded-for', peer).split(',')[0].strip() if scope == 'assistant' else peer
+        now, q = time.time(), hits[scope, client]
         while q and now - q[0] > 60:
             q.popleft()
         if len(q) >= rate_per_min:
@@ -99,6 +122,19 @@ def create_app(assistant=None, recommender=None, store=None, environ=os.environ,
     def health():
         return {'ok': True, 'assistant': assistant.state, 'rag_loaded': assistant.state == 'ready',
                 'storage': store.kind, **({'storage_note': store_note} if store_note else {})}
+
+    @app.post('/api/auth/email-availability')
+    def email_availability(body: RegistrationEmail, request: Request):
+        if limited(request, 'email-availability'):
+            raise HTTPException(429, 'Too many email checks')
+        database_url = environ.get('DATABASE_URL')
+        if not database_url:
+            raise HTTPException(503, 'Email verification is unavailable')
+        try:
+            available = not registered_email(database_url, body.email)
+        except Exception:
+            raise HTTPException(503, 'Email verification is unavailable') from None
+        return JSONResponse({'available': available}, headers={'Cache-Control': 'no-store'})
 
     @app.post('/api/assistant')
     def ask(q: Question, request: Request):

@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/styles.css">
 </head>
-<body data-title="auth.registerTitle">
+<body data-title="auth.registerTitle" data-no-assistant>
 <div class="auth">
   <aside class="auth-side">
     <a class="brand" href="index.html" id="sideBrand"></a>
@@ -20,50 +20,81 @@
   </aside>
   <main class="auth-main">
     <div class="auth-card">
-      <div class="auth-top">
-        <a href="index.html" class="row" style="gap:8px;font-weight:700;color:var(--navy)" id="mobileBrand"></a>
-        <div data-gear-slot></div>
-      </div>
       <h1 style="font-size:1.8rem" data-i18n="auth.registerTitle"></h1>
       <p class="muted" data-i18n="auth.registerSub"></p>
-      <div class="notice notice-demo small" style="margin-bottom:18px" id="demoNote"></div>
+      <p id="registrationStatus" role="status" tabindex="-1" data-i18n="auth.confirmEmail" hidden></p>
       <form id="registerForm" novalidate>
-        <div class="field">
-          <label for="name" data-i18n="auth.name"></label>
-          <input class="input" id="name" type="text" autocomplete="name" required>
-          <span class="error-text" data-i18n="common.required"></span>
-        </div>
-        <div class="field">
-          <label for="email" data-i18n="auth.email"></label>
-          <input class="input ltr" id="email" type="email" autocomplete="email" required>
-          <span class="error-text" data-i18n="auth.err.email"></span>
-        </div>
         <div class="form-grid">
           <div class="field">
-            <label for="password" data-i18n="auth.password"></label>
-            <div class="input-group">
-              <input class="input ltr" id="password" type="password" autocomplete="new-password" required minlength="8">
-              <button class="toggle" type="button" data-toggle-pw="password" data-i18n-aria="auth.show"></button>
+            <div class="floating-field">
+              <input class="input" id="firstName" autocomplete="given-name" aria-describedby="firstNameError" required placeholder=" ">
+              <label for="firstName" data-i18n="auth.firstName"></label>
             </div>
-            <span class="error-text" data-i18n="auth.err.password"></span>
+            <span class="error-text" id="firstNameError"></span>
           </div>
           <div class="field">
-            <label for="confirm" data-i18n="auth.confirm"></label>
-            <input class="input ltr" id="confirm" type="password" autocomplete="new-password" required>
-            <span class="error-text" data-i18n="auth.err.match"></span>
+            <div class="floating-field">
+              <input class="input" id="lastName" autocomplete="family-name" aria-describedby="lastNameError" required placeholder=" ">
+              <label for="lastName" data-i18n="auth.lastName"></label>
+            </div>
+            <span class="error-text" id="lastNameError"></span>
           </div>
         </div>
         <div class="field">
-          <label for="type" data-i18n="auth.type"></label>
-          <select class="select" id="type">
-            <option value="founder" data-i18n="auth.type.founder"></option>
-            <option value="startup" data-i18n="auth.type.startup"></option>
-            <option value="investor" data-i18n="auth.type.investor"></option>
-          </select>
+          <div class="floating-field">
+            <input class="input ltr" id="email" type="email" autocomplete="email" maxlength="254" aria-describedby="emailError emailCheckStatus" required placeholder=" ">
+            <label for="email" data-i18n="auth.email"></label>
+          </div>
+          <span class="error-text" id="emailError" aria-live="polite"></span>
+          <span class="hint" id="emailCheckStatus" role="status" hidden></span>
         </div>
-        <div class="field" id="termsField">
-          <label class="check"><input type="checkbox" id="terms"> <span data-i18n="auth.terms"></span></label>
-          <span class="error-text" data-i18n="auth.err.terms"></span>
+        <div class="field" id="gender" role="group" aria-labelledby="genderLabel">
+          <div class="floating-field">
+            <div class="input register-choices">
+              <label class="check"><input type="radio" name="gender" value="male" aria-describedby="genderError" required> <span data-i18n="auth.gender.male"></span></label>
+              <label class="check"><input type="radio" name="gender" value="female" aria-describedby="genderError" required> <span data-i18n="auth.gender.female"></span></label>
+            </div>
+            <span class="floating-caption" id="genderLabel" data-i18n="auth.gender"></span>
+          </div>
+          <span class="error-text" id="genderError"></span>
+        </div>
+        <div class="field">
+          <div class="floating-field floating-select">
+            <select class="select" id="type" aria-describedby="typeError" required>
+              <option value="" selected hidden></option>
+              <option value="founder" data-i18n="auth.type.founder"></option>
+              <option value="investor" data-i18n="auth.type.investor"></option>
+            </select>
+            <label for="type" data-i18n="auth.role"></label>
+          </div>
+          <span class="error-text" id="typeError"></span>
+        </div>
+        <div class="field">
+          <div class="input-group floating-field">
+            <input class="input ltr" id="password" type="password" autocomplete="new-password" aria-describedby="passwordRules passwordError" required minlength="8" placeholder=" ">
+            <label for="password" data-i18n="auth.password"></label>
+            <button class="toggle" type="button" data-toggle-pw="password" aria-controls="password"></button>
+          </div>
+          <span class="error-text" id="passwordError"></span>
+          <ul class="password-rules" id="passwordRules" hidden>
+            <li data-rule="uppercase" data-i18n="auth.rule.uppercase"></li>
+            <li data-rule="symbol" data-i18n="auth.rule.symbol"></li>
+            <li data-rule="digit" data-i18n="auth.rule.digit"></li>
+            <li data-rule="length" data-i18n="auth.rule.length"></li>
+            <li data-rule="characters" data-i18n="auth.rule.characters"></li>
+          </ul>
+        </div>
+        <div class="field">
+          <div class="input-group floating-field">
+            <input class="input ltr" id="confirm" type="password" autocomplete="new-password" aria-describedby="confirmError" required placeholder=" ">
+            <label for="confirm" data-i18n="auth.confirm"></label>
+            <button class="toggle" type="button" data-toggle-pw="confirm" aria-controls="confirm"></button>
+          </div>
+          <span class="error-text" id="confirmError"></span>
+        </div>
+        <div class="field">
+          <label class="check"><input type="checkbox" id="terms" aria-describedby="termsError" required> <span data-i18n="auth.terms"></span></label>
+          <span class="error-text" id="termsError"></span>
         </div>
         <button class="btn btn-primary btn-block" type="submit" data-i18n="auth.createBtn"></button>
       </form>
@@ -74,6 +105,7 @@
 <script src="js/i18n.js"></script>
 <script src="js/data.js"></script>
 <script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/api.js"></script>
 <script src="js/app.js"></script>
 <script src="js/pages/auth.js"></script>

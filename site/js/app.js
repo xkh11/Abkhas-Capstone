@@ -73,6 +73,7 @@
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
     check: '<path d="M5 12l5 5 9-10"/>',
     eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    eyeOff: '<path d="M3 3l18 18M10.6 5.1A12 12 0 0 1 12 5c6 0 10 7 10 7a18 18 0 0 1-3.2 3.9M6.1 6.1A19 19 0 0 0 2 12s4 7 10 7a10 10 0 0 0 5.1-1.9M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
     globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
     shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
@@ -388,9 +389,10 @@
     return { ask, clear() { history = []; cid = null; Store.set(key, []); Store.remove(key + "_cid"); draw(); }, draw };
   }
 
-  /* ---------------- Shaheen: floating avatar + drawer, on every page except the full assistant page ---------------- */
+  /* ---------------- Shaheen: floating avatar + drawer ---------------- */
   function mountShaheen() {
-    if (document.body.dataset.nav === "assistant" || document.getElementById("shaheen")) return;
+    if (document.body.hasAttribute("data-no-assistant") ||
+        document.body.dataset.nav === "assistant" || document.getElementById("shaheen")) return;
     const wrap = document.createElement("div");
     wrap.id = "shaheen";
     wrap.innerHTML = `<div class="shaheen-fab"><button type="button" data-open aria-label="${t("shaheen.name")} — ${t("shaheen.role")}" aria-haspopup="dialog">
