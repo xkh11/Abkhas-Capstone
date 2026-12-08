@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>ABKHAS brand sheet</title>
+<link rel="stylesheet" href="../frontend/css/tokens.css"><link rel="stylesheet" href="../frontend/css/abkhas.css">
+<style>body{display:block}.sheet{max-width:1200px;margin:0 auto;padding:40px}.row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.sw{width:150px;border:1px solid var(--line);background:var(--surface)}.sw div{height:80px}.sw p{margin:0;padding:6px 8px;font-size:.8rem}
+.tile{padding:24px;border:1px solid var(--line)}h2{margin-top:36px}.st{width:150px;text-align:center}.st small{display:block;color:var(--text-2)}</style></head>
+<body><div class="sheet">
+<div class="eyebrow">Brand sheet · v1</div><h1>أبخص | ABKHAS</h1><p class="lead" style="font-family:var(--font-display);color:var(--c-burgundy);font-size:1.4rem">أهل الديار أدرى باحتياجها، وأقدر على صناعة مستقبلها.</p>
+<div class="frame-stripe"></div>
+<h2>الشعار · Logo</h2>
+<div class="row"><div class="tile" style="background:#F2E5CD"><img src="../frontend/assets/brand/lockup.svg" height="90"></div>
+<div class="tile" style="background:#19251F"><img src="../frontend/assets/brand/lockup-light.svg" height="90"></div>
+<div class="tile" style="background:#fff"><img src="../frontend/assets/brand/lockup-mono.svg" height="90"></div>
+<div class="tile" style="background:#00652D"><img src="../frontend/assets/brand/wordmark-mono-white.svg" height="90"></div></div>
+<div class="row" style="margin-top:16px"><img src="../frontend/assets/brand/icon.svg" height="96"><img src="../frontend/assets/brand/icon-dark.svg" height="96"><img src="../frontend/assets/brand/icon-mono.svg" height="96">
+<img src="../frontend/assets/brand/favicon.svg" height="32"><img src="../frontend/assets/brand/favicon.svg" height="16"><img src="../frontend/assets/brand/loader.svg" height="64"><span class="small muted">icon · dark · mono · favicon 32/16 · loader</span></div>
+<h2>الألوان · Palette</h2><div class="row" id="pal"></div>
+<h2>الشخصيات · Characters</h2><div class="row" id="chars"></div>
+<h2>الطباعة والمكوّنات · Type & components</h2>
+<div class="row"><div class="card" style="width:380px"><h1 style="margin:0">عنوان رئيسي</h1><h2>عنوان قسم</h2><p>نص أساسي واضح بخط النظام العربي، بأرقام 0123456789.</p><div class="tags"><span class="badge green">مدعومة بالأدلة</span><span class="badge gold">استكشافية</span><span class="badge burgundy">أدلة غير كافية</span><span class="ai-label">✦ مقترح بمساعدة الذكاء الاصطناعي</span></div><div class="actions"><button class="btn">ابدأ رحلتك</button><button class="btn ghost">تصفّح</button><button class="btn burgundy">حوّل الفرصة إلى مشروع</button></div></div>
+<div class="poster" style="width:260px"><div class="sky"></div><div class="label"><span>من يعرف الطريق</span><br><span>يصنع الوجهة</span></div></div></div>
+</div>
+<script src="../frontend/js/characters.js"></script><script>
+const P=[['Saudi Green','#00652D'],['Muted Sky','#A8C6C8'],['Desert Gold','#E4B34F'],['Burgundy','#70213E'],['Warm Sand','#F2E5CD'],['Earth Brown','#805033'],['Deep Ink','#19251F'],['Gold-ink (text)','#7F5A10']];
+pal.innerHTML=P.map(([n,c])=>`<div class="sw"><div style="background:${c}"></div><p><b>${n}</b><br><span class="ltr">${c}</span></p></div>`).join('');
+let h='';for(const k of ['shaheen','hurr']){h+=`<div class="st" style="width:200px">${falconSVG(k,{crop:'portrait',state:'welcome'})}<b>${k==='shaheen'?'شاهين · Shaheen':'حُرّ · Hurr'}</b><small>${k==='shaheen'?'يوصلك للمعرفة.':'يرى أبعد، ويخطط معك.'}</small></div>`;
+for(const s of ['idle','welcome','thinking'])h+=`<div class="st" style="width:110px">${falconSVG(k,{crop:'avatar',state:s})}<small>${s}</small></div>`;h+=`<div class="st" style="width:56px">${falconSVG(k,{crop:'icon'})}<small>nav icon</small></div>`;}
+chars.innerHTML=h;</script></body></html>
