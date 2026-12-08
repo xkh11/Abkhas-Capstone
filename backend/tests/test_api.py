@@ -154,3 +154,45 @@ def test_a_huge_context_is_rejected(setup, context):
     client, assistant, _ = setup
     r = client.post('/api/assistant', json={'question': 'حلل فكرتي', 'role': 'hur', 'context': context})
     assert r.status_code == 422 and assistant.calls == []
+
+
+# Exhibition mode (ABKHAS_EXHIBITION=1): one laptop, many visitors.
+def exhibition(clock=None, **env):
+    assistant = FakeAssistant()
+    app = create_app(assistant, FakeRecommender(), None, environ={'ABKHAS_EXHIBITION': '1', 'DATABASE_URL': 'postgresql://never-used', **env},
+                     **({'clock': clock} if clock else {}))
+    return TestClient(app), assistant
+
+
+def test_exhibition_keeps_conversations_in_memory_only():
+    client, _ = exhibition()
+    health = client.get('/api/health').json()
+    assert health['storage'] == 'memory' and 'exhibition' in health['storage_note']
+
+
+def test_exhibition_lets_one_laptop_ask_more_than_eight_a_minute():
+    client, _ = exhibition()
+    assert {client.post('/api/assistant', json={'question': 'q'}).status_code for _ in range(12)} == {200}
+
+
+def test_the_rate_can_be_set_without_touching_the_code():
+    client, _ = exhibition(ABKHAS_RATE_PER_MIN='2')
+    assert [client.post('/api/assistant', json={'question': 'q'}).status_code for _ in range(3)] == [200, 200, 429]
+
+
+def test_exhibition_starts_a_new_conversation_after_three_idle_minutes():
+    t = [1000.0]
+    client, assistant = exhibition(clock=lambda: t[0])
+    cid = client.post('/api/assistant', json={'question': 'كم حد التسجيل الإلزامي؟'}).json()['conversation_id']
+    t[0] += 60
+    assert client.post('/api/assistant', json={'question': 'طيب والاختياري؟', 'conversation_id': cid}).json()['conversation_id'] == cid
+    assert len(assistant.calls[1][1]) == 2  # a minute later it is still the same visitor
+    t[0] += 181
+    later = client.post('/api/assistant', json={'question': 'طيب وكم الرسوم؟', 'conversation_id': cid}).json()
+    assert later['conversation_id'] != cid and assistant.calls[2][1] == []
+
+
+def test_outside_exhibition_a_conversation_never_times_out(setup):
+    client, assistant, _ = setup
+    cid = client.post('/api/assistant', json={'question': 'q1'}).json()['conversation_id']
+    assert client.post('/api/assistant', json={'question': 'q2', 'conversation_id': cid}).json()['conversation_id'] == cid

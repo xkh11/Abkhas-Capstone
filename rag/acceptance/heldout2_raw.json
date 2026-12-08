@@ -1,0 +1,120 @@
+[
+ {
+  "id": "HO2-01",
+  "tab": "Zakat",
+  "q": "If the taxpayer pays donations to a licensed charitable organization within the Kingdom of Saudi Arabia, are these donations considered deductible expenses from the Zakat base?",
+  "official": "Yes, in this case, donations are considered deductible expenses, provided they are actually paid and in compliance with the relevant regulations, as stipulated in Article 63 of the Regulation.",
+  "status": "insufficient",
+  "origin": "llm_insufficient",
+  "seconds": 3.9,
+  "answer": "I don't have verified information on whether donations to licensed charitable organizations are deductible from the Zakat base. I can help with other parts of your project.",
+  "sources": []
+ },
+ {
+  "id": "HO2-02",
+  "tab": "Zakat",
+  "q": "Are furnishings used for the entity's purposes classified as assets or consumables?",
+  "official": "Since the Zakat treatment is a result of the accounting treatment of an item, if furnishings are classified as fixed assets, they may be deducted from the Zakat base provided that the deduction conditions are met. However, if they are charged directly to the income statement in accordance with the taxpayer's accounting policy, they may also be deducted as deductible expenses, provided they meet the expense eligibility conditions stipulated in the Regulation.",
+  "status": "answered",
+  "origin": "llm_grounded_text",
+  "seconds": 7.6,
+  "answer": "It only defines rules for \"capital assets\" and their input tax adjustments.",
+  "sources": [
+   "N04_0150"
+  ]
+ },
+ {
+  "id": "HO2-03",
+  "tab": "Zakat",
+  "q": "Is the taxpayer permitted to submit a request to amend the Zakat return after the commencement of the field audit procedures and before the issuance of the Zakat assessment?",
+  "official": "Procedurally, once the Authority commences the audit of the Zakat return, the taxpayer will not be able to amend the return. Nevertheless, the Authority has the right to approve the taxpayer’s request to amend the Zakat return, while taking into consideration the audit procedures being conducted by the Authority.",
+  "status": "insufficient",
+  "origin": "llm_insufficient",
+  "seconds": 3.3,
+  "answer": "I don't have a verified official source on whether a Zakat return can be amended after field audit procedures begin but before the assessment is issued. I can help with other parts of your project.",
+  "sources": []
+ },
+ {
+  "id": "HO2-04",
+  "tab": "Zakat",
+  "q": "Is the taxpayer required to submit a settlement request to the Internal Committee when appealing a Zakat assessment?",
+  "official": "Submitting a settlement request to the Internal Committee is not a mandatory requirement when appealing a Zakat assessment. The taxpayer may pursue all appeal procedures with the Authority and the tax committees without submitting a settlement request, as the settlement process is optional rather than obligatory.",
+  "status": "answered",
+  "origin": "llm_grounded_text",
+  "seconds": 6.2,
+  "answer": "No, the taxpayer is not required to submit a settlement request to the Internal Committee when appealing a Zakat assessment.\n\nThe appeal process is governed by the rules of the Zakat, Tax and Customs Committees. According to the executive regulations, a taxpayer who receives a decision from the Authority may appeal it in accordance with the operational rules of these committees. Settlement procedures are a separate mechanism intended to resolve disputes by mutual agreement between the Authority and the taxpayer, rather than a mandatory step in the formal appeal process.",
+  "sources": [
+   "N04_0194"
+  ]
+ },
+ {
+  "id": "HO2-05",
+  "tab": "Corporate Income Tax",
+  "q": "If a taxpayer files the tax return within the prescribed statutory deadline and the financial statements later disclose discrepancies that result in either an increase or decrease in the tax liability, is the taxpayer permitted to file an amended tax return? If so, would the taxpayer be liable for a penalty for failure to file the return?",
+  "official": "A taxpayer may file an amended tax return upon obtaining approval from ZATCA. The Authority reserves the right to accept, reject, or modify the amended return if accepted, and may impose applicable penalties in line with relevant regulations, depending on the circumstances. This is conditional upon the following: no assessment has been issued against the taxpayer, the taxpayer has not been notified of the commencement of an examination, no final decision has been issued in relation thereto, and the statutory five-year limitation period has not expired.",
+  "status": "answered",
+  "origin": "llm_grounded_text",
+  "seconds": 9.7,
+  "answer": "Yes, the taxpayer is permitted to file an amended tax return.\n\nUnder the VAT Executive Regulations, if an error results in underpayment, the taxpayer must notify the Authority within 20 days of discovery by correcting the previously filed return. If the error results in overpayment, the taxpayer may deduct the excess from the net tax due in any subsequent return.",
+  "sources": [
+   "N04_0177"
+  ]
+ },
+ {
+  "id": "HO2-06",
+  "tab": "Corporate Income Tax",
+  "q": "Are board directors’ wages of resident companies covered in the deductible expenses for Income Tax purposes?",
+  "official": "Directors' wages paid to the owner, partner or shareholder will not be considered as deductible expenses (except for the wages paid to the shareholder in the joint-stock companies) as stipulated in the provisions of paragraph (1) of Article ten of the Implementing Regulations of Income Tax Law.",
+  "status": "insufficient",
+  "origin": "llm_insufficient",
+  "seconds": 3.8,
+  "answer": "I don't have verified information on whether board directors’ wages are deductible for Corporate Income Tax purposes.",
+  "sources": []
+ },
+ {
+  "id": "HO2-07",
+  "tab": "Corporate Income Tax",
+  "q": "Is there another tax imposed on to the same amount of income that was subject to Income Tax?",
+  "official": "The Withholding Tax on dividends distributed to non-residents is deducted after deducting the income tax from the profit.",
+  "status": "answered",
+  "origin": "llm_grounded_text",
+  "seconds": 6.7,
+  "answer": "No.",
+  "sources": [
+   "ZATCA_FAQ_CIT_RATE",
+   "ZATCA_FAQ_CIT_WHO",
+   "ZATCA_FAQ_CIT_CPA"
+  ]
+ },
+ {
+  "id": "HO2-08",
+  "tab": "Value Added Tax",
+  "q": "Are government supplies subject to VAT?",
+  "official": "Yes, government supplies are subject to VAT, and the taxable person is responsible for collecting and filing appropriate tax returns.",
+  "status": "answered",
+  "origin": "llm_grounded_text",
+  "seconds": 11.2,
+  "answer": "Government supplies are generally subject to VAT in Saudi Arabia, as the standard rule is that all goods and services are taxable unless specifically exempted or zero-rated. The standard VAT rate is 15%, while certain supplies may be subject to a 0% rate.\n\nHowever, there are specific exceptions and nuances: 1. Payments made by a government entity to a supplier are not considered grants if they are in exchange for goods or services; these transactions are taxable supplies. 2. Foreign governments, international organizations, and diplomatic, consular, and military missions may be exempt from paying VAT on goods and services received in the Kingdom and may be allowed to reclaim VAT incurred, subject to specific conditions and controls defined in the regulations. 3. Detailed lists of exempt and zero-rated supplies are provided in Chapters Five and Six of the VAT Implementing Regulations, respectively.",
+  "sources": [
+   "ZATCA_FAQ_VAT_SCOPE",
+   "ZATCA_FAQ_VAT_RATE",
+   "N04_0105",
+   "N03_0020"
+  ]
+ },
+ {
+  "id": "HO2-09",
+  "tab": "Value Added Tax",
+  "q": "Is there a tax on property leasing?",
+  "official": "The leasing or licensing of any commercial real estate, or any property not classified as residential, is subject to VAT. However, the leasing of residential real estate is exempt from both Value Added Tax (VAT) and Real Estate Transaction Tax (RETT).",
+  "status": "answered",
+  "origin": "llm_grounded_text",
+  "seconds": 8.8,
+  "answer": "Yes, there is a tax on property leasing in Saudi Arabia, but it depends on the type of property.\n\nLeasing residential property is exempt from Value Added Tax (VAT). This includes houses, apartments, and other dwellings designed for permanent human habitation, as well as student housing.\n\nLeasing commercial property is subject to VAT at the standard rate.\n\nAdditionally, if you are a resident capital company or a non-Saudi resident conducting business, the rental income may be subject to Corporate Income Tax at a rate of 20%.",
+  "sources": [
+   "ZATCA_FAQ_VAT_SCOPE",
+   "N04_0082",
+   "ZATCA_FAQ_CIT_RATE"
+  ]
+ }
+]

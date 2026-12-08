@@ -47,3 +47,7 @@ def test_a_question_past_the_limit_gets_busy():
 
 def test_the_default_is_three():
     assert Assistant({}).slots._value == 3
+
+
+def test_the_model_call_gives_up_after_thirty_seconds_by_default():
+    assert Assistant({}).timeout == 30 and Assistant({'ASSISTANT_TIMEOUT': '20'}).timeout == 20

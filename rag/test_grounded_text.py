@@ -42,3 +42,37 @@ def test_a_saudi_question_asks_for_a_saudi_reply():
     assert 'Modern Standard' in reply_style('كم مدة حفظ الفواتير الإلكترونية؟', 'ar')
     assert reply_style('what is the VAT threshold?', 'en') == 'plain English'
     assert 'Saudi' in json.loads(messages('وش الحد؟', [], 'ar')[1]['content'])['reply_style']
+
+SDB=[{'id':'SDB_ENTREPRENEURS_FINANCING','text':'مدة السداد حتى 9 سنوات (108 أشهر) بأقساط شهرية مجدولة. فترة السماح حتى 12 شهرًا. الرسوم الإدارية 9%.\nRepayment period up to 9 years. Grace period up to 12 months.'}]
+@pytest.mark.parametrize('answer,reason',[
+    ('فترة السداد 12 شهر، والمبلغ يوصل 500 ألف.','period_label_mismatch'),  # run 7's S12 slip: the grace period called repayment
+    ('The repayment period is 12 months.','period_label_mismatch'),
+    ('فترة السماح حتى 12 شهرًا، ومدة السداد حتى 9 سنوات.',None),
+    ('مدة السَّداد حتى 9 سنوات.',None),
+    ('فترة السماح 6 أشهر.',None),  # a number the evidence never gives is the verifier's job, not this guard's
+])
+def test_a_period_keeps_the_label_the_evidence_gives_it(answer,reason):
+    from grounded_text import period_label_mismatch
+    assert period_label_mismatch(answer,SDB)==reason
+
+# «No.» alone passed every check (held-out HO2-07); ZATCA's own answer named a withholding tax.
+@pytest.mark.parametrize('answer,reason',[
+    ('No.','bare_negative_answer'),
+    ('لا.','bare_negative_answer'),
+    ('لا، ما يلزمك.','bare_negative_answer'),
+    ('No, never.','bare_negative_answer'),
+    ('لا، أبخص مساعد إرشادي.',None),  # short, but it gives the reason
+    ('No. A non-resident pays withholding tax on dividends paid to them, under the income tax rules.',None),
+    ('لا يلزمك التسجيل إذا كانت إيراداتك أقل من 187,500 ريال في 12 شهر.',None),
+    ('نعم، التسجيل إلزامي.',None),  # short but not a negative: the verifier checks it against the evidence
+])
+def test_a_bare_no_must_give_the_rule(answer,reason):
+    from grounded_text import bare_negative
+    assert bare_negative(answer)==reason
+
+def test_a_bare_no_gets_a_second_try():
+    trace={}
+    g=Generator(['No.\nSOURCES: 0','No. Non-residents pay withholding tax on dividends paid to them.\nSOURCES: 0','PASS'])
+    e=PublicAssistant(Retrieval(),Tok(),g,protocol='text')
+    e.answer({'query':'Is there another tax on the same income?'},trace=trace)
+    assert [a['reason'] for a in trace['attempts']]==['bare_negative_answer','verified']

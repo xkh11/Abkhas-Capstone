@@ -6,11 +6,11 @@
   "official": "VAT is an indirect tax levied on all goods and services purchased and sold by taxable persons. Value Added Tax (VAT) is applied in more than 160 countries around the world as a significant source of income, and is an essential pillar in our country's budget.",
   "status": "answered",
   "origin": "llm_grounded_text",
-  "seconds": 6.4,
-  "answer": "Value Added Tax (VAT) is a consumption tax levied on the supply of goods and services. In Saudi Arabia, the standard VAT rate is 15%, as shown in the invoice examples provided.\n\nRegistration with the tax authority depends on your business turnover: 1. Mandatory registration: Required if your taxable supplies exceed SAR 375,000 in the previous 12 months or are expected to exceed this amount in the next 12 months. 2. Voluntary registration: Allowed if your taxable supplies or taxable expenses exceed SAR 187,500 in the previous 12 months or are expected to exceed this amount in the next 12 months.",
+  "seconds": 6.8,
+  "answer": "Value Added Tax (VAT) is a consumption tax levied on the supply of goods and services. In Saudi Arabia, businesses must register for VAT based on their financial thresholds. Registration is mandatory if your taxable supplies exceed SAR 375,000 in the previous 12 months or are expected to exceed this amount in the next 12 months. You may also register voluntarily if your taxable supplies or expenses exceed SAR 187,500 in the previous 12 months or are expected to do so in the next 12 months.",
   "sources": [
-   "ZATCA_VAT_VOLUNTARY",
    "ZATCA_VAT_MANDATORY",
+   "ZATCA_VAT_VOLUNTARY",
    "ZATCA_VAT_THRESHOLDS"
   ]
  },
@@ -21,8 +21,8 @@
   "official": "Pursuant to the provisions of Article 14 of the Implementing Regulations of VAT Law, VAT is levied on imported products to Saudi Arabia.",
   "status": "answered",
   "origin": "llm_grounded_text",
-  "seconds": 14.9,
-  "answer": "Yes, VAT is levied on imported products. The standard rate is 15% of the import value.",
+  "seconds": 4.8,
+  "answer": "Yes, VAT is levied on imported products. The standard VAT rate of 15% applies to the value of imports.",
   "sources": [
    "N03_0002",
    "N05_0034"
@@ -35,11 +35,10 @@
   "official": "In general, all goods and services are subject to VAT in the Kingdom, some are exempt as provided in the VAT Implementing Regulations. For further information on exempt supplies, please refer to chapter five of VAT Implementing Regulations.",
   "status": "answered",
   "origin": "llm_grounded_text",
-  "seconds": 12.3,
-  "answer": "No, VAT is not levied on all goods and services.",
+  "seconds": 6.7,
+  "answer": "No, VAT is not levied on all goods and services in Saudi Arabia.",
   "sources": [
-   "N06_0107",
-   "N03_0000"
+   "N06_0107"
   ]
  },
  {
@@ -49,13 +48,13 @@
   "official": "The standard VAT rate is 15%, while certain goods and services are subject to a zero percent (0%) rate. For more information regarding these zero-rated supplies, please refer to Chapter Six of the VAT Implementing Regulations.",
   "status": "answered",
   "origin": "llm_grounded_text",
-  "seconds": 5.0,
-  "answer": "The standard VAT rate in Saudi Arabia is 15%.",
+  "seconds": 5.8,
+  "answer": "The standard VAT rate in Saudi Arabia is 15%.\n\nSome specific goods, such as certain qualified medical goods, may be subject to a 0% rate.",
   "sources": [
-   "N06_0102",
+   "N06_0107",
    "N06_0104",
-   "N06_0113",
-   "N06_0107"
+   "N06_0102",
+   "N06_0113"
   ]
  },
  {
@@ -63,11 +62,14 @@
   "tab": "Value Added Tax",
   "q": "How long does take to process an objection?",
   "official": "Any filed objection will be processed within 90 days from its submitted date.",
-  "status": "clarification",
-  "origin": "llm_clarifying_question",
-  "seconds": 2.8,
-  "answer": "Could you clarify which type of objection you are referring to (e.g., government procurement, data privacy, or labor)?",
-  "sources": []
+  "status": "answered",
+  "origin": "llm_grounded_text",
+  "seconds": 6.0,
+  "answer": "The processing time depends on the level of the objection:\n\n1. Government entity decision: The entity must decide within 15 working days from receipt. If they do not decide within this period, it is considered a rejection. 2. Committee decision: The committee must decide within 15 working days from receipt, with the option to extend by a similar period. 3. Court appeal: An appeal against the committee's decision can be filed within 60 days from the date it becomes effective.",
+  "sources": [
+   "N11_0075",
+   "N11_0078"
+  ]
  },
  {
   "id": "HO-06",
@@ -76,8 +78,8 @@
   "official": "It depends on the nature of the sale. If the seller carries out an economic activity, VAT applies. If an individual sells a personal car, then it is not subject to VAT. If an intermediary manages the auction and charges a commission without owning the goods, then it is a service and the commission expense is subject to a VAT fixed rate.",
   "status": "insufficient",
   "origin": "llm_insufficient",
-  "seconds": 14.2,
-  "answer": "I could not find a verified official source that answers your question about VAT on auctioned goods.",
+  "seconds": 12.8,
+  "answer": "I do not have a verified official source on whether auctioned goods are subject to VAT.",
   "sources": []
  },
  {
@@ -85,11 +87,15 @@
   "tab": "Corporate Income Tax",
   "q": "Are establishments obligated to file audited financial statements along with their tax returns?",
   "official": "Establishments are not obligated to file financial statements along with tax returns. However, ZATCA may request them whenever it is deemed necessary.",
-  "status": "insufficient",
-  "origin": "llm_insufficient",
-  "seconds": 16.1,
-  "answer": "I don't have a verified official source on whether audited financial statements must be filed with tax returns.",
-  "sources": []
+  "status": "answered",
+  "origin": "llm_grounded_text",
+  "seconds": 12.3,
+  "answer": "No, establishments are not obligated to file audited financial statements along with their standard Value Added Tax (VAT) returns.\n\n1. VAT returns are self-assessments submitted by the last day of the month following the tax period (monthly or quarterly). 2. Taxpayers must maintain appropriate tax records for audit purposes, including tax invoices, accounting books, contracts, bank statements, and import/export documents. 3. These records must be kept for potential review by the authority, but the act of filing the return itself only requires the submission of the VAT form with the calculated tax due.\n\nWhile audited financial statements may be required for other corporate compliance matters or specific large-scale tax audits, they are not a standard component of the routine VAT return filing described in these guidelines.",
+  "sources": [
+   "N05_0069",
+   "N06_0071",
+   "N04_0175"
+  ]
  },
  {
   "id": "HO-08",
@@ -98,8 +104,8 @@
   "official": "The commencement of Zakat collection for the taxpayer is determined by the provisions of Article 10 of the Regulation, which is the earliest of: the issuance of the commercial registration, obtaining the first license, or the capital deposit. Accordingly, the start of Zakat collection is not affected by the actual commencement of business activities, the opening of bank accounts, or any other optional procedures undertaken by the taxpayer at their own discretion.",
   "status": "insufficient",
   "origin": "llm_insufficient",
-  "seconds": 22.0,
-  "answer": "I don't have verified information on the Zakat treatment for inactive companies. I can help with other parts of your project.",
+  "seconds": 11.4,
+  "answer": "I don't have verified information on the specific Zakat treatment for companies with a commercial registration that have not conducted any business activities or opened any bank accounts. I can help with other parts of your project, such as understanding startup financing options or registration requirements.",
   "sources": []
  },
  {
@@ -109,8 +115,8 @@
   "official": "In accordance with Article 15 of the Regulation, the Zakat rate is 2.5% if the taxpayer's fiscal year is Hijri. If the fiscal year is Gregorian, the rate is determined based on the actual number of days. This remains unchanged whether the Zakat base is calculated on the total base or on the adjusted net profit.",
   "status": "insufficient",
   "origin": "llm_insufficient",
-  "seconds": 16.4,
-  "answer": "I don't have a verified official source on the Zakat rate. I can help with other parts of your project.",
+  "seconds": 4.6,
+  "answer": "I do not have a verified official source on the Zakat rate.",
   "sources": []
  }
 ]

@@ -1,0 +1,61 @@
+{
+ "source": "https://zatca.gov.sa/en/HelpCenter/FAQs/Pages/FAQArchiveEservices.aspx",
+ "viewed_on": "2026-12-08",
+ "note": "Second held-out set. Questions and answers copied word for word from the ZATCA FAQ page. No card was written from these answers and nothing was tuned on them. The first set (heldout_zatca.json) is no longer held out: its answers became cards on 8 Dec 2026.",
+ "items": [
+  {
+   "id": "HO2-01",
+   "tab": "Zakat",
+   "q": "If the taxpayer pays donations to a licensed charitable organization within the Kingdom of Saudi Arabia, are these donations considered deductible expenses from the Zakat base?",
+   "official": "Yes, in this case, donations are considered deductible expenses, provided they are actually paid and in compliance with the relevant regulations, as stipulated in Article 63 of the Regulation."
+  },
+  {
+   "id": "HO2-02",
+   "tab": "Zakat",
+   "q": "Are furnishings used for the entity's purposes classified as assets or consumables?",
+   "official": "Since the Zakat treatment is a result of the accounting treatment of an item, if furnishings are classified as fixed assets, they may be deducted from the Zakat base provided that the deduction conditions are met. However, if they are charged directly to the income statement in accordance with the taxpayer's accounting policy, they may also be deducted as deductible expenses, provided they meet the expense eligibility conditions stipulated in the Regulation."
+  },
+  {
+   "id": "HO2-03",
+   "tab": "Zakat",
+   "q": "Is the taxpayer permitted to submit a request to amend the Zakat return after the commencement of the field audit procedures and before the issuance of the Zakat assessment?",
+   "official": "Procedurally, once the Authority commences the audit of the Zakat return, the taxpayer will not be able to amend the return. Nevertheless, the Authority has the right to approve the taxpayer’s request to amend the Zakat return, while taking into consideration the audit procedures being conducted by the Authority."
+  },
+  {
+   "id": "HO2-04",
+   "tab": "Zakat",
+   "q": "Is the taxpayer required to submit a settlement request to the Internal Committee when appealing a Zakat assessment?",
+   "official": "Submitting a settlement request to the Internal Committee is not a mandatory requirement when appealing a Zakat assessment. The taxpayer may pursue all appeal procedures with the Authority and the tax committees without submitting a settlement request, as the settlement process is optional rather than obligatory."
+  },
+  {
+   "id": "HO2-05",
+   "tab": "Corporate Income Tax",
+   "q": "If a taxpayer files the tax return within the prescribed statutory deadline and the financial statements later disclose discrepancies that result in either an increase or decrease in the tax liability, is the taxpayer permitted to file an amended tax return? If so, would the taxpayer be liable for a penalty for failure to file the return?",
+   "official": "A taxpayer may file an amended tax return upon obtaining approval from ZATCA. The Authority reserves the right to accept, reject, or modify the amended return if accepted, and may impose applicable penalties in line with relevant regulations, depending on the circumstances. This is conditional upon the following: no assessment has been issued against the taxpayer, the taxpayer has not been notified of the commencement of an examination, no final decision has been issued in relation thereto, and the statutory five-year limitation period has not expired."
+  },
+  {
+   "id": "HO2-06",
+   "tab": "Corporate Income Tax",
+   "q": "Are board directors’ wages of resident companies covered in the deductible expenses for Income Tax purposes?",
+   "official": "Directors' wages paid to the owner, partner or shareholder will not be considered as deductible expenses (except for the wages paid to the shareholder in the joint-stock companies) as stipulated in the provisions of paragraph (1) of Article ten of the Implementing Regulations of Income Tax Law."
+  },
+  {
+   "id": "HO2-07",
+   "tab": "Corporate Income Tax",
+   "q": "Is there another tax imposed on to the same amount of income that was subject to Income Tax?",
+   "official": "The Withholding Tax on dividends distributed to non-residents is deducted after deducting the income tax from the profit."
+  },
+  {
+   "id": "HO2-08",
+   "tab": "Value Added Tax",
+   "q": "Are government supplies subject to VAT?",
+   "official": "Yes, government supplies are subject to VAT, and the taxable person is responsible for collecting and filing appropriate tax returns."
+  },
+  {
+   "id": "HO2-09",
+   "tab": "Value Added Tax",
+   "q": "Is there a tax on property leasing?",
+   "official": "The leasing or licensing of any commercial real estate, or any property not classified as residential, is subject to VAT. However, the leasing of residential real estate is exempt from both Value Added Tax (VAT) and Real Estate Transaction Tax (RETT)."
+  }
+ ]
+}

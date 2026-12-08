@@ -4,7 +4,7 @@ in place of loading Qwen locally. Retrieval, citation checks and fallbacks stay 
 import json, re, sys, time, urllib.error, urllib.request
 
 # Tuned for grounded answers: low randomness keeps numbers, dates and evidence IDs exact.
-DEFAULTS = {'temperature': 0.5, 'top_p': 0.8, 'max_tokens': 2000, 'reasoning': 'off'}
+DEFAULTS = {'temperature': 0.3, 'top_p': 0.8, 'max_tokens': 2000, 'reasoning': 'off'}
 # The fact check: deterministic, no thinking, and its reply is one line.
 CHECKER = {'temperature': 0.0, 'top_p': 1.0, 'max_tokens': 200, 'reasoning': 'off'}
 REASONING_MAX_TOKENS = 4096   # thinking tokens count against max_tokens, so allow more when it is on

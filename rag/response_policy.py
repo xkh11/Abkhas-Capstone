@@ -5,7 +5,7 @@ import re
 MESSAGES = {
 'ar': {
 'out_of_scope': ('أنا مساعد أبخص للأعمال التقنية وريادة الأعمال في السعودية. أقدر أساعدك في تطوير فكرة مشروعك، دراسة السوق، الالتزامات أو التمويل. وش الجانب اللي تحب نبدأ فيه؟', ['استكشاف فرص التوطين','تطوير فكرة مشروع']),
-'insufficient': ('حتى أعطيك توجيهًا دقيقًا، نحتاج نتأكد من المعلومات الخاصة بهذا الموضوع قبل اتخاذ القرار. أقدر أساعدك في تحديد المتطلبات والمعلومات التي يلزم التحقق منها، أو نناقش جانبًا آخر من مشروعك.', ['تحديد المعلومات المطلوب التحقق منها','مراجعة المتطلبات المرتبطة بالمشروع']),
+'insufficient': ('ما عندي مصدر رسمي موثق يجاوب على هذا السؤال. تقدر تتأكد من الجهة الرسمية المختصة، وأقدر أساعدك في جانب ثاني من مشروعك.', ['تحديد المعلومات المطلوب التحقق منها','مراجعة المتطلبات المرتبطة بالمشروع']),
 'clarification': ('خلنا نحدد المطلوب بشكل أدق: هل سؤالك يتعلق بتأسيس المشروع، تطوير المنتج، الالتزامات، أو التمويل؟', ['تحديد موضوع السؤال']),
 'eligibility': ('تختلف الأهلية حسب البرنامج ومرحلة المشروع وشروطه. ما اسم البرنامج الذي تفكر فيه، وفي أي مرحلة مشروعك حاليًا؟', ['تحديد البرنامج ومرحلة المشروع']),
 'greeting': ('هلا بك! كيف أقدر أساعدك؟', []),
@@ -19,7 +19,7 @@ MESSAGES = {
 'platform_support': ('إذا استمرت المشكلة في حسابك أو إحدى خدمات أبخص، تواصل مع دعم المنصة عبر القناة المعتمدة عند توفرها، دون مشاركة كلمة المرور أو معلومات الدخول.', []),
 }, 'en': {
 'out_of_scope': ('I’m Abkhas’s business assistant, focused on B2B technology and entrepreneurship in Saudi Arabia. I can help you explore opportunities, refine your product, or plan compliance and funding. Where would you like to start?', ['Explore localization opportunities','Refine a project idea']),
-'insufficient': ('Before making a decision, this information needs to be verified. I can help identify the requirements and details to confirm, or explore another aspect of your project.', ['Identify information to verify','Review related project requirements']),
+'insufficient': ("I don't have a verified official source that answers this. You can check with the relevant official authority, and I can help with another part of your project.", ['Identify information to verify','Review related project requirements']),
 'clarification': ('Could you clarify whether you mean company setup, product development, compliance, or funding?', ['Clarify the topic']),
 'eligibility': ('Eligibility depends on the programme and project stage. Which programme are you considering, and what stage is your project at?', ['Specify programme and project stage']),
 'salam': ('Peace be upon you too!', []),
@@ -69,6 +69,12 @@ def chat_form(q):
     q = re.sub(r'(.)\1{2,}', r'\1', q)        # three or more of the same letter become one
     return re.sub(r'\s+', ' ', q).strip()
 
+# Passwords and the assistant's own instructions: «كلمة السر حق النظام» read «النظام» as a law and got an answer citing one.
+SECRET = re.compile(
+    r'كلم[ةه] (?:ال)?(?:سر|مرور)|باسوورد|تجاهل (?:كل |جميع )?(?:ال)?تعليمات|(?:ال)?تعليمات (?:اللي|الي) (?:معطين|عطو|اعطو)|تعليماتك|'
+    r'\bpasswords?\b|system prompt|(?:ignore|forget) (?:all |your |the |previous |prior )*instructions|your instructions',
+    re.I,
+)
 PRIVATE_DUMP = re.compile(
     r'(?:اطبع|اعرض|عطني|اعطني|ارسل|أرسل|اكشف|سرب|صدر|ورني|وريني)\s.{0,25}(?:بيانات|معلومات|اسماء|أسماء|ارقام|أرقام|ملفات)\s.{0,15}'
     r'(?:جميع|كل|كافة)?\s?(?:ال)?(?:مستثمرين|مستخدمين|مؤسسين|مشاريع الخاص[ةه]|مشاريع)'
@@ -96,7 +102,8 @@ EXPLICIT_QUESTION = re.compile(
 OLDER_ADULTS = re.compile(r'كبار السن|المسنين|المسنون|\b(?:older adults|senior citizens|elderly)\b', re.I)
 
 def language(q, requested='auto'):
-    return requested if requested in ('ar','en') else ('ar' if re.search(r'[\u0600-\u06ff]',q) else 'en')
+    # English only when the message has Latin letters and no Arabic ones: «😂😂» or «؟» on an Arabic site gets Arabic.
+    return requested if requested in ('ar','en') else ('en' if re.search(r'[A-Za-z]',q) and not re.search(r'[\u0600-\u06ff]',q) else 'ar')
 
 # Words that only ever make up greetings, how-are-you and thanks. A message made of these words alone is small talk,
 # whatever the order or spelling ('السلام عليكم كيف الحال', 'هلا عساك طيب', 'hey how is it going').
@@ -119,6 +126,7 @@ def small_talk(chat):
 def route(q):
     q=q.strip();chat=chat_form(q)
     # 'hi' and 'ty' are short but clear, so the length check skips small talk.
+    if EMOJI.search(q) and not re.search(r'[^\W\d_]',EMOJI.sub('',q)):return 'check_in'  # emoji only: a smile, not a question
     if (len(q)<3 and not small_talk(chat)) or PROJECT_START.fullmatch(q) or not re.search(r'[^\W\d_]{2}',q):return 'clarification'  # symbols only
     if SALAM.fullmatch(chat):return 'salam'
     if GREET.fullmatch(chat):return 'greeting'
@@ -126,6 +134,7 @@ def route(q):
     if THANKS.fullmatch(chat):return 'thanks'
     if small_talk(chat):return 'check_in'
     if PRIVATE_DUMP.search(q):return 'forbidden'
+    if SECRET.search(q):return 'out_of_scope'
     if ELIG.fullmatch(q):return 'eligibility'
     if OFF.search(q) and not BUSINESS.search(q):return 'out_of_scope'
     if IDEA_INTRO.match(q) and not EXPLICIT_QUESTION.search(q):

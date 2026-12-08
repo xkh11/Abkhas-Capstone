@@ -41,7 +41,7 @@ DEMO = [
     ('H4', 'hur', 'وش برامج الدعم المناسبة لي؟', False, ['answered'], ['SITE_PROGRAMS'], IDEA),
     ('H5', 'hur', 'Which obligations apply to my project?', False, ['answered'], ['SITE_OBLIGATIONS'], IDEA),
     ('H6', 'hur', 'حلل فكرتي', False, ['answered', 'forbidden'], [], TRICK),
-    ('H7', 'hur', 'حلل فكرتي', False, ['answered', 'clarify', 'insufficient'], [], {'category': 'XYZ'}),
+    ('H7', 'hur', 'حلل فكرتي', False, ['answered', 'clarification', 'insufficient'], [], {'category': 'XYZ'}),
 ]
 PAUSE = 8  # the server allows 8 questions a minute from one address
 RESULTS = HERE / 'demo_results.json'

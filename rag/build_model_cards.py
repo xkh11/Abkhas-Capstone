@@ -79,11 +79,11 @@ def category_card(row, rank, details, products, en_name):
     dims_en = ', '.join(f'{DIM_EN[d]} {rel[d]}' if rel[d] is not None else f'{DIM_EN[d]} not available' for d in DIMS)
     ar = [f'{NOTE_AR} مجال {ar_name} ({code}):',
           f'- مؤشر أولوية التوطين {row["priority"]} من 100 ({LEVEL_AR[row["level"]]})، وترتيبه {rank} من 16 مجالًا.',
-          f'- الأبعاد الأربعة من 100 (مقارنة بين المجالات الـ16): {dims_ar}.',
+          f'- الأبعاد الأربعة من 100 (مقارنة بين المجالات الـ16، والرقم الأعلى يعني أكثر، فالرقم الصغير يعني قليل مقارنة بباقي المجالات): {dims_ar}.',
           f'- كفاية البيانات: {EVIDENCE_AR[row["evidence"]]}.']
     en = [f'{NOTE_EN} {en_name} ({code}):',
           f'- Localization priority index {row["priority"]} out of 100 ({row["level"]} priority), ranked {rank} of 16 categories.',
-          f'- The four dimensions out of 100 (compared across the 16 categories): {dims_en}.',
+          f'- The four dimensions out of 100 (compared across the 16 categories; higher means more, so a small number means little compared with the other categories): {dims_en}.',
           f'- Data sufficiency: {EVIDENCE_EN[row["evidence"]]}.']
     if low:
         ar.append('- أبعاد بياناتها قليلة: ' + '، '.join(DIM_AR[d] for d in low) + '.')
@@ -91,8 +91,8 @@ def category_card(row, rank, details, products, en_name):
     if missing:
         ar.append('- البُعد غير المتوفر انتقل وزنه للأبعاد الباقية.')
         en.append('- A missing dimension\'s weight moves to the others.')
-    ar.append(f'- المنتجات المرصودة في المجال {total}، منها {saudi} سعودية.')
-    en.append(f'- Products found in the category: {total}, of which {saudi} are Saudi.')
+    ar.append(f'- المنتجات المرصودة في المجال {total}، منها {saudi} سعودية و{total - saudi} غير سعودية.')
+    en.append(f'- Products found in the category: {total}, of which {saudi} are Saudi and {total - saudi} are not.')
 
     complaints = details['complaints'].head(3)
     if len(complaints):

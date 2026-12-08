@@ -1,0 +1,120 @@
+[
+ {
+  "id": "HO-01",
+  "tab": "Value Added Tax",
+  "q": "What is Value Added Tax (VAT) ?",
+  "official": "VAT is an indirect tax levied on all goods and services purchased and sold by taxable persons. Value Added Tax (VAT) is applied in more than 160 countries around the world as a significant source of income, and is an essential pillar in our country's budget.",
+  "status": "answered",
+  "origin": "llm_grounded_text",
+  "seconds": 7.3,
+  "answer": "Value Added Tax (VAT) is an indirect tax levied on the purchase and sale of goods and services by taxable persons. It is applied in more than 160 countries worldwide and serves as a significant source of income for the state budget.",
+  "sources": [
+   "ZATCA_FAQ_VAT_WHAT"
+  ]
+ },
+ {
+  "id": "HO-02",
+  "tab": "Value Added Tax",
+  "q": "Is VAT levied on imported products?",
+  "official": "Pursuant to the provisions of Article 14 of the Implementing Regulations of VAT Law, VAT is levied on imported products to Saudi Arabia.",
+  "status": "answered",
+  "origin": "llm_grounded_text",
+  "seconds": 3.4,
+  "answer": "Yes, VAT is levied on imported products.\n\nAccording to Article 14 of the Implementing Regulations of the VAT Law, the tax applies to the importation of goods into Saudi Arabia.",
+  "sources": [
+   "ZATCA_FAQ_VAT_IMPORTS"
+  ]
+ },
+ {
+  "id": "HO-03",
+  "tab": "Value Added Tax",
+  "q": "Is VAT in Saudi Arabia levied on all goods and services?",
+  "official": "In general, all goods and services are subject to VAT in the Kingdom, some are exempt as provided in the VAT Implementing Regulations. For further information on exempt supplies, please refer to chapter five of VAT Implementing Regulations.",
+  "status": "answered",
+  "origin": "llm_grounded_text",
+  "seconds": 3.8,
+  "answer": "VAT in Saudi Arabia is generally levied on all goods and services, but there are specific exemptions.\n\nAccording to the Zakat, Tax and Customs Authority (ZATCA), while the tax applies broadly, certain supplies are exempt as detailed in the VAT Implementing Regulations. You can find the full list of exempt supplies in Chapter 5 of those regulations.",
+  "sources": [
+   "ZATCA_FAQ_VAT_SCOPE",
+   "ZATCA_FAQ_VAT_WHAT"
+  ]
+ },
+ {
+  "id": "HO-04",
+  "tab": "Value Added Tax",
+  "q": "What is the applicable VAT rate?",
+  "official": "The standard VAT rate is 15%, while certain goods and services are subject to a zero percent (0%) rate. For more information regarding these zero-rated supplies, please refer to Chapter Six of the VAT Implementing Regulations.",
+  "status": "answered",
+  "origin": "llm_grounded_text",
+  "seconds": 3.4,
+  "answer": "The standard VAT rate is 15%. Certain goods and services are subject to a zero percent (0%) rate.",
+  "sources": [
+   "ZATCA_FAQ_VAT_RATE"
+  ]
+ },
+ {
+  "id": "HO-05",
+  "tab": "Value Added Tax",
+  "q": "How long does take to process an objection?",
+  "official": "Any filed objection will be processed within 90 days from its submitted date.",
+  "status": "answered",
+  "origin": "llm_grounded_text",
+  "seconds": 7.3,
+  "answer": "It takes 90 days to process an objection filed with the Zakat, Tax and Customs Authority (ZATCA). This period starts from the date the objection is submitted and all required procedures are completed.",
+  "sources": [
+   "ZATCA_FAQ_OBJECTION_TIME"
+  ]
+ },
+ {
+  "id": "HO-06",
+  "tab": "Value Added Tax",
+  "q": "Are products purchased/sold at auctions subject to VAT (e.g., second-hand/amortized machines or cars)?",
+  "official": "It depends on the nature of the sale. If the seller carries out an economic activity, VAT applies. If an individual sells a personal car, then it is not subject to VAT. If an intermediary manages the auction and charges a commission without owning the goods, then it is a service and the commission expense is subject to a VAT fixed rate.",
+  "status": "answered",
+  "origin": "llm_grounded_text",
+  "seconds": 6.1,
+  "answer": "It depends on the nature of the sale and who is selling the item.\n\nIf the seller is carrying out an economic activity, the sale is subject to VAT. However, if an individual sells a personal item, such as their own car, it is not subject to VAT.\n\nIf an intermediary manages the auction and charges a commission without owning the goods, the transaction is classified as a service. In this case, the commission fee is subject to VAT at the standard rate.",
+  "sources": [
+   "ZATCA_FAQ_VAT_AUCTIONS"
+  ]
+ },
+ {
+  "id": "HO-07",
+  "tab": "Corporate Income Tax",
+  "q": "Are establishments obligated to file audited financial statements along with their tax returns?",
+  "official": "Establishments are not obligated to file financial statements along with tax returns. However, ZATCA may request them whenever it is deemed necessary.",
+  "status": "answered",
+  "origin": "llm_grounded_text",
+  "seconds": 5.8,
+  "answer": "No, establishments are not obligated to file audited financial statements along with their tax returns. However, ZATCA retains the right to request them whenever it deems it necessary.",
+  "sources": [
+   "ZATCA_FAQ_CIT_STATEMENTS"
+  ]
+ },
+ {
+  "id": "HO-08",
+  "tab": "Zakat",
+  "q": "What is the Zakat treatment for companies and establishments that hold a commercial registration but have not conducted any business activities or opened any bank accounts?",
+  "official": "The commencement of Zakat collection for the taxpayer is determined by the provisions of Article 10 of the Regulation, which is the earliest of: the issuance of the commercial registration, obtaining the first license, or the capital deposit. Accordingly, the start of Zakat collection is not affected by the actual commencement of business activities, the opening of bank accounts, or any other optional procedures undertaken by the taxpayer at their own discretion.",
+  "status": "answered",
+  "origin": "llm_grounded_text",
+  "seconds": 13.2,
+  "answer": "The Zakat obligation begins based on the earliest of three events: the issuance of the commercial registration, obtaining the first license, or the deposit of capital. This means that not conducting business activities or not opening bank accounts does not delay the start of Zakat liability.",
+  "sources": [
+   "ZATCA_FAQ_ZAKAT_START"
+  ]
+ },
+ {
+  "id": "HO-09",
+  "tab": "Zakat",
+  "q": "In cases where Zakat is calculated based on the adjusted net profit, what is the Zakat rate used?",
+  "official": "In accordance with Article 15 of the Regulation, the Zakat rate is 2.5% if the taxpayer's fiscal year is Hijri. If the fiscal year is Gregorian, the rate is determined based on the actual number of days. This remains unchanged whether the Zakat base is calculated on the total base or on the adjusted net profit.",
+  "status": "answered",
+  "origin": "llm_grounded_text",
+  "seconds": 23.0,
+  "answer": "The Zakat rate is 2.5% if the taxpayer’s fiscal year is Hijri. If the fiscal year is Gregorian, the rate is determined based on the actual number of days. This applies regardless of whether the Zakat base is calculated on the total base or on the adjusted net profit.",
+  "sources": [
+   "ZATCA_FAQ_ZAKAT_RATE"
+  ]
+ }
+]

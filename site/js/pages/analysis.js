@@ -106,6 +106,7 @@ W.boot(async function () {
         <p class="small" style="margin:12px 0 0"><a href="results.html">${t("analysis.toResults")}</a></p>
       </section>`;
 
+    const hq = project ? "hur.p" : "hur.q"; // opened from an idea: the chips ask about that idea
     // Hur: project advisor beside the analysis (answers through the RAG with role "hur")
     const inner = content.innerHTML, cn = catName(c);
     content.innerHTML = `<div class="with-hur"><div>${inner}</div>
@@ -113,7 +114,7 @@ W.boot(async function () {
         <div class="hur-head"><img src="assets/hur.gif" alt=""><div class="who"><b>${t("hur.name")}</b><span>${t("hur.role")}</span>
           <div><span class="badge badge-estimate" style="margin-top:6px">${esc(t("hur.reads", { cat: cn }))}</span></div></div></div>
         <div class="chat-log" data-log aria-live="polite"></div>
-        <div class="chips" style="padding:0 14px 10px">${[1, 2, 3].map(n => `<button type="button" data-hq="${n}">${esc(t("hur.q" + n, { cat: cn }))}</button>`).join("")}</div>
+        <div class="chips" style="padding:0 14px 10px">${[1, 2, 3].map(n => `<button type="button" data-hq="${n}">${esc(t(hq + n, { cat: cn }))}</button>`).join("")}</div>
         <form class="chat-input" data-form><label for="hq" class="sr-only">${t("hur.ask")}</label>
           <input class="input" id="hq" data-input autocomplete="off" maxlength="1000" placeholder="${t("hur.ask")}">
           <button class="btn btn-primary" type="submit" style="background:#5A3A1E" aria-label="${t("chat.send")}">${icon("send", 18).replace("<svg", '<svg class="flip"')}</button></form>
@@ -126,7 +127,7 @@ W.boot(async function () {
           stage: d.stage && t("profile.stage." + d.stage), timeline: d.timeline && t("profile.t" + d.timeline),
           customers: (project.customers || []).map(c => t("idea.cust." + c)) } : {}) };
       } });
-    content.querySelectorAll("[data-hq]").forEach(b => b.addEventListener("click", () => hur.ask(t("hur.q" + b.dataset.hq, { cat: cn }))));
+    content.querySelectorAll("[data-hq]").forEach(b => b.addEventListener("click", () => hur.ask(t(hq + b.dataset.hq, { cat: cn }))));
 
     document.getElementById("cat").addEventListener("change", ev => {
       code = ev.target.value; Store.set("cat", code);

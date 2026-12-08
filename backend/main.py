@@ -23,6 +23,7 @@ from pydantic import BaseModel, Field, field_validator
 
 SITE = Path(__file__).resolve().parents[1] / 'site'
 HISTORY = 4  # messages the assistant sees; it uses them to understand follow-ups, never as evidence
+IDLE_SECONDS = 180  # exhibition mode: after this long without a question, the next one starts a new conversation
 
 
 class Question(BaseModel):
@@ -84,8 +85,15 @@ def unavailable(role, cid=None, reason=None, code=503):
     return JSONResponse({**body, **({'reason': reason} if reason else {})}, status_code=code)
 
 
-def create_app(assistant=None, recommender=None, store=None, environ=os.environ, rate_per_min=8):
-    """Everything is injectable so the tests run without OpenRouter, the database or the language model."""
+def create_app(assistant=None, recommender=None, store=None, environ=os.environ, rate_per_min=None, clock=time.time):
+    """Everything is injectable so the tests run without OpenRouter, the database or the language model.
+
+    ABKHAS_EXHIBITION=1 is for a public stand (one laptop, many visitors): 60 questions a minute instead of 8,
+    conversations only in memory, and a new conversation after three idle minutes. ABKHAS_RATE_PER_MIN overrides the rate."""
+    exhibition = environ.get('ABKHAS_EXHIBITION') == '1'
+    if rate_per_min is None:
+        rate_per_min = int(environ.get('ABKHAS_RATE_PER_MIN') or (60 if exhibition else 8))
+    idle = IDLE_SECONDS if exhibition else None
     if store is None:
         from .storage import from_env
         store, store_note = from_env(environ)
@@ -102,11 +110,12 @@ def create_app(assistant=None, recommender=None, store=None, environ=os.environ,
 
     app = FastAPI(title='Abkhas API')
     hits = defaultdict(deque)
+    seen = {}  # conversation id -> time of its last answer
 
     def limited(request, scope='assistant'):
         peer = request.client.host if request.client else '?'
         client = request.headers.get('x-forwarded-for', peer).split(',')[0].strip() if scope == 'assistant' else peer
-        now, q = time.time(), hits[scope, client]
+        now, q = clock(), hits[scope, client]
         while q and now - q[0] > 60:
             q.popleft()
         if len(q) >= rate_per_min:
@@ -139,6 +148,8 @@ def create_app(assistant=None, recommender=None, store=None, environ=os.environ,
     @app.post('/api/assistant')
     def ask(q: Question, request: Request):
         cid = q.conversation_id if q.conversation_id and store.known(q.conversation_id) else None
+        if cid and idle and clock() - seen.get(cid, 0) > idle:
+            cid = None  # a new visitor: their follow-up must not be read against the last visitor's questions
         if limited(request):
             return unavailable(q.role, cid, 'rate_limited', 429)
         if assistant.state != 'ready':
@@ -154,6 +165,9 @@ def create_app(assistant=None, recommender=None, store=None, environ=os.environ,
         if r['status'] != 'unavailable' and r['answer']:
             store.add(cid, 'user', q.question.strip())
             store.add(cid, 'assistant', r['answer'], r['status'], r['sources'])
+            if len(seen) > 5000:
+                seen.clear()  # shortcut: forgets every conversation's time at once; fine for one stand
+            seen[cid] = clock()
         return {**r, 'role': q.role, 'conversation_id': cid}
 
     @app.get('/api/categories')

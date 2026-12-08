@@ -29,7 +29,7 @@ def alias_pattern(rows):
     stems=[re.escape(n[2:] if n.startswith('ال') else n) for n in names if n]
     # Arabic names may carry و/ب/ل/لل/ال in front: "بالمحاسبة", "للموارد البشرية"
     return re.compile(r'(?<!\w)(?:و?(?:ب|ل|ك)?(?:ال)?|لل)(?:'+'|'.join(stems)+r')(?!\w)') if stems else None
-SAUDI_WORD={'مش':'مو','ده':'هذا','دي':'هذي','كده':'كذا','كتير':'كثير','كتيرة':'كثيرة','عايز':'تبي','ازاي':'كيف','إزاي':'كيف'}
+SAUDI_WORD={'مش':'مو','ده':'هذا','دي':'هذي','كده':'كذا','كتير':'كثير','كتيرة':'كثيرة','عايز':'تبي','ازاي':'كيف','إزاي':'كيف','شو':'وش','تاني':'ثاني','تانية':'ثانية'}  # Egyptian and Levantine
 EGYPTIAN=re.compile(r'(?<![\w])(?:'+'|'.join(SAUDI_WORD)+r')(?![\w])')
 OLD_ZATCA,NEW_ZATCA='الهيئة العامة للزكاة والدخل','هيئة الزكاة والضريبة والجمارك'
 # Hur gets the user's own idea from the site. Only these fields pass, cut short; the engine never stores them.
@@ -160,7 +160,7 @@ class PublicAssistant:
         history=request.get('history') or []
         if not isinstance(q,str) or len(q)>4000 or not isinstance(history,list):return fallback('clarification',lang)
         state=route(q)
-        if state in SMALL_TALK and self.protocol=="text":return self._chat(q,lang,state,trace)
+        if state in SMALL_TALK and self.protocol=="text":return self._chat(q,lang,state,trace,request.get('role')=='hur')
         history=grounded_text.recent(history);asked=q
         project=project_profile(request.get('idea_profile')) if request.get('role')=='hur' else {}
         said=' '.join([x['content'] for x in history if x['role']=='user']+[q]+list(project.values())) if history or project else None # the user's own words: amounts in them may appear in the answer
@@ -170,9 +170,10 @@ class PublicAssistant:
             # Business and regulation words overrule a "small talk" or "off-topic" call.
             if kind in ('chat','out_of_scope') and (BUSINESS.search(q) or REGULATORY.search(q)):kind='question'
             if trace is not None:trace.update(message_type=kind,standalone_query=q)
-            if kind=='chat':return self._chat(asked,lang,'playful',trace)
+            if kind=='chat':return self._chat(asked,lang,'playful',trace,request.get('role')=='hur')
             if kind=='out_of_scope':return fallback('out_of_scope',lang)
-            if kind=='unclear':return grounded_text.clarify_result(grounded_text.UNCLEAR[lang])
+            # The router never sees Hur's project, so «هل رأس مالي يكفي؟» looks unclear to it; with a project it is a question about that project.
+            if kind=='unclear' and not project:return grounded_text.clarify_result(grounded_text.UNCLEAR[lang])
             state=route(q)
         if state!='retrieve':return fallback(state,lang)
         name=project.get('category_name')
@@ -231,10 +232,10 @@ class PublicAssistant:
             if trace is not None:trace['error_type']=type(exc).__name__
             return fallback('unavailable',lang)
 
-    def _chat(self,q,lang,state,trace):
+    def _chat(self,q,lang,state,trace,hur=False):
         """Greetings and thanks: one short model call with no evidence, so the reply sounds natural."""
         if trace is not None:trace['route']='small_talk'
-        try:reply=(self.generator(grounded_text.chat_messages(q,lang,state=='playful')) or '').strip()
+        try:reply=grounded_text.tidy_chat(q,(self.generator(grounded_text.chat_messages(q,lang,state=='playful',hur)) or '').strip())
         except Exception:reply=''
         return grounded_text.chat_result(reply) if reply else fallback(state,lang)
     def hur_cards(self,q,project):
@@ -250,7 +251,7 @@ class PublicAssistant:
         cards=[x for x in self.curated_search.search(q,3) if x['id'] not in {y['id'] for y in first}]
         models=[x for x in self.model_search.search(q,2,min_score=.3) if x['id'] not in {y['id'] for y in first}] if self.model_search and model_question(q,self.model_aliases) else []
         candidates=search(q,20)
-        pool=first+cards+models+guard.filter_pool(q,candidates)
+        pool=grounded_text.drop_covered_site_cards(first+cards+models+guard.filter_pool(q,candidates))
         if grounded_text.NAMES_ABKHAS.search(q):pool=[grounded_text.ABOUT_ABKHAS]+pool
         if trace is not None:trace.update(route='grounded_text',query_variants=variants(q),retrieved=[{k:v for k,v in x.items() if k!='text'} for x in pool],attempts=[])
         ev=grounded_text.pack(self.tokenizer,q,pool,lang,project=project)
@@ -274,9 +275,16 @@ class PublicAssistant:
                 if asks:result,kind,reason=grounded_text.clarify_result(asks),'clarify','only_asks_a_question'
                 elif result['status']=='answered':
                     cited=[x for x in ev if x['id'] in {s['id'] for s in result['sources']}]
-                    reason=(guard.validate_answer(q,result['answer'],cited,said) or grounded_text.weak_evidence_unsaid(result['answer'],cited)
+                    # a market claim or a capital verdict is one sentence: drop it rather than rewrite the whole answer
+                    result['answer']=grounded_text.drop_unsupported_claims(result['answer'],cited,project) or result['answer']
+                    reason=(guard.validate_answer(q,result['answer'],cited,said) or grounded_text.bare_negative(result['answer'])
+                            or grounded_text.weak_evidence_unsaid(result['answer'],cited)
                             or grounded_text.unofficial_unsaid(result['answer'],cited)
-                            or grounded_text.verify(self.checker,q,result['answer'],cited) or 'verified')
+                            or grounded_text.period_label_mismatch(result['answer'],cited)
+                            or grounded_text.market_claim_unsaid(result['answer'],cited)
+                            or grounded_text.official_marked_unofficial(result['answer'],cited)
+                            or (project and grounded_text.capital_verdict(result['answer'],project.get('capital')))
+                            or grounded_text.verify(self.checker,q,result['answer'],cited,said) or 'verified')
                     if reason!='verified':result=None
                 else:result=None
             else:reason=payload

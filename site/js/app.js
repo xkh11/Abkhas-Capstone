@@ -343,7 +343,7 @@
     if (remote.connected && remote.data && (remote.data.answer || remote.data.status)) {
       const d = remote.data;
       if (!d.answer) return { role: "bot", status: d.status || "unavailable", text: t("chat.status." + (d.status || "unavailable")), sources: [], cid: d.conversation_id };
-      return { role: "bot", text: d.answer, status: d.status || "answered", sources: (d.sources || []).map(x => ({ title: x.title || x.id, url: x.url, authority: x.authority })), cid: d.conversation_id };
+      return { role: "bot", text: d.answer, status: d.status || "answered", sources: (d.sources || []).map(x => ({ id: x.id, title: x.title || x.id, url: x.url, authority: x.authority })), cid: d.conversation_id };
     }
     const hits = retrieve(q);
     if (remote.error) return { role: "bot", status: "error", text: t("chat.error"), sources: [] };
@@ -354,7 +354,10 @@
   function msgHtml(m) {
     if (m.role === "user") return `<div class="msg msg-user">${esc(m.text)}</div>`;
     const kind = STATUS[m.status] || "ok";
-    const chip = m.status && m.status !== "greeting" ? `<span class="status-chip ${kind}">${t("chat.status." + m.status)}</span>` : "";
+    // "Backed by an official source" only when one is official: no sources is general guidance, and MODEL_/SITE_ cards are Abkhas's own data
+    const ours = s => /^(MODEL_|SITE_|ABKHAS_)/.test(s.id || "");
+    const label = m.status !== "answered" ? m.status : !(m.sources || []).length ? "general" : m.sources.every(ours) ? "abkhas" : "answered";
+    const chip = m.status && m.status !== "greeting" ? `<span class="status-chip ${kind}">${t("chat.status." + label)}</span>` : "";
     const src = (m.sources || []).filter(s => s.url || s.title);
     return `<div class="msg msg-bot ${kind === "warn" ? "insufficient" : ""}">${chip}<div style="white-space:pre-line">${m.html || esc(m.text)}</div>
       ${src.length ? `<div class="sources"><b>${t("chat.sources")}</b>${src.map((s, i) => s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">[${i + 1}] ${esc(s.title)}</a>` : `<span>[${i + 1}] ${esc(s.title)}</span>`).join("")}</div>` : ""}</div>`;

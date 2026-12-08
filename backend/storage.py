@@ -83,6 +83,8 @@ class PostgresStore:
 
 def from_env(environ):
     """Postgres when DATABASE_URL is set and reachable; memory otherwise, with the reason."""
+    if environ.get('ABKHAS_EXHIBITION') == '1':
+        return MemoryStore(), 'exhibition mode: conversations stay in memory and are gone on restart'
     url = environ.get('DATABASE_URL')
     if not url:
         return MemoryStore(), 'DATABASE_URL is not set'

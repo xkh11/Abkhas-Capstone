@@ -15,6 +15,8 @@ class Assistant:
         # Questions answered at the same time. The engine keeps no per-question state (checked 8 Dec 2026);
         # ASSISTANT_PARALLEL=1 brings back one question at a time.
         self.slots = threading.BoundedSemaphore(max(1, int(environ.get('ASSISTANT_PARALLEL', '3'))))
+        # Seconds one model call may take; past it the visitor gets "unavailable" instead of a long wait.
+        self.timeout = int(environ.get('ASSISTANT_TIMEOUT', '30'))
 
     @property
     def state(self):
@@ -32,8 +34,8 @@ class Assistant:
             from api_llm import ApproxTokenizer, make_generator, CHECKER
             from dense import Embedder
             retriever = Retriever()
-            engine = PublicAssistant(retriever, ApproxTokenizer(), make_generator(base, model, key),
-                                     protocol='text', checker=make_generator(base, model, key, **CHECKER))
+            engine = PublicAssistant(retriever, ApproxTokenizer(), make_generator(base, model, key, timeout=self.timeout),
+                                     protocol='text', checker=make_generator(base, model, key, timeout=self.timeout, **CHECKER))
             engine.enable_dense(Embedder(base, key))
             self.engine = engine
         except Exception as e:  # the site keeps working; the assistant answers "unavailable"
