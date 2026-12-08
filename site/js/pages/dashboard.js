@@ -1,22 +1,31 @@
 W.boot(async function () {
-  const { t, icon, esc, fmt, catByCode, catName, evaluate, badge } = W;
+  const { t, icon, esc, fmt, catByCode, catName, badge } = W;
   const content = document.getElementById("content");
   const projectsPage = document.body.dataset.nav === "ideas";
   if (!projectsPage && location.hash === "#ideas") {
-    location.replace("projects.html");
+    location.replace("projects.html?v=projects-sidebar");
     return;
   }
 
   async function render() {
-    const ideas = await DB.listIdeas();
+    const ideas = [...await DB.listIdeas()].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    const current = ideas[0];
+    const workspace = idea => "project-workspace.html?id=" + encodeURIComponent(idea.id);
+    const resume = idea => idea.status === "draft"
+      ? "submit-idea.html?id=" + encodeURIComponent(idea.id)
+      : workspace(idea) + "&section=" + encodeURIComponent(Store.get("projectSection_" + idea.id, "idea"));
+    const resumeLabel = W.L({ ar: "كمّل من وين وقفت", en: "Pick up where you left off" });
     const statTile = (label, value, ic) => `<div class="stat"><div class="stat-label">${label}<span style="color:var(--emerald)">${icon(ic, 18)}</span></div><div class="stat-value ltr">${fmt(value)}</div></div>`;
-    const ideaRow = i => {
-      const c = catByCode(i.category), e = c ? evaluate(i.category) : null;
-      return `<tr><td><b>${esc(i.name)}</b></td><td>${c ? esc(catName(c)) : "—"}</td>
-        <td>${e && i.status === "done" ? `<b class="ltr">${Math.round(e.priority)}</b> ${badge(e.level === "high" ? "high" : e.level === "mid" ? "mid" : "low", t("analysis.level." + e.level))}` : "—"}</td>
-        <td>${i.status === "done" ? badge("verified", t("dash.status.done")) : badge("unverified", t("dash.status.draft"))}</td>
-        <td class="ltr">${esc((i.date || "").slice(0, 10))}</td>
-        <td><a class="btn btn-outline btn-sm" href="${i.status === "done" ? `analysis.html?cat=${i.category}&idea=${encodeURIComponent(i.id)}` : `submit-idea.html?id=${i.id}`}">${t("common.view")}</a>${i.status === "done" ? ` <a class="btn btn-outline btn-sm" href="submit-idea.html?id=${encodeURIComponent(i.id)}">${t("common.edit")}</a>` : ""}</td></tr>`;
+    const ideaRow = idea => {
+      const category = catByCode(idea.category);
+      return `<li><article class="card">
+        <div><h2><a href="${workspace(idea)}">${esc(idea.name)}</a></h2>
+          <p class="muted">${category ? esc(catName(category)) : "—"} · <span dir="ltr">${esc((idea.date || "").slice(0, 10))}</span></p>
+          ${Number.isFinite(idea.score) ? `<p>${t("dash.th.score")} · ${fmt(idea.score)}</p>` : ""}
+          ${idea.status === "draft" ? badge("unverified", t("dash.status.draft")) : badge("verified", t("dash.status.done"))}
+        </div>
+        <a class="btn btn-outline" href="${resume(idea)}">${resumeLabel}</a>
+      </article></li>`;
     };
     if (projectsPage) {
       const launched = ideas.filter(idea => idea.status === "launched").length;
@@ -29,16 +38,16 @@ W.boot(async function () {
           ${statTile(t("dash.ideas"), ideas.length - launched, "bulb")}
           ${statTile(t("dash.launched"), launched, "chart")}
         </div>
-        <section class="card" id="ideas" style="margin-bottom:18px">
-          ${ideas.length ? `<div class="table-wrap"><table><thead><tr><th>${t("dash.th.idea")}</th><th>${t("common.category")}</th><th>${t("dash.th.score")}</th><th>${t("dash.th.status")}</th><th>${t("common.date")}</th><th>${t("dash.th.action")}</th></tr></thead><tbody>${ideas.map(ideaRow).join("")}</tbody></table></div>`
-            : `<div class="empty"><p>${t("common.noIdea")}</p></div>`}
+        <section id="ideas">
+          ${ideas.length ? `<ul class="workspace-list">${ideas.map(ideaRow).join("")}</ul>`
+            : `<div class="card empty"><p>${t("common.noIdea")}</p></div>`}
         </section>`;
       return;
     }
 
     const notifications = ideas.slice(0, 4).map(idea => {
       const completed = idea.status === "done";
-      const href = completed ? "projects.html" : "submit-idea.html?id=" + encodeURIComponent(idea.id);
+      const href = resume(idea);
       const state = completed ? "dash.alertDone" : "dash.alertDraft";
       return `<li><a class="dashboard-alert" href="${href}">
         <span class="dashboard-alert-icon" aria-hidden="true">${icon(completed ? "check" : "doc", 17)}</span>
@@ -50,7 +59,7 @@ W.boot(async function () {
       const category = catByCode(idea.category);
       const title = esc(idea.name);
       return `<li class="dashboard-project">
-        <div><strong>${title}</strong>${category ? `<p class="muted">${esc(catName(category))}</p>` : ""}</div>
+        <div><strong><a href="${workspace(idea)}">${title}</a></strong>${category ? `<p class="muted">${esc(catName(category))}</p>` : ""}</div>
         <div>
           <div class="dashboard-project-status">
             <span>${t(completed ? "dash.alertDone" : "dash.status.draft")}</span>
@@ -73,14 +82,28 @@ W.boot(async function () {
     const name = (AuthService.current()?.name || "").trim();
     const heading = name ? t("dash.greetingWithName", { greeting, name }) : greeting;
     content.innerHTML = `
-      <div class="page-head"><h1 style="font-size:1.6rem">${esc(heading)}</h1></div>
+      <header class="workspace-banner"><h1>${esc(heading)}</h1>
+        ${current ? `<p>${W.L({ ar: "مشروعك الحالي", en: "Current project" })} · ${esc(current.name)}</p>
+          <a class="btn" href="${resume(current)}">${resumeLabel}</a>` : `<p>${t("common.noIdea")}</p>`}
+      </header>
+
+      <section class="dashboard-journeys" aria-label="${esc(t("dash.journeys"))}">
+        <a class="card dashboard-journey" href="submit-idea.html">
+          <span class="dashboard-alert-icon" aria-hidden="true">${icon("bulb", 22)}</span>
+          <div><h2>${t("welcome.idea.title")}</h2><p>${t("welcome.idea.text")}</p></div>
+        </a>
+        <a class="card dashboard-journey" href="opportunities.html">
+          <span class="dashboard-alert-icon" aria-hidden="true">${icon("layers", 22)}</span>
+          <div><h2>${t("welcome.opportunity.title")}</h2><p>${t("welcome.opportunity.text")}</p></div>
+        </a>
+      </section>
 
       <div class="dashboard-overview">
         <div class="stack">
           <section class="card" aria-labelledby="dashboard-projects-title">
             <div class="card-head dashboard-section-head">
               <h2 id="dashboard-projects-title">${t("dash.projectsProgress")}</h2>
-              <a href="projects.html">${t("dash.viewProjects")}</a>
+              <a href="projects.html?v=projects-sidebar">${t("dash.viewProjects")}</a>
             </div>
             ${projectRows.length
               ? `<ul class="dashboard-alert-list dashboard-project-list">${projectRows.join("")}</ul>`

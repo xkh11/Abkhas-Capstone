@@ -5,26 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>إنشاء حساب | أبخص</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="assets/favicon.svg?v=frontend-brand" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css?v=account-design">
+<link rel="stylesheet" href="css/frontend-pages.css?v=shared-auth">
 </head>
-<body data-title="auth.registerTitle" data-no-assistant>
+<body class="account-theme frontend-auth" data-title="auth.registerTitle" data-no-assistant>
 <div class="auth">
-  <aside class="auth-side">
-    <a class="brand" href="index.html" id="sideBrand"></a>
-    <div>
-      <h2 data-i18n="auth.sideTitle"></h2>
-      <p data-i18n="auth.sideText"></p>
-    </div>
-    <p class="small" data-i18n="footer.rights"></p>
+  <aside class="auth-side" aria-hidden="true">
+    <img class="frontend-auth-logo" src="assets/landing/logo-abkhas-light.svg" alt="">
+    <h2><span data-i18n="auth.art.line1"></span><br><span data-i18n="auth.art.line2"></span></h2>
+    <p data-i18n="auth.art.subtitle"></p>
   </aside>
   <main class="auth-main">
+    <a class="frontend-auth-home" href="index.html" data-i18n="auth.art.home"></a>
     <div class="auth-card">
-      <h1 style="font-size:1.8rem" data-i18n="auth.registerTitle"></h1>
+      <p class="frontend-eyebrow" data-i18n="auth.registerTitle"></p>
+      <h1 data-i18n="auth.registerHeading"></h1>
       <p class="muted" data-i18n="auth.registerSub"></p>
       <p id="registrationStatus" role="status" tabindex="-1" data-i18n="auth.confirmEmail" hidden></p>
       <form id="registerForm" novalidate>
-        <div class="form-grid">
+        <div class="register-names">
           <div class="field">
             <div class="floating-field">
               <input class="input" id="firstName" autocomplete="given-name" aria-describedby="firstNameError" required placeholder=" ">
@@ -92,7 +92,7 @@
           </div>
           <span class="error-text" id="confirmError"></span>
         </div>
-        <div class="field">
+        <div class="field register-terms">
           <label class="check"><input type="checkbox" id="terms" aria-describedby="termsError" required> <span data-i18n="auth.terms"></span></label>
           <span class="error-text" id="termsError"></span>
         </div>
@@ -102,12 +102,12 @@
     </div>
   </main>
 </div>
-<script src="js/i18n.js"></script>
+<script src="js/i18n.js?v=signup-reference"></script>
 <script src="js/data.js"></script>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/api.js"></script>
-<script src="js/app.js"></script>
-<script src="js/pages/auth.js"></script>
+<script src="js/app.js?v=arabic-only"></script>
+<script src="js/pages/auth.js?v=frontend-style"></script>
 </body>
 </html>

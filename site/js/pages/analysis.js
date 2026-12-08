@@ -32,9 +32,9 @@ W.boot(async function () {
     const sum = e.contrib.reduce((a, x) => a + x.value, 0);
 
     content.innerHTML = `
-      <div class="page-head"><div><h1 style="font-size:1.6rem">${t("analysis.title")}</h1><p>${t("analysis.sub")}</p></div>
-        <div class="row">
-          <div class="field" style="margin:0;min-width:240px"><label for="cat" class="sr-only">${t("analysis.choose")}</label>
+      <div class="page-head frontend-workspace-head"><div><h1>${t("analysis.title")}</h1><p>${t("analysis.sub")}</p></div>
+        <div class="row analysis-actions">
+          <div class="field"><label for="cat" class="sr-only">${t("analysis.choose")}</label>
             <select class="select" id="cat">${cats.map(x => `<option value="${x.code}" ${x.code === code ? "selected" : ""}>${x.code} — ${esc(catName(x))}</option>`).join("")}</select></div>
           ${project ? `<a class="btn btn-outline" href="funding.html?idea=${encodeURIComponent(project.id)}">${t("fund.title")}</a>` : ""}
           <button class="btn btn-outline" type="button" id="saveBtn">${icon("star", 18)} ${isSaved ? t("common.saved") : t("analysis.save")}</button>
@@ -111,13 +111,13 @@ W.boot(async function () {
     const inner = content.innerHTML, cn = catName(c);
     content.innerHTML = `<div class="with-hur"><div>${inner}</div>
       <aside class="hur" aria-label="${t("hur.name")} — ${t("hur.role")}">
-        <div class="hur-head"><img src="assets/hur.gif" alt=""><div class="who"><b>${t("hur.name")}</b><span>${t("hur.role")}</span>
+        <div class="hur-head"><img src="assets/characters/hurr-avatar.png" alt=""><div class="who"><b>${t("hur.name")}</b><span>${t("hur.role")}</span>
           <div><span class="badge badge-estimate" style="margin-top:6px">${esc(t("hur.reads", { cat: cn }))}</span></div></div></div>
         <div class="chat-log" data-log aria-live="polite"></div>
-        <div class="chips" style="padding:0 14px 10px">${[1, 2, 3].map(n => `<button type="button" data-hq="${n}">${esc(t(hq + n, { cat: cn }))}</button>`).join("")}</div>
+        <div class="chips hur-prompts">${[1, 2, 3].map(n => `<button type="button" data-hq="${n}">${esc(t(hq + n, { cat: cn }))}</button>`).join("")}</div>
         <form class="chat-input" data-form><label for="hq" class="sr-only">${t("hur.ask")}</label>
           <input class="input" id="hq" data-input autocomplete="off" maxlength="1000" placeholder="${t("hur.ask")}">
-          <button class="btn btn-primary" type="submit" style="background:#5A3A1E" aria-label="${t("chat.send")}">${icon("send", 18).replace("<svg", '<svg class="flip"')}</button></form>
+          <button class="btn btn-primary" type="submit" aria-label="${t("chat.send")}">${icon("send", 18).replace("<svg", '<svg class="flip"')}</button></form>
       </aside></div>`;
     const hur = W.mountChat(content.querySelector(".hur"), { key: "chat_hur_" + code, role: "hur", hello: t("hur.hello", { cat: cn }),
       context: () => {

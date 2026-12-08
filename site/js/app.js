@@ -5,19 +5,18 @@
   const D = window.ABKHAS_DATA;
 
   /* ---------------- language ---------------- */
-  let lang = Store.get("lang", "ar");
-  if (!["ar", "en"].includes(lang)) lang = "ar";
+  const lang = "ar";
   const hooks = [];
 
   function t(key, vars) {
-    let s = (I18N[lang] && I18N[lang][key]) ?? I18N.ar[key] ?? key;
+    let s = I18N.ar[key] ?? key;
     if (vars && typeof s === "string") Object.keys(vars).forEach(k => { s = s.split("{" + k + "}").join(vars[k]); });
     return s;
   }
   function applyLang() {
     const html = document.documentElement;
     html.lang = lang;
-    html.dir = lang === "ar" ? "rtl" : "ltr";
+    html.dir = "rtl";
     document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
     document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
     document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
@@ -26,8 +25,6 @@
     renderChrome();
     hooks.forEach(fn => fn(lang));
   }
-  function setLang(next) { lang = next; Store.set("lang", lang); applyLang(); }
-  function toggleLang() { setLang(lang === "ar" ? "en" : "ar"); }
   function onLang(fn) { hooks.push(fn); }
 
   const textPreferences = {
@@ -234,56 +231,97 @@
   }
 
   /* ---------------- layout: public ---------------- */
+  const landingLinks = [
+    ["about", "landing.nav.about"],
+    ["vision", "landing.nav.vision"],
+    ["mission", "landing.nav.mission"],
+    ["values", "landing.nav.values"]
+  ];
+
   function renderPublicNav() {
     const el = document.getElementById("topnav");
     if (!el) return;
-    const active = document.body.dataset.nav || "";
-    const links = [["index.html#how", "nav.how", "how"], ["index.html#categories", "nav.categories", "categories"], ["index.html#who", "nav.who", "who"]];
+    const signedIn = Boolean(AuthService.current());
+    const accountHref = signedIn ? "dashboard.html" : "register.html?v=shared-auth";
+    const accountLabel = t(signedIn ? "landing.workspace" : "nav.start");
+    const loginLink = signedIn ? "" : `<a class="btn btn-ghost btn-sm hide-sm" href="login.html">${t("nav.login")}</a>`;
     el.innerHTML = `<div class="container">
-      <a class="brand" href="index.html"><span class="brand-mark">${icon("logo", 20)}</span><span>${t("brand")}</span></a>
-      <nav aria-label="${t("nav.menu")}">${links.map(([h, k, id]) => `<a href="${h}" class="${active === id ? "active" : ""}">${t(k)}</a>`).join("")}</nav>
+      <a class="brand" href="index.html"><img src="assets/landing/logo-abkhas-light.svg" alt="${t("brand")}"></a>
+      <nav aria-label="${t("nav.menu")}">${landingLinks.map(([id, key]) => `<a href="#${id}">${t(key)}</a>`).join("")}
+        ${signedIn ? "" : `<a class="mobile-account-link" href="login.html">${t("nav.login")}</a>`}
+        <a class="mobile-account-link" href="${accountHref}">${accountLabel}</a>
+      </nav>
       <div class="actions">
-        ${gearHtml()}
-        <a class="btn btn-ghost btn-sm hide-sm" href="login.html">${t("nav.login")}</a>
-        <a class="btn btn-primary btn-sm hide-sm" href="register.html">${t("nav.start")}</a>
+        ${loginLink}
+        <a class="btn btn-primary btn-sm hide-sm" href="${accountHref}">${accountLabel}</a>
         <button class="icon-btn menu-btn" type="button" data-menu aria-label="${t("nav.menu")}" aria-expanded="false">${icon("menu")}</button>
-      </div></div>`;
-    bindGear(el);
-    el.querySelector("[data-menu]").addEventListener("click", e => {
-      el.classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", el.classList.contains("open"));
+      </div>
+      <button class="icon-btn header-theme" type="button" data-landing-theme aria-label="${t("landing.theme")}" aria-pressed="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+    </div>`;
+    const themeButton = el.querySelector("[data-landing-theme]");
+    const root = document.documentElement;
+    function applyTheme(theme) {
+      root.dataset.theme = theme;
+      themeButton.setAttribute("aria-pressed", String(theme === "dark"));
+    }
+    const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    applyTheme(Store.get("landingTheme", preferred) === "dark" ? "dark" : "light");
+    themeButton.addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      Store.set("landingTheme", next);
+      applyTheme(next);
     });
-    el.querySelectorAll("nav a").forEach(a => a.addEventListener("click", () => el.classList.remove("open")));
+    const menu = el.querySelector("[data-menu]");
+    menu.addEventListener("click", () => {
+      menu.setAttribute("aria-expanded", String(el.classList.toggle("open")));
+    });
+    el.querySelectorAll("nav a").forEach(a => a.addEventListener("click", () => {
+      el.classList.remove("open");
+      menu.setAttribute("aria-expanded", "false");
+    }));
   }
   function renderFooter() {
     const el = document.getElementById("footer");
     if (!el) return;
-    el.innerHTML = `<div class="container"><div class="footer-grid">
-      <div><a class="brand" href="index.html"><span class="brand-mark">${icon("logo", 20)}</span><span>${t("brand")}</span></a><p style="margin-top:14px">${t("footer.about")}</p></div>
-      <div><h4>${t("footer.platform")}</h4><ul><li><a href="index.html#how">${t("nav.how")}</a></li><li><a href="index.html#categories">${t("nav.categories")}</a></li><li><a href="index.html#who">${t("nav.who")}</a></li><li><a href="register.html">${t("nav.start")}</a></li></ul></div>
-      <div><h4>${t("footer.legal")}</h4><ul><li><a href="index.html#privacy" data-legal="privacy">${t("footer.privacy")}</a></li><li><a href="index.html#terms" data-legal="terms">${t("footer.terms")}</a></li></ul></div>
-      <div><h4>${t("footer.contact")}</h4><ul><li>${t("footer.email")}</li><li>${t("footer.social")}</li></ul></div>
-      </div><div class="footer-bottom"><span>${t("footer.rights")}</span><span>${t("brand")}</span></div></div>`;
+    el.innerHTML = `<div class="container">
+      <div class="row-between">
+        <div><a class="brand" href="index.html"><img src="assets/landing/logo-abkhas-light.svg" alt="${t("brand")}"></a>
+          <p class="motto">${t("landing.hero.title")} ${t("landing.hero.subtitle")}</p></div>
+        <nav class="landing-footer-links" aria-label="${t("footer.platform")}">
+          ${landingLinks.map(([id, key]) => `<a href="#${id}">${t(key)}</a>`).join("")}
+          <a href="#privacy">${t("footer.privacy")}</a>
+          <a href="#terms">${t("footer.terms")}</a>
+        </nav>
+      </div>
+      <div class="footer-bottom"><span>${t("footer.rights")}</span></div>
+      </div>`;
   }
 
   /* ---------------- layout: app ---------------- */
   const WORKSPACE_LINKS = [
     ["dashboard.html", "side.overview", "home", "dashboard"],
-    ["projects.html", "side.ideas", "bulb", "ideas"],
-    ["market.html", "side.market", "layers", "market"]
+    ["projects.html?v=projects-sidebar", "side.ideas", "bulb", "ideas"],
+    ["market.html?v=workspace-design", "side.market", "layers", "market"]
   ];
   const ACCOUNT_LINKS = [
-    ["settings.html", "side.settings", "gear", "settings"]
+    ["settings.html?v=workspace-design", "side.settings", "gear", "settings"]
   ];
   function renderShell() {
     const side = document.getElementById("sidebar");
     if (!side) return;
     const active = document.body.dataset.nav;
     const user = AuthService.current() || {};
+    const brandedWorkspace = document.body.classList.contains("workspace-branded");
+    const brand = brandedWorkspace
+      ? `<img class="workspace-brand-image" src="assets/landing/logo-abkhas-light.svg" alt="${t("brand")}">`
+      : `<span class="brand-mark">${icon("logo", 20)}</span><span>${t("brand")}</span>`;
     const sideLinks = items => items.map(([href, key, symbol, id]) =>
       `<a href="${href}" data-side-page="${id}" class="${active === id ? "active" : ""}"${active === id ? ' aria-current="page"' : ""}>${icon(symbol, 19)}<span>${t(key)}</span></a>`
     ).join("");
     side.innerHTML = `<div class="sadu-edge sadu" aria-hidden="true"></div>
-      <div class="side-head"><a class="brand" href="dashboard.html"><span class="brand-mark">${icon("logo", 20)}</span><span>${t("brand")}</span></a>
+      <div class="side-head"><a class="brand" href="dashboard.html">${brand}</a>
         <button class="side-close" type="button" data-side-close aria-label="${t("side.close")}">${icon("panel", 16)}</button></div>
       <nav class="side-nav" aria-label="${t("nav.menu")}">
         ${sideLinks(WORKSPACE_LINKS)}
@@ -293,10 +331,13 @@
         </div>
       </nav>`;
     const top = document.getElementById("topbar");
+    top.classList.add("workspace-header");
     const initials = (user.name || "?").trim().slice(0, 1).toUpperCase();
     top.innerHTML = `<button class="icon-btn side-toggle" type="button" data-side aria-label="${t("side.open")}">${icon("menu")}</button>
       <div class="title">${esc(t(document.body.dataset.title))}</div>
-      <a href="founder-profile.html" class="avatar" aria-label="${t("accountProfile.title")}" title="${esc(user.name || "")}">${esc(initials)}</a>`;
+      <div class="workspace-header-tools">
+        <a href="founder-profile.html" class="avatar" aria-label="${t("accountProfile.title")}" title="${esc(user.name || "")}">${esc(initials)}</a>
+      </div>`;
     const app = document.querySelector(".app");
     const mobile = () => window.matchMedia("(max-width: 900px)").matches;
     if (Store.get("side_collapsed", false)) app.classList.add("side-collapsed");
@@ -315,24 +356,6 @@
     if (scrim) scrim.onclick = () => app.classList.remove("nav-open");
     side.querySelector("[data-logout]").addEventListener("click", async e => { e.preventDefault(); await AuthService.logout(); location.href = "index.html"; });
   }
-  /* ---------------- settings gear (public pages) ---------------- */
-  function gearHtml() {
-    return `<div class="gear-wrap"><button class="icon-btn gear-btn" type="button" data-gear aria-label="${t("gear.title")}" aria-expanded="false">${icon("gear", 20)}</button>
-      <div class="gear-pop" role="dialog" aria-label="${t("gear.title")}"><b>${t("gear.language")}</b>
-        <div class="seg"><button type="button" data-set-lang="ar" aria-pressed="${lang === "ar"}">العربية</button><button type="button" data-set-lang="en" aria-pressed="${lang === "en"}">English</button></div>
-        <p class="small muted" style="margin:0">${t("gear.more")}</p></div></div>`;
-  }
-  document.addEventListener("click", () => document.querySelectorAll(".gear-pop.open").forEach(p => {
-    p.classList.remove("open"); p.previousElementSibling.setAttribute("aria-expanded", "false"); }));
-  document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".gear-pop.open").forEach(p => p.classList.remove("open")); });
-  function bindGear(root) {
-    const btn = root.querySelector("[data-gear]"); if (!btn) return;
-    const pop = btn.nextElementSibling;
-    btn.addEventListener("click", e => { e.stopPropagation(); const o = pop.classList.toggle("open"); btn.setAttribute("aria-expanded", o); });
-    pop.addEventListener("click", e => e.stopPropagation());
-    pop.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.setLang)));
-  }
-
   /* ---------------- assistant chat (Shaheen + Hur share it) ----------------
      Talks to the RAG backend through API.ask. When the backend is not connected the
      reply says so and shows the closest items from the project's own data (no LLM). */
@@ -363,7 +386,7 @@
       ${src.length ? `<div class="sources"><b>${t("chat.sources")}</b>${src.map((s, i) => s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">[${i + 1}] ${esc(s.title)}</a>` : `<span>[${i + 1}] ${esc(s.title)}</span>`).join("")}</div>` : ""}</div>`;
   }
   function thinkingHtml(role) {
-    const img = role === "hur" ? "assets/hur.gif" : "assets/shaheen-blink.webp";
+    const img = role === "hur" ? "assets/characters/hurr-avatar.png" : "assets/characters/shaheen-avatar.png";
     return `<div class="thinking" role="status"><img src="${img}" alt=""><span>${t(role === "hur" ? "hur.thinking" : "shaheen.thinking")}</span>
       <button class="btn btn-ghost btn-sm" type="button" data-cancel>${t("common.cancel")}</button></div>`;
   }
@@ -399,9 +422,9 @@
     const wrap = document.createElement("div");
     wrap.id = "shaheen";
     wrap.innerHTML = `<div class="shaheen-fab"><button type="button" data-open aria-label="${t("shaheen.name")} — ${t("shaheen.role")}" aria-haspopup="dialog">
-        <img src="assets/shaheen-blink.webp" alt=""></button><span class="tip" aria-hidden="true">${t("shaheen.name")}</span></div>
+        <img src="assets/characters/shaheen-avatar.png" alt=""></button><span class="tip" aria-hidden="true">${t("shaheen.name")}</span></div>
       <section class="drawer" role="dialog" aria-label="${t("shaheen.name")}" aria-modal="false">
-        <div class="drawer-head"><img src="assets/shaheen-blink.webp" alt=""><div style="flex:1"><b>${t("shaheen.name")}</b><p>${t("shaheen.role")}</p></div>
+        <div class="drawer-head"><img src="assets/characters/shaheen-avatar.png" alt=""><div style="flex:1"><b>${t("shaheen.name")}</b><p>${t("shaheen.role")}</p></div>
           <button class="icon-btn" type="button" data-close aria-label="${t("common.close")}" style="background:transparent;border:0">${icon("close", 20)}</button></div>
         <div class="chat-log" data-log aria-live="polite"></div>
         <form class="chat-input" data-form><label class="sr-only" for="shq">${t("chat.placeholder")}</label>
@@ -420,10 +443,8 @@
 
   function renderChrome() {
     renderPublicNav(); renderFooter(); renderShell();
-    document.querySelectorAll("[data-gear-slot]").forEach(el => { el.innerHTML = gearHtml(); bindGear(el); });
     const old = document.getElementById("shaheen"); if (old) old.remove();
     mountShaheen();
-    document.querySelectorAll("[data-lang-toggle]").forEach(b => { b.onclick = toggleLang; });
   }
   function requireAuth() {
     if (document.body.dataset.auth === "required" && !AuthService.current()) {
@@ -491,6 +512,6 @@
     });
   }
 
-  window.W = { t, lang: () => lang, setLang, toggleLang, onLang, textPreferences, setTextPreference, icon, esc, fmt, L, qs, cats, catByCode, catName, monthName, currentCat, badge, statusBadge, toast,
+  window.W = { t, lang: () => lang, onLang, textPreferences, setTextPreference, icon, esc, fmt, L, qs, cats, catByCode, catName, monthName, currentCat, badge, statusBadge, toast,
     priceLabel, arabicLabel, pct, evaluate, scores, suggestedPrice, suggestCategory, gauge, lineChart, hbars, recommendations, retrieve, boot, applyLang, D, mountChat, msgHtml, askAssistant };
 })();

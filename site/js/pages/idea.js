@@ -46,9 +46,17 @@ W.boot(async function () {
     const i = idea, p = i.details || {}, city = CITIES[W.lang()];
     const cust = [["small", "idea.cust.small"], ["mid", "idea.cust.mid"], ["large", "idea.cust.large"], ["gov", "idea.cust.gov"]];
     content.innerHTML = `
-      <div class="page-head"><div><h1 style="font-size:1.6rem">${t("idea.title")}</h1><p>${t("idea.sub")}</p></div></div>
+      <header class="page-head frontend-idea-head"><div>
+        <p>${t("welcome.idea.title")}</p><h1>${t("idea.title")}</h1><p>${t("idea.sub")}</p>
+      </div></header>
+      <nav class="idea-section-links" aria-label="${t("idea.title")}">
+        <a class="btn btn-outline btn-sm" href="#idea-details">${t("welcome.idea.title")}</a>
+        <a class="btn btn-outline btn-sm" href="#founder-resources">${t("profile.s1")}</a>
+        <a class="btn btn-outline btn-sm" href="#founder-skills">${t("profile.s2")}</a>
+        <a class="btn btn-outline btn-sm" href="#founder-plan">${t("profile.s3")}</a>
+      </nav>
       <form id="ideaForm" novalidate>
-        <div class="form-section">
+        <div class="form-section" id="idea-details">
           <div class="field"><label for="iname">${t("idea.name")}</label><input class="input" id="iname" name="iname" value="${esc(i.name || "")}" placeholder="${t("idea.namePh")}"><span class="error-text">${t("common.required")}</span></div>
           <div class="field"><label for="desc">${t("idea.desc")}</label><textarea class="textarea" id="desc" name="desc" placeholder="${t("idea.descPh")}">${esc(i.desc || "")}</textarea><span class="error-text">${t("idea.err.desc")}</span></div>
           <div class="field"><label for="category">${t("idea.category")}</label>
@@ -63,16 +71,16 @@ W.boot(async function () {
             <div class="field"><label for="notes">${t("idea.notes")}</label><textarea class="textarea" id="notes" name="notes">${esc(i.notes || "")}</textarea></div>
           </div>
         </div>
-        <fieldset class="form-section"><legend>1. ${t("profile.s1")}</legend><div class="form-grid">
+        <fieldset class="form-section" id="founder-resources"><legend>1. ${t("profile.s1")}</legend><div class="form-grid">
           <div class="field"><label for="capital">${t("profile.capital")}</label><input class="input ltr" id="capital" name="capital" inputmode="numeric" placeholder="500000" value="${esc(p.capital || "")}">${why("profile.capitalWhy")}<span class="error-text">${t("profile.err.capital")}</span></div>
           <div class="field"><label for="hours">${t("profile.hours")}</label><input class="input ltr" id="hours" name="hours" inputmode="numeric" placeholder="20" value="${esc(p.hours || "")}">${why("profile.hoursWhy")}<span class="error-text">${t("profile.err.capital")}</span></div>
           <div class="field"><label for="city">${t("profile.city")}</label><select class="select" id="city" name="city"><option value="">—</option>${city.map((c, i) => `<option value="${CITIES.en[i]}" ${p.city === CITIES.en[i] ? "selected" : ""}>${c}</option>`).join("")}</select>${why("profile.cityWhy")}</div>
         </div></fieldset>
-        <fieldset class="form-section"><legend>2. ${t("profile.s2")}</legend>
+        <fieldset class="form-section" id="founder-skills"><legend>2. ${t("profile.s2")}</legend>
           <div class="field"><span class="label">${t("profile.tech")}</span>${chips("tech", TECH, p.tech || [])}${why("profile.techWhy")}</div>
           <div class="field"><span class="label">${t("profile.biz")}</span>${chips("biz", BIZ, p.biz || [])}${why("profile.bizWhy")}</div>
         </fieldset>
-        <fieldset class="form-section"><legend>3. ${t("profile.s3")}</legend>
+        <fieldset class="form-section" id="founder-plan"><legend>3. ${t("profile.s3")}</legend>
           <div class="field"><span class="label">${t("profile.timeline")}</span>${radios("timeline", [["3", "profile.t3"], ["6", "profile.t6"], ["12", "profile.t12"], ["24", "profile.t24"]], p.timeline)}${why("profile.timelineWhy")}</div>
           <div class="field"><span class="label">${t("profile.stage")}</span>${radios("stage", [["idea", "profile.stage.idea"], ["proto", "profile.stage.proto"], ["customers", "profile.stage.customers"]], p.stage)}${why("profile.stageWhy")}</div>
           <div class="field"><span class="label">${t("profile.risk")}</span>${radios("risk", [["low", "profile.riskLow"], ["mid", "profile.riskMid"], ["high", "profile.riskHigh"]], p.risk)}${why("profile.riskWhy")}</div>

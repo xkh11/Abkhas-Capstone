@@ -9,7 +9,9 @@ W.boot(function () {
       ? t("auth.gender." + user.gender)
       : t("common.none");
     content.innerHTML = `
-      <div class="page-head"><h1>${t("accountProfile.title")}</h1></div>
+      <div class="page-head"><h1>${t("accountProfile.title")}</h1>
+        <a class="btn btn-outline" href="account-options.html">${t("workspace.account")}</a>
+      </div>
       <section class="card" style="max-inline-size:760px">
         <h2>${t("settings.personal")}</h2>
         <div class="profile-grid">

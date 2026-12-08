@@ -1,0 +1,44 @@
+.welcome-page { --font-display: "ABKHAS Naskh", "Amiri", "Noto Naskh Arabic", serif; }
+.welcome { position: relative; min-height: 100svh; display: flex; flex-direction: column; color: #F7F1E3; overflow: hidden; }
+.welcome-bg { position: absolute; inset: 0; background: #2a2016 url('../assets/landing/welcome_heritage_innovation.jpg') center 40% / cover no-repeat; filter: brightness(.68) saturate(.95); }
+.welcome-shade { position: absolute; inset: 0; background:
+  radial-gradient(55% 34% at 50% 27%, rgba(12,8,4,.5), rgba(12,8,4,0) 80%),
+  linear-gradient(180deg, rgba(12,8,4,.5) 0, rgba(12,8,4,.08) 20%, rgba(12,8,4,0) 42%, rgba(12,8,4,.72) 70%, rgba(20,16,12,.96) 100%); }
+.welcome-head { position: relative; text-align: center; padding: clamp(118px, 17vh, 170px) 24px 0; }
+.welcome-head h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.4rem, 5.2vw, 4.7rem); line-height: 1.3; margin: 18px 0 8px; color: #F7F1E3; text-shadow: 0 3px 30px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.35); }
+.welcome-sub { font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.7rem); color: #F7F1E3; margin: 0; text-shadow: 0 2px 18px rgba(0,0,0,.6); }
+.welcome-paths { position: relative; margin-top: auto; padding: 0 24px clamp(34px, 6vh, 56px); }
+.welcome-q { display: flex; align-items: center; justify-content: center; gap: 18px; color: #F0CD82; font-family: var(--font-display); font-size: 1.3rem; margin: 0 0 24px; }
+.welcome-q::before, .welcome-q::after { content: ""; height: 1px; width: 90px; background: rgba(240,205,130,.5); }
+.welcome-row { display: grid; grid-template-columns: 1fr 1fr; max-width: 1040px; margin: 0 auto; border-top: 1px solid rgba(247,241,227,.24); }
+.welcome-path { display: block; padding: 28px 44px 8px; color: #F7F1E3; text-decoration: none; border-radius: 2px; }
+.welcome-path + .welcome-path { border-inline-start: 1px solid rgba(247,241,227,.24); }
+.welcome-path h2 { font-family: var(--font-display); font-weight: 400; font-size: 2.1rem; color: #F7F1E3; margin: 0; display: flex; align-items: center; gap: 14px; }
+.welcome-path .arw { color: #F0CD82; font-size: 1.5rem; transition: transform var(--t-fast, .15s); }
+.welcome-path p { color: rgba(247,241,227,.8); line-height: 1.8; margin: 8px 0 0; max-width: 400px; }
+.welcome-path .go { display: inline-block; margin-top: 16px; color: #F0CD82; font-size: .92rem; border-bottom: 1px solid rgba(240,205,130,.6); padding-bottom: 4px; }
+.welcome-path:hover .arw, .welcome-path:focus-visible .arw { transform: translateX(-6px); }
+html[dir="ltr"] .welcome-path:hover .arw, html[dir="ltr"] .welcome-path:focus-visible .arw { transform: translateX(6px) scaleX(-1); }
+html[dir="ltr"] .welcome-path .arw { transform: scaleX(-1); }
+.welcome-path:hover h2 { color: #fff; }
+.welcome-path:focus-visible { outline: 2px solid #F0CD82; outline-offset: 4px; }
+.welcome-later { display: block; width: max-content; margin: 26px auto 0; color: rgba(247,241,227,.7); font-size: .85rem; text-decoration: none; border-bottom: 1px solid rgba(247,241,227,.3); }
+.welcome-later:hover { color: #F7F1E3; }
+
+@media (max-width: 760px) {
+  .welcome-bg { background-position: 38% 40%; }
+  .welcome-head { padding-top: 104px; }
+  .welcome-head h1 { font-size: clamp(1.7rem, 7.4vw, 2.2rem); }
+  .welcome-paths { margin-top: 28px; padding: 0 20px 104px; }
+  .welcome-shade { background: radial-gradient(80% 26% at 50% 20%, rgba(12,8,4,.45), rgba(12,8,4,0) 80%),
+    linear-gradient(180deg, rgba(12,8,4,.5) 0, rgba(12,8,4,.1) 18%, rgba(12,8,4,.35) 34%, rgba(12,8,4,.8) 48%, rgba(20,16,12,.94) 100%); }
+  .welcome-row { grid-template-columns: 1fr; }
+  .welcome-path { padding: 22px 4px 12px; }
+  .welcome-path + .welcome-path { border-inline-start: 0; border-top: 1px solid rgba(247,241,227,.24); }
+  .welcome-path h2 { font-size: 1.8rem; }
+  .welcome-q::before, .welcome-q::after { width: 36px; }
+}
+.welcome-wordmark { font-family: Georgia, serif; letter-spacing: .45em; color: #F0CD82; }
+html[lang="ar"] .welcome h1, html[lang="ar"] .welcome-path h2 { color: #F7F1E3; font-weight: 400; }
+html[lang="ar"] .welcome h2.welcome-q { color: #F0CD82; font-weight: 400; }
+.welcome-path:hover { text-decoration: none; }

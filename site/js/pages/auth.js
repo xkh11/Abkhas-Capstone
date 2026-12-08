@@ -12,7 +12,8 @@ W.boot(function () {
 
   function chrome() {
     const brand = `<span class="brand-mark">${icon("logo", 20)}</span><span>${t("brand")}</span>`;
-    $("sideBrand").innerHTML = brand;
+    const sideBrand = $("sideBrand");
+    if (sideBrand) sideBrand.innerHTML = brand;
     passwordToggles.forEach(renderPasswordToggle);
   }
   passwordToggles.forEach(button => button.addEventListener("click", () => {
@@ -20,7 +21,10 @@ W.boot(function () {
     input.type = input.type === "password" ? "text" : "password";
     renderPasswordToggle(button);
   }));
-  const go = () => { location.href = qs("next") && /^[\w-]+\.html/.test(qs("next")) ? qs("next") : "dashboard.html"; };
+  const go = () => {
+    const next = qs("next");
+    location.href = next && /^[\w-]+\.html(?:[?#]|$)/.test(next) ? next : "welcome.html";
+  };
 
   const required = "common.required";
   function passwordChecks(value) {
@@ -210,7 +214,7 @@ W.boot(function () {
         $("registrationStatus").focus();
         return;
       }
-      location.href = "projects.html";
+      go();
     });
 
     reg.addEventListener("input", () => { formVersion++; });

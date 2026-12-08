@@ -183,6 +183,12 @@ html[dir="rtl"] .flip { transform: scaleX(-1); }
 .form-section legend { font-weight: 700; padding: 0 8px; }
 .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 18px; }
 .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 16px 20px; }
+.dashboard-journeys { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 16px; margin-block-end: 24px; }
+.dashboard-journey { display: flex; gap: 14px; align-items: flex-start; color: var(--ink); }
+.dashboard-journey:hover { border-color: var(--teal); text-decoration: none; }
+.dashboard-journey:focus-visible { outline-color: var(--teal); }
+.dashboard-journey h2 { font-size: 1.2rem; }
+.dashboard-journey p { margin: 0; color: var(--muted); }
 
 /* ---------- tables ---------- */
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
@@ -253,6 +259,40 @@ tbody tr:hover { background: #FBF6EC; }
 .auth-card { width: min(440px, 100%); }
 .auth-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
 .auth-top .lang-btn { color: var(--ocean); border-color: var(--cloud); }
+
+/* Account pages use the palette and artwork from frontend/css/ds.css. */
+@font-face {
+  font-family: "ABKHAS Naskh";
+  src: url("../assets/account/abkhas-naskh.woff") format("woff");
+  font-display: swap;
+}
+.account-theme {
+  --haze: #F3EBDB;
+  --ink: #221B15;
+  --muted: #6A5E51;
+  --line: rgba(60, 42, 24, .12);
+  --cloud: #C6B7A2;
+  --navy: #1A140F;
+  --emerald: #00652D;
+  --emerald-dark: #004A21;
+  --teal: #C9963B;
+  --danger: #70213E;
+  --mint: #E6F0E8;
+  --font-display: "ABKHAS Naskh", "Noto Naskh Arabic", serif;
+}
+.account-login .auth-side {
+  background: linear-gradient(180deg, rgba(14, 10, 6, .65), rgba(14, 10, 6, .42) 40%, rgba(14, 10, 6, .85)),
+              #2A2016 url("../assets/account/hero_riders.jpg") center / cover;
+  color: #F0CD82;
+}
+.account-login .auth-side .brand,
+.account-login .auth-side h2 { color: #FFFDF8; }
+.account-login .auth-side h2 { font-size: clamp(1.8rem, 3vw, 3rem); }
+.account-login .auth-main { background: #FAF5EA; }
+.account-login .auth-card h1 { font-size: clamp(2rem, 3vw, 2.6rem); }
+.account-profile .content > .card { padding: clamp(18px, 3vw, 32px); }
+.account-profile .content > .card > h2 { margin-block-end: 20px; }
+
 .floating-field { position: relative; }
 .floating-field > :is(.input, .select) {
   display: block;
@@ -526,15 +566,6 @@ html[dir="rtl"] .steps li { padding: 6px 6px 6px 12px; }
 .topnav nav a { color: var(--navy); font-weight: 500; }
 .topnav nav a:hover, .topnav nav a.active { color: var(--clay); background: rgba(255,253,248,.6); }
 .topnav .actions .btn-ghost { color: var(--navy) !important; }
-.gear-wrap { position: relative; }
-.gear-btn { background: rgba(255,253,248,.7); border-color: var(--cloud); color: var(--navy); }
-.gear-pop { position: absolute; top: 52px; inset-inline-end: 0; z-index: 60; width: 250px; background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
-  box-shadow: 0 14px 32px rgba(28,26,21,.16); padding: 14px; display: none; color: var(--ink); }
-.gear-pop.open { display: block; }
-.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--mint-soft); border-radius: 10px; padding: 4px; margin: 8px 0; }
-.seg button { min-height: 40px; border: 0; border-radius: 8px; background: transparent; font: inherit; color: var(--navy); cursor: pointer; }
-.seg button[aria-pressed="true"] { background: var(--navy); color: var(--haze); font-weight: 700; }
-
 /* Homepage cover */
 body[data-nav="home"] {
   --heritage-type: "Amiri", "Times New Roman", serif;
@@ -561,7 +592,7 @@ body[data-nav="home"] .topnav .actions > .btn-primary {
   color: var(--cover-ivory); background: transparent; border: 1px solid #fff7e877;
 }
 body[data-nav="home"] .topnav .actions > .btn-primary:hover { background: #fff7e81c; }
-body[data-nav="home"] .topnav :is(.gear-btn, .menu-btn) {
+body[data-nav="home"] .topnav .menu-btn {
   color: var(--cover-ivory); background: transparent; border-color: transparent;
 }
 .cover {
@@ -886,3 +917,26 @@ html[dir="ltr"] .hur-head img { left: auto; right: 0; }
 .wider-text-spacing body { line-height: 1.95; word-spacing: .12em; }
 .wider-text-spacing :is(p, li, textarea, label, .hint) { line-height: 1.95; }
 .wider-text-spacing :is(h1, h2, h3, h4) { line-height: 1.5; }
+
+/* Workspace header and assistant launcher from the frontend design. */
+.app .main > .workspace-header {
+  min-height: 66px;
+  padding-inline: clamp(16px, 3vw, 36px);
+  gap: 14px;
+  background: #F4EDE0;
+  color: #1A140F;
+  border-block-end: 1px solid rgba(42, 31, 23, .12);
+}
+.workspace-header .title {
+  font-family: "ABKHAS Naskh", "Amiri", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+}
+.workspace-header-tools { display: flex; align-items: center; gap: 10px; margin-inline-start: auto; }
+.workspace-header .avatar { width: 36px; height: 36px; background: #2A1F17; color: #F0CD82; }
+.workspace-header .icon-btn { border-color: rgba(42, 31, 23, .18); background: transparent; color: #221B15; }
+.shaheen-fab button { width: 66px; height: 66px; background: #FFFDF8; box-shadow: 0 6px 18px #0004; }
+@media (prefers-reduced-motion: no-preference) {
+  .shaheen-fab button { transition: transform .24s ease; }
+  .shaheen-fab button:hover { transform: scale(1.06); }
+}

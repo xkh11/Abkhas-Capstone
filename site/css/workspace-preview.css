@@ -1,0 +1,50 @@
+.workspace-design {
+  --workspace-brown: #2A1F17;
+  --workspace-gold: #C9963B;
+  --workspace-gold-ink: #80541B;
+}
+.workspace-design .sidebar, .workspace-design .topbar { background: var(--workspace-brown); }
+.workspace-design .topbar { color: #F7F1E3; }
+.workspace-design .content .card { border-radius: 4px; box-shadow: none; }
+.workspace-design .content h2 { font-size: 1.45rem; }
+.workspace-design .content .dashboard-section-head { border-block-end: 1px solid #C9963B55; padding-block-end: 10px; }
+.workspace-banner {
+  min-block-size: 290px;
+  margin-block-end: 24px;
+  padding: clamp(24px, 5vw, 52px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  background: linear-gradient(0deg, #1C140EF5, #1C140E38), #2A1F17 url("../assets/landing/welcome_heritage_innovation.jpg") center 45% / cover;
+  color: #F7F1E3;
+  border-radius: 4px;
+}
+.workspace-design .workspace-banner h1 { color: #F7F1E3; font-size: clamp(2rem, 4.5vw, 3.45rem); margin: 0; }
+.workspace-banner p { color: #F0CD82; margin: 8px 0 14px; }
+.workspace-banner .btn { background: #F0CD82; color: #2A1F17; border-color: transparent; }
+.workspace-list { display: grid; gap: 12px; padding: 0; list-style: none; }
+.workspace-list article { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.workspace-list p { margin: 0; }
+.workspace-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 20px; }
+.workspace-tabs a[aria-current="page"] { border-color: var(--workspace-brown); color: var(--workspace-brown); font-weight: 700; }
+.workspace-details dd { margin-inline-start: 0; margin-block-end: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.workspace-details dt { font-weight: 700; }
+.workspace-design .btn:disabled { opacity: .62; cursor: not-allowed; }
+
+.workspace-branded .sidebar {
+  background: linear-gradient(180deg, #ffffff05, #0000001f), #2A1F17;
+  color: #E9DCC4;
+}
+.workspace-branded .sidebar .sadu-edge {
+  width: 3px;
+  background: linear-gradient(#C9963B, #70213E 50%, #00652D);
+}
+.workspace-branded .workspace-brand-image { height: 40px; width: auto; display: block; }
+.workspace-branded .side-nav { padding: 18px 14px; }
+.workspace-branded .side-nav a { color: #E9DCC4; border-radius: 3px; }
+.workspace-branded .side-nav a.active {
+  color: #F0CD82;
+  background: rgba(201, 150, 59, .16);
+  border-inline-start-color: #F0CD82;
+}

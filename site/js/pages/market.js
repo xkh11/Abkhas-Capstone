@@ -4,6 +4,8 @@ W.boot(function () {
   const rows = cats.map(c => ({ c, e: evaluate(c.code) }));
   const dimensions = ["gap", "pain", "demand", "reg"];
   let sortBy = "priority";
+  let search = "";
+  let chartsOpen = false;
   let selected = rows.reduce((best, row) => row.e.priority > best.e.priority ? row : best, rows[0]);
 
   function renderDetails() {
@@ -28,16 +30,35 @@ W.boot(function () {
           </li>`;
         }).join("")}
       </ul>
-      <a class="btn btn-outline btn-sm" href="analysis.html?cat=${encodeURIComponent(c.code)}">${t("market.open")}</a>`;
+      <a class="btn btn-outline btn-sm" href="analysis.html?cat=${encodeURIComponent(c.code)}&amp;v=shared-sidebar">${t("market.open")}</a>`;
   }
 
   function render() {
     const sorted = [...rows].sort((a, b) => (b.e[sortBy] ?? -1) - (a.e[sortBy] ?? -1));
     content.innerHTML = `
-      <div class="page-head"><div><h1 style="font-size:1.6rem">${t("market.title")}</h1></div>
+      <header class="page-head frontend-workspace-head"><div><p class="frontend-eyebrow">${t("welcome.opportunity.title")}</p><h1>${t("market.title")}</h1></div>
+        <a class="btn btn-outline" href="opportunities.html">${t("workspace.opportunities")}</a>
+      </header>
+      <div class="frontend-market-controls">
+        <div class="field"><label for="market-search">${W.L({ ar: "ابحث عن مجال", en: "Search categories" })}</label>
+          <input class="input" id="market-search" type="search" value="${esc(search)}"></div>
         <div class="field market-sort"><label for="sort">${t("market.sort")}</label>
           <select class="select" id="sort"><option value="priority">${t("market.sortPriority")}</option><option value="gap">${t("market.sortGap")}</option><option value="pain">${t("dim.pain")}</option><option value="demand">${t("market.sortDemand")}</option><option value="reg">${t("dim.reg")}</option></select></div></div>
-      <div class="market-charts">
+      <ul class="frontend-market-grid">
+        ${sorted.map(({ c, e }) => `<li data-market-card="${esc(c.code)}">
+          <a class="card" href="analysis.html?cat=${encodeURIComponent(c.code)}&amp;v=shared-sidebar">
+            ${badge(e.level, t("analysis.level." + e.level))}
+            <h2>${esc(catName(c))}</h2>
+            <p><bdi class="frontend-market-score">${fmt(Math.round(e.priority))}</bdi> / 100</p>
+            <span class="small muted">${W.L({ ar: "جاذبية فرصة التوطين", en: "Localisation opportunity appeal" })}</span>
+            <span class="small muted">${t("market.open")}</span>
+          </a>
+        </li>`).join("")}
+      </ul>
+      <p id="market-no-results" class="muted" hidden>${W.L({ ar: "ما لقينا مجال مطابق.", en: "No matching categories." })}</p>
+      <details class="card" id="market-chart-view" ${chartsOpen ? "open" : ""}>
+        <summary>${W.L({ ar: "عرض مؤشرات السوق", en: "View market indicators" })}</summary>
+        <div class="market-charts">
         <section class="card market-priorities" aria-labelledby="market-priorities-title">
           <h2 id="market-priorities-title">${t("analysis.score")}</h2>
           <p class="muted small">${t("market.selectChart")}</p>
@@ -54,8 +75,27 @@ W.boot(function () {
           </ol>
         </section>
         <section class="card market-details" id="market-details" aria-labelledby="market-details-title" aria-live="polite"></section>
-      </div>`;
+        </div>
+      </details>`;
     renderDetails();
+    const searchField = document.getElementById("market-search");
+    const cards = [...content.querySelectorAll("[data-market-card]")];
+    function filterCards() {
+      const query = search.trim().toLocaleLowerCase();
+      cards.forEach((card, index) => {
+        const { c } = sorted[index];
+        card.hidden = ![c.code, c.ar, c.en].some(value => value?.toLocaleLowerCase().includes(query));
+      });
+      document.getElementById("market-no-results").hidden = cards.some(card => !card.hidden);
+    }
+    filterCards();
+    searchField.addEventListener("input", () => {
+      search = searchField.value;
+      filterCards();
+    });
+    document.getElementById("market-chart-view").addEventListener("toggle", event => {
+      chartsOpen = event.currentTarget.open;
+    });
     const sort = document.getElementById("sort");
     sort.value = sortBy;
     sort.addEventListener("change", () => {

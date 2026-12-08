@@ -6,7 +6,7 @@ W.boot(function () {
   function render() {
     content.innerHTML = `
       <div class="page-head"><div class="row" style="gap:14px">
-          <img src="assets/shaheen-blink.webp" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;background:#DDE3E1;border:3px solid var(--paper)">
+          <img src="assets/characters/shaheen-avatar.png" alt="" style="width:64px;height:64px;border-radius:50%;object-fit:cover;background:#DDE3E1;border:3px solid var(--paper)">
           <div><h1 style="font-size:1.8rem;margin:0">${t("shaheen.name")}</h1><p>${t("chat.sub")}</p></div></div>
         <button class="btn btn-outline btn-sm" type="button" id="clear">${icon("trash", 16)} ${t("chat.clear")}</button></div>
       <div class="chat">

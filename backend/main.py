@@ -213,8 +213,8 @@ def create_app(assistant=None, recommender=None, store=None, environ=os.environ,
         response = await call_next(request)
         response.headers['X-Content-Type-Options'] = 'nosniff'
         if request.url.path in {
-            '/founder-profile.html', '/login.html', '/js/pages/profile.js',
-            '/js/pages/auth.js', '/css/styles.css',
+            '/founder-profile.html', '/login.html', '/register.html',
+            '/js/pages/profile.js', '/js/pages/auth.js', '/css/styles.css', '/css/frontend-pages.css',
         }:
             response.headers['Cache-Control'] = 'no-cache'
         return response
