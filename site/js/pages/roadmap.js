@@ -1,7 +1,8 @@
 W.boot(async function () {
   const { t, icon, esc, catByCode, catName, monthName, currentCat, badge, toast, D } = W;
   const content = document.getElementById("content");
-  let checks = await DB.getChecklist("road");
+  const ideaId = W.qs("idea");
+  const checks = await DB.getChecklist("road", ideaId);
   const code = currentCat();
   const ob = step => D.obligations.find(o => o.step === step);
 
@@ -37,7 +38,19 @@ W.boot(async function () {
           }).join("")}</div>`).join("")}
       </div>`;
     content.querySelectorAll("[data-task]").forEach(cb => cb.addEventListener("change", async () => {
-      checks[cb.dataset.task] = cb.checked; await DB.setChecklist("road", checks); toast(t("road.saved")); render();
+      const step = cb.dataset.task;
+      const checked = cb.checked;
+      cb.disabled = true;
+      try {
+        await DB.setChecklist("road", step, checked, ideaId);
+        checks[step] = checked;
+        toast(t("road.saved"));
+        render();
+      } catch {
+        cb.checked = Boolean(checks[step]);
+        cb.disabled = false;
+        toast(t("project.saveError"), "err");
+      }
     }));
   }
   W.onLang(render);

@@ -1,0 +1,172 @@
+.idea-interview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, .8fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.idea-interview-chat .hur-head {
+  flex: 0 0 5.5rem;
+}
+
+.idea-interview-chat .hur-head img {
+  width: 6rem;
+  height: 6rem;
+  bottom: -.5rem;
+}
+
+.idea-interview-chat .hur-head .who {
+  top: 1rem;
+}
+
+.idea-interview-chat .hur-head b {
+  font-size: 1.4rem;
+}
+
+.idea-interview-chat .chat-log {
+  min-block-size: 9rem;
+  max-block-size: 22rem;
+  overscroll-behavior: contain;
+}
+
+.idea-interview-chat .hur-prompts {
+  max-block-size: 9rem;
+  overflow: auto;
+}
+
+.idea-bubble {
+  align-self: flex-start;
+  margin: 0;
+  max-inline-size: 90%;
+  padding: .6rem .85rem;
+  border-radius: .85rem;
+  background: var(--haze);
+  overflow-wrap: anywhere;
+}
+
+.idea-bubble-user {
+  align-self: flex-end;
+  background: var(--emerald);
+  color: white;
+}
+
+.idea-save-status {
+  margin: .25rem 1rem .75rem;
+  font-size: .9rem;
+}
+
+.idea-save-status:empty {
+  display: none;
+}
+
+.idea-answers {
+  display: grid;
+  gap: .75rem;
+  margin-block: 1rem;
+}
+
+.idea-answers > div {
+  border-block-start: 1px solid var(--line);
+  padding-block-start: .6rem;
+}
+
+.idea-answers dt {
+  font-weight: 700;
+}
+
+.idea-answers dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* Completed project: details (right) · analysis (middle) · Hur (left) */
+.idea-complete {
+  grid-template-columns: minmax(13rem, .7fr) minmax(0, 1.5fr) minmax(18rem, 1fr);
+}
+
+.idea-details {
+  position: sticky;
+  top: 84px;
+}
+
+.idea-analysis h2 {
+  font-size: 1.15rem;
+}
+
+.idea-analysis .score-hero {
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.idea-analysis .gauge,
+.idea-analysis .gauge svg {
+  width: 9rem;
+  height: 9rem;
+}
+
+.idea-analysis .gauge .num b {
+  font-size: 2rem;
+}
+
+.idea-dims {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.idea-dims .bar {
+  margin: .5rem 0 .25rem;
+}
+
+.idea-analysis .reco {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem 1.25rem;
+  margin-block: 1rem;
+}
+
+.idea-analysis .reco h3 {
+  font-size: .95rem;
+  color: var(--emerald-dark);
+  margin: 0 0 .25rem;
+}
+
+.idea-analysis .reco p,
+.idea-analysis .reco ol {
+  margin: 0;
+}
+
+@media (max-width: 1180px) {
+  .idea-complete {
+    grid-template-columns: minmax(0, 1.4fr) minmax(18rem, 1fr);
+  }
+
+  .idea-complete > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .idea-details {
+    position: static;
+  }
+}
+
+@media (max-width: 820px) {
+  .idea-complete,
+  .idea-dims,
+  .idea-analysis .reco {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .idea-complete > :first-child {
+    grid-column: auto;
+  }
+
+  .idea-interview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .idea-interview-chat {
+    grid-row: 1;
+  }
+}

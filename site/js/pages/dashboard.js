@@ -7,19 +7,24 @@ W.boot(async function () {
     return;
   }
 
-  async function render() {
-    const ideas = [...await DB.listIdeas()].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  let ideas = [];
+  let loading = true;
+  let failure = "";
+
+  function render() {
+    const emptyProjects = loading ? t("common.loading") : failure || t("common.noIdea");
+    const retry = failure ? `<button type="button" class="btn btn-outline" data-retry-projects>${t("project.retry")}</button>` : "";
     const current = ideas[0];
     const workspace = idea => "project-workspace.html?id=" + encodeURIComponent(idea.id);
-    const resume = idea => idea.status === "draft"
+    const resume = idea => idea.intake || idea.status === "draft"
       ? "submit-idea.html?id=" + encodeURIComponent(idea.id)
-      : workspace(idea) + "&section=" + encodeURIComponent(Store.get("projectSection_" + idea.id, "idea"));
+      : workspace(idea) + "&section=" + encodeURIComponent(idea.lastSection || "idea");
     const resumeLabel = W.L({ ar: "كمّل من وين وقفت", en: "Pick up where you left off" });
     const statTile = (label, value, ic) => `<div class="stat"><div class="stat-label">${label}<span style="color:var(--emerald)">${icon(ic, 18)}</span></div><div class="stat-value ltr">${fmt(value)}</div></div>`;
     const ideaRow = idea => {
       const category = catByCode(idea.category);
       return `<li><article class="card">
-        <div><h2><a href="${workspace(idea)}">${esc(idea.name)}</a></h2>
+        <div><h2><a href="${idea.intake ? resume(idea) : workspace(idea)}">${esc(idea.name)}</a></h2>
           <p class="muted">${category ? esc(catName(category)) : "—"} · <span dir="ltr">${esc((idea.date || "").slice(0, 10))}</span></p>
           ${Number.isFinite(idea.score) ? `<p>${t("dash.th.score")} · ${fmt(idea.score)}</p>` : ""}
           ${idea.status === "draft" ? badge("unverified", t("dash.status.draft")) : badge("verified", t("dash.status.done"))}
@@ -32,15 +37,15 @@ W.boot(async function () {
       content.innerHTML = `
         <div class="page-head">
           <h1 style="font-size:1.6rem">${t("dash.myIdeas")}</h1>
-          <a class="btn btn-primary" href="submit-idea.html">${icon("plus", 18)} ${t("dash.q1")}</a>
+          <a class="btn btn-primary" href="submit-idea.html">${icon("plus", 18)} فكرة جديدة</a>
         </div>
         <div class="project-stats">
-          ${statTile(t("dash.ideas"), ideas.length - launched, "bulb")}
-          ${statTile(t("dash.launched"), launched, "chart")}
+          ${loading || failure ? "" : statTile(t("dash.ideas"), ideas.length - launched, "bulb")}
+          ${loading || failure ? "" : statTile(t("dash.launched"), launched, "chart")}
         </div>
         <section id="ideas">
           ${ideas.length ? `<ul class="workspace-list">${ideas.map(ideaRow).join("")}</ul>`
-            : `<div class="card empty"><p>${t("common.noIdea")}</p></div>`}
+            : `<div class="card empty" role="status"><p>${esc(emptyProjects)}</p>${retry}</div>`}
         </section>`;
       return;
     }
@@ -59,7 +64,7 @@ W.boot(async function () {
       const category = catByCode(idea.category);
       const title = esc(idea.name);
       return `<li class="dashboard-project">
-        <div><strong><a href="${workspace(idea)}">${title}</a></strong>${category ? `<p class="muted">${esc(catName(category))}</p>` : ""}</div>
+        <div><strong><a href="${idea.intake ? resume(idea) : workspace(idea)}">${title}</a></strong>${category ? `<p class="muted">${esc(catName(category))}</p>` : ""}</div>
         <div>
           <div class="dashboard-project-status">
             <span>${t(completed ? "dash.alertDone" : "dash.status.draft")}</span>
@@ -84,7 +89,7 @@ W.boot(async function () {
     content.innerHTML = `
       <header class="workspace-banner"><h1>${esc(heading)}</h1>
         ${current ? `<p>${W.L({ ar: "مشروعك الحالي", en: "Current project" })} · ${esc(current.name)}</p>
-          <a class="btn" href="${resume(current)}">${resumeLabel}</a>` : `<p>${t("common.noIdea")}</p>`}
+          <a class="btn" href="${resume(current)}">${resumeLabel}</a>` : `<p>${esc(emptyProjects)}</p>`}
       </header>
 
       <section class="dashboard-journeys" aria-label="${esc(t("dash.journeys"))}">
@@ -92,7 +97,7 @@ W.boot(async function () {
           <span class="dashboard-alert-icon" aria-hidden="true">${icon("bulb", 22)}</span>
           <div><h2>${t("welcome.idea.title")}</h2><p>${t("welcome.idea.text")}</p></div>
         </a>
-        <a class="card dashboard-journey" href="opportunities.html">
+        <a class="card dashboard-journey" href="market.html?v=charts">
           <span class="dashboard-alert-icon" aria-hidden="true">${icon("layers", 22)}</span>
           <div><h2>${t("welcome.opportunity.title")}</h2><p>${t("welcome.opportunity.text")}</p></div>
         </a>
@@ -107,7 +112,7 @@ W.boot(async function () {
             </div>
             ${projectRows.length
               ? `<ul class="dashboard-alert-list dashboard-project-list">${projectRows.join("")}</ul>`
-              : `<p class="muted dashboard-alert-empty">${t("common.noIdea")}</p>`}
+              : `<p class="muted dashboard-alert-empty" role="status">${esc(emptyProjects)}</p>${retry}`}
           </section>
         </div>
         <div class="stack">
@@ -115,17 +120,33 @@ W.boot(async function () {
             <h2 class="dashboard-section-title" id="dashboard-tasks-title">${t("dash.upcomingTasks")}</h2>
             ${tasks.length
               ? `<ul class="dashboard-alert-list">${tasks.join("")}</ul>`
-              : `<p class="muted dashboard-alert-empty">${t("dash.noUpcomingTasks")}</p>`}
+              : `<p class="muted dashboard-alert-empty">${esc(loading || failure ? emptyProjects : t("dash.noUpcomingTasks"))}</p>`}
           </section>
           <aside class="card dashboard-notifications" aria-labelledby="dashboard-notifications-title">
             <h2 id="dashboard-notifications-title">${t("dash.alerts")}</h2>
             ${notifications.length
               ? `<ul class="dashboard-alert-list">${notifications.join("")}</ul>`
-              : `<p class="muted dashboard-alert-empty">${t("dash.alertEmpty")}</p>`}
+              : `<p class="muted dashboard-alert-empty">${esc(loading || failure ? emptyProjects : t("dash.alertEmpty"))}</p>`}
           </aside>
         </div>
       </div>`;
   }
-  W.onLang(render);
-  render();
-});
+  async function loadProjects() {
+    loading = true;
+    failure = "";
+    render();
+    try {
+      ideas = [...await DB.listIdeas()].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    } catch (error) {
+      const needsSetup = ["PGRST200", "PGRST205", "42P01", "42703"].includes(error.code);
+      failure = t(needsSetup ? "project.setupPending" : "project.loadError");
+    } finally {
+      loading = false;
+      render();
+    }
+  }
+  content.addEventListener("click", event => {
+    if (event.target.closest("[data-retry-projects]") && !loading) void loadProjects();
+  });
+  void loadProjects();
+}, { refreshScores: false });

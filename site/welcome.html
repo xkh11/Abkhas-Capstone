@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الترحيب | أبخص</title>
-<link rel="icon" href="assets/favicon.svg?v=frontend-brand" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico?v=abkhas-brand" type="image/x-icon" sizes="16x16 32x32">
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/welcome.css">
 <link rel="preload" as="image" href="assets/landing/welcome_heritage_innovation.jpg">
@@ -26,7 +26,7 @@
         <p data-i18n="welcome.idea.text"></p>
         <span class="go" data-i18n="welcome.idea.action"></span>
       </a>
-      <a class="welcome-path" href="opportunities.html">
+      <a class="welcome-path" href="market.html?v=charts">
         <h2><span data-i18n="welcome.opportunity.title"></span><span class="arw" aria-hidden="true">←</span></h2>
         <p data-i18n="welcome.opportunity.text"></p>
         <span class="go" data-i18n="welcome.opportunity.action"></span>
@@ -35,11 +35,12 @@
     <a class="welcome-later" href="dashboard.html" data-i18n="welcome.later"></a>
   </section>
 </main>
-<script src="js/i18n.js?v=welcome"></script>
+<script src="js/i18n.js?v=project-loading"></script>
 <script src="js/data.js"></script>
 <script src="config.js"></script>
-<script src="js/api.js"></script>
-<script src="js/app.js?v=arabic-only"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/api.js?v=project-loading"></script>
+<script src="js/app.js?v=project-loading"></script>
 <script src="js/pages/welcome.js"></script>
 </body>
 </html>

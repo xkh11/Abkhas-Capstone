@@ -12,6 +12,7 @@ window.CONFIG = Object.assign({
 }, window.ABKHAS_CONFIG || {});
 
 (function () {
+  const hasAuthConfig = Boolean(CONFIG.SUPABASE_URL || CONFIG.SUPABASE_ANON_KEY);
   const isLive = () => Boolean(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY && window.supabase);
   let sb = null;
   if (isLive()) sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
@@ -123,6 +124,44 @@ window.CONFIG = Object.assign({
   };
 
   /* ---------- Database (profiles, ideas, saved, progress) ---------- */
+  let projectAccountId;
+
+  async function projectOwner() {
+    const id = AuthService.current()?.id;
+    if (!id || (projectAccountId && projectAccountId !== id)) throw Object.assign(new Error("Project account changed"), { code: "PROJECT_SESSION" });
+    projectAccountId = id;
+    if (sb) {
+      let timer;
+      const session = await Promise.race([
+        sb.auth.getSession(),
+        new Promise((_, reject) => {
+          timer = setTimeout(() => reject(Object.assign(new Error("Project session timed out"), { code: "PROJECT_SESSION" })), 3500);
+        })
+      ]).finally(() => clearTimeout(timer));
+      const { data, error } = session;
+      if (error || data?.session?.user?.id !== id || AuthService.current()?.id !== id) {
+        throw Object.assign(new Error("Project session expired or changed"), { code: "PROJECT_SESSION" });
+      }
+    } else if (hasAuthConfig || !id.startsWith("local-")) {
+      throw Object.assign(new Error("Project database unavailable"), { code: "PROJECT_CONFIG" });
+    }
+    return id;
+  }
+
+  async function projectProgress(ideaId, key, value) {
+    const userId = await projectOwner();
+    if (sb) {
+      const { error } = await sb.from("project_progress").upsert(
+        { user_id: userId, idea_id: ideaId, key, value },
+        { onConflict: "user_id,idea_id,key" }
+      );
+      if (error) throw error;
+      return;
+    }
+    const storageKey = "project_progress:" + JSON.stringify([userId, ideaId]);
+    store.set(storageKey, { ...store.get(storageKey, {}), [key]: value });
+  }
+
   const DB = {
     async getProfile() { return store.get("profile", null); },
     async saveProfile(profile) {
@@ -130,24 +169,80 @@ window.CONFIG = Object.assign({
       if (sb) await sb.from("founders").upsert({ ...profile, user_id: AuthService.current()?.id });
       return profile;
     },
-    async listIdeas() { return store.get("ideas", []); },
-    async saveIdea(idea) {
-      const ideas = store.get("ideas", []);
+    async listIdeas() {
+      const userId = await projectOwner();
+      if (!sb) {
+        return store.get("ideas:" + userId, []).map(idea => ({
+          ...idea, lastSection: store.get("project_progress:" + JSON.stringify([userId, idea.id]), {}).section
+        }));
+      }
+      const { data, error } = await sb.from("abkhas_projects")
+        .select("id,data,project_progress(key,value)")
+        .eq("user_id", userId)
+        .eq("project_progress.key", "section")
+        .abortSignal(AbortSignal.timeout(4500));
+      if (error) throw error;
+      return data.map(row => ({ ...row.data, id: row.id, lastSection: row.project_progress[0]?.value }));
+    },
+    async saveIdea(idea, { requireRemote = false } = {}) {
+      const userId = await projectOwner();
+      if (requireRemote && !sb) {
+        throw Object.assign(new Error("Project database unavailable"), { code: "PROJECT_CONFIG" });
+      }
+      const { id, lastSection, ...data } = idea;
+      if (sb) {
+        const { error } = await sb.from("abkhas_projects").upsert(
+          { user_id: userId, id, data }, { onConflict: "user_id,id" }
+        ).select("id").single().abortSignal(AbortSignal.timeout(8000));
+        if (error) throw error;
+        return idea;
+      }
+      const key = "ideas:" + userId;
+      const ideas = store.get(key, []);
       const i = ideas.findIndex(x => x.id === idea.id);
       if (i >= 0) ideas[i] = idea; else ideas.unshift(idea);
-      store.set("ideas", ideas);
-      if (sb) await sb.from("ideas").upsert(idea);
+      store.set(key, ideas);
       return idea;
     },
-    async deleteIdea(id) { store.set("ideas", store.get("ideas", []).filter(x => x.id !== id)); if (sb) await sb.from("ideas").delete().eq("id", id); },
+    async deleteIdea(id) {
+      const userId = await projectOwner();
+      if (sb) {
+        const { error } = await sb.from("abkhas_projects").delete().eq("user_id", userId).eq("id", id);
+        if (error) throw error;
+        return;
+      }
+      const key = "ideas:" + userId;
+      store.set(key, store.get(key, []).filter(idea => idea.id !== id));
+      store.remove("project_progress:" + JSON.stringify([userId, id]));
+    },
     async listSaved() { return store.get("saved", []); },
     async toggleSaved(code) {
       const saved = store.get("saved", []);
       const next = saved.includes(code) ? saved.filter(c => c !== code) : [...saved, code];
       store.set("saved", next); return next;
     },
-    async getChecklist(name) { return store.get("check_" + name, {}); },
-    async setChecklist(name, value) { store.set("check_" + name, value); },
+    async getChecklist(name, ideaId) {
+      const userId = await projectOwner();
+      if (!ideaId) return store.get("check_" + name + ":" + userId, {});
+      const prefix = name + ":";
+      let rows;
+      if (sb) {
+        const { data, error } = await sb.from("project_progress").select("key,value")
+          .eq("user_id", userId).eq("idea_id", ideaId).like("key", prefix + "%");
+        if (error) throw error;
+        rows = data.map(({ key, value }) => [key, value]);
+      } else {
+        rows = Object.entries(store.get("project_progress:" + JSON.stringify([userId, ideaId]), {}));
+      }
+      return Object.fromEntries(rows.filter(([key]) => key.startsWith(prefix))
+        .map(([key, value]) => [key.slice(prefix.length), value]));
+    },
+    async setChecklist(name, step, checked, ideaId) {
+      if (ideaId) return projectProgress(ideaId, name + ":" + step, checked);
+      const key = "check_" + name + ":" + await projectOwner();
+      store.set(key, { ...store.get(key, {}), [step]: checked });
+    },
+    async setProjectSection(id, section) { return projectProgress(id, "section", section); },
     async clearAll() {
       ["profile", "ideas", "saved", "check_req", "check_road", "chat", "chat_cid"].forEach(k => store.remove(k));
       try { Object.keys(localStorage).filter(k => k.startsWith("abkhas_chat_hur_")).forEach(k => localStorage.removeItem(k)); } catch (e) { /* storage unavailable */ }

@@ -392,6 +392,8 @@
   }
   /* mount a chat into an element: { log, form, input } ids inside root; history kept per key */
   function mountChat(root, { key, role, hello, context }) {
+    const accountId = AuthService.current()?.id;
+    if (accountId) key = JSON.stringify([accountId, key]);
     // the server keeps the conversation (its last messages help the assistant understand follow-ups)
     let history = Store.get(key, []), busy = false, ctrl = null, cid = Store.get(key + "_cid", null);
     const log = root.querySelector("[data-log]");
@@ -502,13 +504,19 @@
   }
 
   /* ---------------- boot ---------------- */
-  function boot(init) {
+  function boot(init, { refreshScores = true } = {}) {
     if (!requireAuth()) return;
     if (document.body.dataset.nav) Store.set("visited_" + document.body.dataset.nav, true);
     document.addEventListener("DOMContentLoaded", async () => {
       applyLang();
-      await syncScores();
-      if (init) init();
+      try {
+        if (refreshScores) await syncScores();
+        if (init) await init();
+      } catch (error) {
+        const content = document.getElementById("content");
+        if (!content || document.body.dataset.auth !== "required") throw error;
+        content.textContent = t("project.loadError");
+      }
     });
   }
 

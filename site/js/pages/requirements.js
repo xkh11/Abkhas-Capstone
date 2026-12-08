@@ -1,7 +1,8 @@
 W.boot(async function () {
   const { t, icon, esc, L, D, catByCode, catName, currentCat, badge, statusBadge, toast } = W;
   const content = document.getElementById("content");
-  let checks = await DB.getChecklist("req");
+  const ideaId = W.qs("idea");
+  const checks = await DB.getChecklist("req", ideaId);
   let officialOnly = false;
   const code = currentCat();
 
@@ -34,7 +35,19 @@ W.boot(async function () {
           : `<p class="muted">${t("dim.regNone")}</p>`}
       </section>`;
     content.querySelectorAll("[data-step]").forEach(cb => cb.addEventListener("change", async () => {
-      checks[cb.dataset.step] = cb.checked; await DB.setChecklist("req", checks); toast(t("common.saved")); render();
+      const step = cb.dataset.step;
+      const checked = cb.checked;
+      cb.disabled = true;
+      try {
+        await DB.setChecklist("req", step, checked, ideaId);
+        checks[step] = checked;
+        toast(t("common.saved"));
+        render();
+      } catch {
+        cb.checked = Boolean(checks[step]);
+        cb.disabled = false;
+        toast(t("project.saveError"), "err");
+      }
     }));
     document.getElementById("officialOnly").addEventListener("change", e => { officialOnly = e.target.checked; render(); });
   }

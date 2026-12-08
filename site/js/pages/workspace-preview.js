@@ -1,5 +1,5 @@
-W.boot(function () {
-  const { t, esc, qs, catByCode, catName, cats, L } = W;
+W.boot(async function () {
+  const { t, esc, qs, catByCode, catName, L } = W;
   const content = document.getElementById("content");
   const page = document.body.dataset.preview;
   const say = (ar, en) => L({ ar, en });
@@ -27,7 +27,10 @@ W.boot(function () {
       ["roadmap", say("خارطة الطريق", "Roadmap")]
     ];
     const current = sections.find(([key]) => key === qs("section")) || sections[0];
-    Store.set("projectSection_" + idea.id, current[0]);
+    if (idea.lastSection !== current[0]) {
+      try { await DB.setProjectSection(idea.id, current[0]); }
+      catch { W.toast(t("project.saveError"), "err"); }
+    }
     return heading(idea.name || say("مساحة المشروع", "Project workspace"), "projects.html?v=projects-sidebar", projectList) +
       `<nav class="workspace-tabs" aria-label="${esc(say("أقسام المشروع", "Project sections"))}">
         ${sections.map(([key, label]) => pill(root + "&section=" + key, label, key === current[0])).join("")}
@@ -40,7 +43,8 @@ W.boot(function () {
             `<dl class="workspace-details"><dt>${esc(say("بيانات المشروع", "Project details"))}</dt><dd>${esc(current[2] || say("لم يُحدّد بعد.", "Not defined yet."))}</dd></dl>`}
           <div class="workspace-tabs">
             <a class="btn btn-outline" href="submit-idea.html?id=${id}">${t("common.edit")}</a>
-            ${category ? `<a class="btn btn-outline" href="analysis.html?${params}">${esc(say("عرض التحليل", "View analysis"))}</a>` : ""}
+            ${category ? `<a class="btn btn-outline" href="analysis.html?${params}">${esc(say("عرض التحليل", "View analysis"))}</a>
+              <a class="btn btn-outline" href="requirements.html?${params}">${t("side.requirements")}</a>` : ""}
           </div>
         </section>
         <section class="card">
@@ -50,38 +54,6 @@ W.boot(function () {
             <button type="button" class="btn btn-outline" disabled>${esc(say("اطلب مقترحًا", "Request a suggestion"))}</button>
             <button type="button" class="btn btn-primary" disabled>${esc(say("أكّد الخطوة", "Confirm this step"))}</button>
           </div>
-        </section>
-      </div>`;
-  }
-
-  function opportunities() {
-    const options = cats.map(category => `<option value="${esc(category.code)}">${esc(catName(category))}</option>`).join("");
-    const chips = [
-      say("تطوير البرمجيات", "Software development"), say("تحليل البيانات", "Data analysis"),
-      say("تصميم المنتجات", "Product design"), say("التسويق", "Marketing"), say("إدارة المشاريع", "Project management")
-    ];
-    return heading(say("اكتشاف الفرص", "Discover opportunities"), "dashboard.html", say("صفحتي", "My workspace")) +
-      `<div class="form-grid">
-        <section class="card">
-          <h2>${esc(say("ملف المؤسس", "Founder profile"))}</h2>
-          <fieldset class="form-section"><legend>${esc(say("مهاراتك", "Your skills"))}</legend>
-            <div class="chips">${chips.map(skill => `<label class="check"><input type="checkbox"> ${esc(skill)}</label>`).join("")}</div>
-          </fieldset>
-          <div class="field"><label for="founder-experience">${esc(say("مجالات خبرتك", "Your experience"))}</label><select id="founder-experience" class="select" multiple>${options}</select></div>
-          <div class="field"><label for="founder-interests">${esc(say("مجالات اهتمامك", "Your interests"))}</label><select id="founder-interests" class="select" multiple>${options}</select></div>
-          <div class="form-grid">
-            <div class="field"><label for="founder-budget">${t("profile.capital")}</label><input id="founder-budget" class="input" type="number" min="0"></div>
-            <div class="field"><label for="founder-hours">${t("profile.hours")}</label><input id="founder-hours" class="input" type="number" min="1" max="80"></div>
-          </div>
-        </section>
-        <section class="card">
-          <h2>${esc(say("الفرص المقترحة لك", "Recommended opportunities"))}</h2>
-          <p class="muted">${esc(say("سيظهر هنا ترتيب الفرص حسب خبرتك ومهاراتك واهتماماتك بعد الربط.", "Your ranked matches will appear here after the recommendation service is connected."))}</p>
-          <div class="workspace-tabs">
-            <button class="btn btn-primary" type="button" disabled>${esc(say("رتّب الفرص", "Rank opportunities"))}</button>
-            <button class="btn btn-outline" type="button" disabled>${esc(say("احفظ القائمة", "Save list"))}</button>
-          </div>
-          <a href="market.html">${esc(say("تصفّح فرص السوق الحالية", "Browse existing market opportunities"))}</a>
         </section>
       </div>`;
   }
@@ -117,11 +89,11 @@ W.boot(function () {
         <h2>${esc(say("التوصيات المحفوظة", "Saved recommendations"))}</h2>
         <p class="muted">${esc(say("حفظ قوائم التوصيات في الحساب بانتظار الربط. أدناه فرص السوق المحفوظة في هذا المتصفح.", "Account-synced recommendation lists are pending. Market opportunities saved in this browser are shown below."))}</p>
         ${saved.length ? `<ul>${saved.map(category => `<li>${esc(catName(category))}</li>`).join("")}</ul>` : `<p>${t("common.none")}</p>`}
-        <a href="opportunities.html">${esc(say("اكتشف الفرص", "Discover opportunities"))}</a>
+        <a href="market.html?v=charts">${esc(say("اكتشف الفرص", "Discover opportunities"))}</a>
       </section>`}`;
   }
 
-  const views = { project, opportunities, account };
+  const views = { project, account };
   let renderId = 0;
   async function render() {
     const id = ++renderId;
@@ -129,5 +101,5 @@ W.boot(function () {
     if (id === renderId) content.innerHTML = html;
   }
   W.onLang(render);
-  render();
+  await render();
 });

@@ -119,7 +119,7 @@ W.boot(async function () {
           <input class="input" id="hq" data-input autocomplete="off" maxlength="1000" placeholder="${t("hur.ask")}">
           <button class="btn btn-primary" type="submit" aria-label="${t("chat.send")}">${icon("send", 18).replace("<svg", '<svg class="flip"')}</button></form>
       </aside></div>`;
-    const hur = W.mountChat(content.querySelector(".hur"), { key: "chat_hur_" + code, role: "hur", hello: t("hur.hello", { cat: cn }),
+    const hur = W.mountChat(content.querySelector(".hur"), { key: "chat_hur_" + (project?.id || code), role: "hur", hello: t("hur.hello", { cat: cn }),
       context: () => {
         // Hur also reads the user's idea when the page opened from one; the server keeps only these fields
         const d = (project && project.details) || {};

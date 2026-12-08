@@ -1,132 +1,284 @@
 W.boot(async function () {
-  const { t, icon, esc, cats, catName, catByCode, suggestCategory, evaluate, toast, qs } = W;
+  const { t, esc, icon, qs, cats, catName, catByCode, evaluate, recommendations, gauge, badge } = W;
   const content = document.getElementById("content");
-  const ideas = await DB.listIdeas();
-  let idea = ideas.find(i => i.id === qs("id")) || { id: "idea-" + Date.now(), customers: [] };
-  let suggestion = null;
+  const categories = cats.map(category => [category.code, catName(category)]);
+  const translated = (prefix, values) => values.map(value => [value, t(prefix + value)]);
+  const questions = [
+    { key: "name", label: "اسم المشروع", prompt: "وش اسم فكرتك؟" },
+    { key: "desc", label: "وصف الفكرة", prompt: "كيف توصف فكرتك والمنتج اللي تبي تبنيه؟" },
+    { key: "problem", label: "المشكلة", prompt: "وش المشكلة اللي يحلها مشروعك؟" },
+    { key: "category", label: "المجال", prompt: "أي مجال أقرب لفكرتك؟", options: categories },
+    { key: "customers", label: "العملاء", prompt: "مين العميل اللي تستهدفه؟", options: translated("idea.cust.", ["small", "mid", "large", "gov"]), optional: true },
+    { key: "features", label: "المزايا الأساسية", prompt: "وش أهم المزايا اللي تبي تبدأ فيها؟", optional: true },
+    { key: "capital", label: "رأس المال", prompt: "كم رأس المال المتاح بالريال؟", options: [["10000", "١٠ آلاف"], ["50000", "٥٠ ألف"], ["100000", "١٠٠ ألف"]], optional: true },
+    { key: "hours", label: "الوقت الأسبوعي", prompt: "كم ساعة تقدر تخصص أسبوعيًا؟", options: [["10", "١٠ ساعات"], ["20", "٢٠ ساعة"], ["40", "٤٠ ساعة"]], optional: true },
+    { key: "city", label: "المدينة", prompt: "في أي مدينة بتبدأ؟", options: [["Riyadh", "الرياض"], ["Jeddah", "جدة"], ["Dammam", "الدمام"]], optional: true },
+    { key: "tech", label: "المهارات التقنية", prompt: "وش المهارات التقنية المتوفرة عندك أو عند فريقك؟", options: translated("skill.", ["web", "mobile", "backend", "data", "ai", "security", "design"]), optional: true },
+    { key: "biz", label: "مهارات الأعمال", prompt: "وش مهارات الأعمال المتوفرة عندكم؟", options: translated("skill.", ["sales", "marketing", "finance", "hr", "pm", "legal"]), optional: true },
+    { key: "timeline", label: "المدة", prompt: "متى تبي تطلق أول نسخة؟", options: translated("profile.t", ["3", "6", "12", "24"]), optional: true },
+    { key: "stage", label: "مرحلة المشروع", prompt: "وين وصلت في مشروعك؟", options: translated("profile.stage.", ["idea", "proto", "customers"]), optional: true },
+    { key: "risk", label: "المخاطرة", prompt: "وش مستوى المخاطرة اللي يناسبك؟", options: translated("profile.risk", ["Low", "Mid", "High"]).map(([value, label]) => [value.toLowerCase(), label]), optional: true }
+  ];
+  const detailKeys = ["capital", "hours", "city", "tech", "biz", "timeline", "stage", "risk"];
+  const id = qs("id");
+  let project = { id: "idea-" + crypto.randomUUID(), date: new Date().toISOString(), status: "draft" };
+  let busy = false;
+  let message = "";
 
-  const TECH = ["web", "mobile", "backend", "data", "ai", "security", "design"];
-  const BIZ = ["sales", "marketing", "finance", "hr", "pm", "legal"];
-  const CITIES = { ar: ["الرياض", "جدة", "الدمام", "مكة المكرمة", "المدينة المنورة", "الخبر", "أبها", "تبوك", "أخرى"], en: ["Riyadh", "Jeddah", "Dammam", "Makkah", "Madinah", "Khobar", "Abha", "Tabuk", "Other"] };
-
-  const chips = (name, list, selected) => `<div class="chips">${list.map(s => `<label class="chip"><input type="checkbox" name="${name}" value="${s}" ${selected.includes(s) ? "checked" : ""}><span>${t("skill." + s)}</span></label>`).join("")}</div>`;
-  const radios = (name, opts, val) => `<div class="chips">${opts.map(([v, k]) => `<label class="chip"><input type="radio" name="${name}" value="${v}" ${val === v ? "checked" : ""}><span>${t(k)}</span></label>`).join("")}</div>`;
-  const why = k => `<span class="hint">${t(k)}</span>`;
-
-  function readDetails(f) {
-    const all = n => [...f.querySelectorAll(`[name="${n}"]:checked`)].map(i => i.value);
-    const one = n => (f.querySelector(`[name="${n}"]:checked`) || {}).value || "";
-    return { capital: f.capital.value.trim(), hours: f.hours.value.trim(), timeline: one("timeline"), tech: all("tech"), biz: all("biz"), risk: one("risk"), city: f.city.value, stage: one("stage") };
+  if (id) {
+    try {
+      project = (await DB.listIdeas()).find(idea => idea.id === id);
+    } catch {
+      content.textContent = t("project.loadError");
+      return;
+    }
+    if (!project) {
+      content.textContent = t("project.notFound");
+      return;
+    }
   }
 
-  function read() {
-    const f = document.getElementById("ideaForm");
-    return { ...idea, details: readDetails(f), name: f.iname.value.trim(), desc: f.desc.value.trim(), category: f.category.value, problem: f.problem.value.trim(),
-      features: f.features.value.trim(), notes: f.notes.value.trim(), customers: [...f.querySelectorAll('[name="cust"]:checked')].map(i => i.value) };
-  }
-  function validate(d) {
-    const f = document.getElementById("ideaForm");
-    const checks = [[f.iname, !d.name], [f.desc, d.desc.length < 20], [f.category, !d.category]];
-    checks.forEach(([el, bad]) => el.closest(".field").classList.toggle("invalid", bad));
-    return checks.every(c => !c[1]);
+  function answersFromProject() {
+    const answers = {};
+    for (const { key, options } of questions) {
+      const value = project.details?.[key] ?? project[key];
+      if (!value?.length) continue;
+      const values = Array.isArray(value) ? value : [value];
+      answers[key] = values.map(item => options?.find(([code]) => code === item)?.[1] || item).join("، ");
+    }
+    return answers;
   }
 
-  function validateResources(form, details) {
-    const valid = ["capital", "hours"].map(name => {
-      const value = details[name].replace(/,/g, "");
-      const ok = value === "" || /^\d+(\.\d+)?$/.test(value);
-      form.elements[name].closest(".field").classList.toggle("invalid", !ok);
-      if (ok) details[name] = value;
-      return ok;
-    });
-    return valid.every(Boolean);
+  function progress() {
+    const answers = project.intake?.answers ?? answersFromProject();
+    const index = project.intake?.index ?? questions.findIndex(({ key, optional }) => !answers[key] && !optional);
+    return { answers, index, question: questions[index] };
+  }
+
+  function detailsHtml(answers) {
+    return `<article class="card idea-details">
+      <h2>تفاصيل المشروع</h2>
+      ${Object.values(answers).some(Boolean) ? `<dl class="idea-answers">${questions.filter(q => answers[q.key]).map(q =>
+        `<div><dt>${q.label}</dt><dd>${esc(answers[q.key])}</dd></div>`).join("")}</dl>`
+        : "<p class='muted'>تظهر التفاصيل هنا بعد كل إجابة.</p>"}
+    </article>`;
+  }
+
+  /* Analysis of the project's category: the same team scores and recommendations as analysis.html */
+  function analysisHtml() {
+    const category = catByCode(project.category);
+    if (!project.analysis || !category) {
+      return `<article class="card idea-analysis" role="status"><h2>تحليل المشروع</h2>
+        ${busy || !message ? `<p class="muted">جارٍ تحليل المشروع…</p><div class="skeleton"></div><div class="skeleton" style="width:70%"></div>`
+          : `<p class="muted">${esc(message || "ما اكتمل التحليل.")}</p>
+             <button class="btn btn-primary" type="button" data-analyze>أعد التحليل</button>`}
+      </article>`;
+    }
+    const e = evaluate(project.category);
+    const reco = recommendations(project.category);
+    const score = Number.isFinite(project.analysis.priority) ? project.analysis.priority : e.priority;
+    const level = project.analysis.level || e.level;
+    const dims = [["gap", e.gap], ["pain", e.pain], ["demand", e.demand], ["reg", e.reg]];
+    const link = `analysis.html?cat=${encodeURIComponent(project.category)}&idea=${encodeURIComponent(project.id)}`;
+    return `<article class="card idea-analysis">
+        <div class="score-hero">
+          <div class="gauge">${gauge(score)}<div class="num"><div><b class="ltr">${Math.round(score)}</b><small>${t("analysis.of")}</small></div></div></div>
+          <div>
+            <span class="eyebrow">${t("analysis.score")}</span>
+            <h2>${esc(catName(category))} · ${badge(level, t("analysis.level." + level))}</h2>
+            <p class="muted">${t("analysis.meaning")}</p>
+          </div>
+        </div>
+      </article>
+      <article class="card idea-analysis">
+        <h2>${t("analysis.dims")}</h2>
+        <div class="idea-dims">${dims.map(([key, value]) => {
+          const pct = value === null || value === undefined ? null : Math.round(value * 100);
+          return `<div><div class="row-between"><span>${t("dim." + key)}</span><b class="ltr">${pct === null ? "—" : pct + " / 100"}</b></div>
+            <div class="progress bar"><span style="width:${pct ?? 0}%;background:var(--teal)"></span></div>
+            <p class="small muted">${t("dim." + key + "Text")}</p></div>`;
+        }).join("")}</div>
+      </article>
+      <article class="card idea-analysis">
+        <h2>${t("analysis.reco")}</h2>
+        <div class="reco">${[["why", reco.why], ["gap", reco.gap], ["adv", reco.adv], ["dir", reco.dir], ["risk", reco.risk]].map(([key, text]) =>
+          `<div><h3>${t("reco." + key)}</h3><p class="small">${esc(text)}</p></div>`).join("")}
+          <div><h3>${t("reco.next")}</h3><ol class="small">${reco.next.map(step => `<li>${esc(step)}</li>`).join("")}</ol></div>
+        </div>
+        <a class="btn btn-outline" href="${link}">عرض الأدلة والمصادر</a>
+      </article>`;
   }
 
   function render() {
-    const i = idea, p = i.details || {}, city = CITIES[W.lang()];
-    const cust = [["small", "idea.cust.small"], ["mid", "idea.cust.mid"], ["large", "idea.cust.large"], ["gov", "idea.cust.gov"]];
-    content.innerHTML = `
-      <header class="page-head frontend-idea-head"><div>
-        <p>${t("welcome.idea.title")}</p><h1>${t("idea.title")}</h1><p>${t("idea.sub")}</p>
-      </div></header>
-      <nav class="idea-section-links" aria-label="${t("idea.title")}">
-        <a class="btn btn-outline btn-sm" href="#idea-details">${t("welcome.idea.title")}</a>
-        <a class="btn btn-outline btn-sm" href="#founder-resources">${t("profile.s1")}</a>
-        <a class="btn btn-outline btn-sm" href="#founder-skills">${t("profile.s2")}</a>
-        <a class="btn btn-outline btn-sm" href="#founder-plan">${t("profile.s3")}</a>
-      </nav>
-      <form id="ideaForm" novalidate>
-        <div class="form-section" id="idea-details">
-          <div class="field"><label for="iname">${t("idea.name")}</label><input class="input" id="iname" name="iname" value="${esc(i.name || "")}" placeholder="${t("idea.namePh")}"><span class="error-text">${t("common.required")}</span></div>
-          <div class="field"><label for="desc">${t("idea.desc")}</label><textarea class="textarea" id="desc" name="desc" placeholder="${t("idea.descPh")}">${esc(i.desc || "")}</textarea><span class="error-text">${t("idea.err.desc")}</span></div>
-          <div class="field"><label for="category">${t("idea.category")}</label>
-            <div class="row" style="flex-wrap:nowrap"><select class="select" id="category" name="category"><option value="">${t("common.selectCategory")}</option>${cats.map(c => `<option value="${c.code}" ${i.category === c.code ? "selected" : ""}>${c.code} — ${esc(catName(c))}</option>`).join("")}</select>
-            <button class="btn btn-outline" type="button" id="suggestBtn">${icon("bolt", 16)} ${t("idea.suggest")}</button></div>
-            <span class="error-text">${t("common.required")}</span>
-            <div id="suggestBox" aria-live="polite"></div></div>
-          <div class="field"><span class="label">${t("idea.customers")}</span><div class="chips">${cust.map(([v, k]) => `<label class="chip"><input type="checkbox" name="cust" value="${v}" ${(i.customers || []).includes(v) ? "checked" : ""}><span>${t(k)}</span></label>`).join("")}</div></div>
-          <div class="field"><label for="problem">${t("idea.problem")}</label><textarea class="textarea" id="problem" name="problem" style="min-height:80px">${esc(i.problem || "")}</textarea></div>
-          <div class="form-grid">
-            <div class="field"><label for="features">${t("idea.features")}</label><textarea class="textarea" id="features" name="features" placeholder="${t("idea.featuresPh")}">${esc(i.features || "")}</textarea></div>
-            <div class="field"><label for="notes">${t("idea.notes")}</label><textarea class="textarea" id="notes" name="notes">${esc(i.notes || "")}</textarea></div>
+    const { answers, index, question } = progress();
+    const category = catByCode(project.category);
+    const hurHead = `<div class="hur-head"><img src="assets/characters/hurr-avatar.png" alt=""><div class="who"><b>حُرّ</b><span>${question ? "مساعد المشروع" : "يدعمك في التحليل"}</span></div></div>`;
+    const status = `<p class="idea-save-status muted" role="status">${esc(question || !project.analysis ? (message || (project.intake ? "تم حفظ تقدّمك" : "")) : message)}</p>`;
+    const head = `<header class="page-head"><div><h1>${esc(project.name || "فكرة جديدة")}</h1></div>
+      <a href="projects.html" class="btn btn-outline">مشاريعي</a></header>`;
+
+    if (question) {
+      // Interview: Hur asks one question at a time; each answer appears in the project details beside it
+      content.innerHTML = `${head}
+      <div class="idea-interview">
+        <section class="stack">${detailsHtml(answers)}</section>
+        <aside class="hur idea-interview-chat" aria-label="محادثة حُرّ">
+          ${hurHead}
+          <div class="chat-log" data-interview-log role="log">
+            ${questions.slice(0, index).filter(q => answers[q.key]).map(q =>
+              `<p class="idea-bubble">${q.prompt}</p><p class="idea-bubble idea-bubble-user">${esc(answers[q.key])}</p>`).join("")}
+            <p class="idea-bubble">${question.prompt}</p>
           </div>
-        </div>
-        <fieldset class="form-section" id="founder-resources"><legend>1. ${t("profile.s1")}</legend><div class="form-grid">
-          <div class="field"><label for="capital">${t("profile.capital")}</label><input class="input ltr" id="capital" name="capital" inputmode="numeric" placeholder="500000" value="${esc(p.capital || "")}">${why("profile.capitalWhy")}<span class="error-text">${t("profile.err.capital")}</span></div>
-          <div class="field"><label for="hours">${t("profile.hours")}</label><input class="input ltr" id="hours" name="hours" inputmode="numeric" placeholder="20" value="${esc(p.hours || "")}">${why("profile.hoursWhy")}<span class="error-text">${t("profile.err.capital")}</span></div>
-          <div class="field"><label for="city">${t("profile.city")}</label><select class="select" id="city" name="city"><option value="">—</option>${city.map((c, i) => `<option value="${CITIES.en[i]}" ${p.city === CITIES.en[i] ? "selected" : ""}>${c}</option>`).join("")}</select>${why("profile.cityWhy")}</div>
-        </div></fieldset>
-        <fieldset class="form-section" id="founder-skills"><legend>2. ${t("profile.s2")}</legend>
-          <div class="field"><span class="label">${t("profile.tech")}</span>${chips("tech", TECH, p.tech || [])}${why("profile.techWhy")}</div>
-          <div class="field"><span class="label">${t("profile.biz")}</span>${chips("biz", BIZ, p.biz || [])}${why("profile.bizWhy")}</div>
-        </fieldset>
-        <fieldset class="form-section" id="founder-plan"><legend>3. ${t("profile.s3")}</legend>
-          <div class="field"><span class="label">${t("profile.timeline")}</span>${radios("timeline", [["3", "profile.t3"], ["6", "profile.t6"], ["12", "profile.t12"], ["24", "profile.t24"]], p.timeline)}${why("profile.timelineWhy")}</div>
-          <div class="field"><span class="label">${t("profile.stage")}</span>${radios("stage", [["idea", "profile.stage.idea"], ["proto", "profile.stage.proto"], ["customers", "profile.stage.customers"]], p.stage)}${why("profile.stageWhy")}</div>
-          <div class="field"><span class="label">${t("profile.risk")}</span>${radios("risk", [["low", "profile.riskLow"], ["mid", "profile.riskMid"], ["high", "profile.riskHigh"]], p.risk)}${why("profile.riskWhy")}</div>
-        </fieldset>
-        <div class="row-between"><button class="btn btn-ghost" type="button" id="draftBtn">${t(i.status && i.status !== "draft" ? "common.save" : "idea.saveDraft")}</button>
-          <button class="btn btn-primary" type="submit">${icon("chart", 18)} ${t("idea.analyze")}</button></div>
-      </form>`;
-    const f = document.getElementById("ideaForm");
-    showSuggestion();
-    document.getElementById("suggestBtn").addEventListener("click", async () => {
-      const text = f.iname.value + " " + f.desc.value + " " + f.problem.value + " " + f.features.value;
-      const remote = await API.classifyIdea(text);
-      // the model's answer wins when the server is up, including "no category" (out of scope or unclear)
-      suggestion = remote.connected && remote.data ? { code: remote.data.category || null, model: true } : { code: suggestCategory(text), model: false };
-      if (suggestion.code) f.category.value = suggestion.code;
-      showSuggestion();
+          ${question.options?.length ? `<div class="chips hur-prompts">${question.options.map(([value, label]) =>
+            `<button type="button" data-choice="${esc(value)}" ${busy ? "disabled" : ""}>${esc(label)}</button>`).join("")}</div>` : ""}
+          <form class="chat-input" data-answer><label class="sr-only" for="idea-answer">إجابتك</label>
+            <input class="input" id="idea-answer" name="answer" maxlength="1000" required autocomplete="off"
+              placeholder="${question.options?.length ? "اختر من الخيارات أو اكتب إجابتك…" : "اكتب إجابتك…"}" ${busy ? "disabled" : ""}>
+            <button class="btn btn-primary" ${busy ? "disabled" : ""}>إرسال</button></form>
+          ${question.optional ? `<button class="btn btn-ghost" type="button" data-skip ${busy ? "disabled" : ""}>تخطّي السؤال</button>` : ""}
+          ${status}
+        </aside>
+      </div>`;
+
+      const log = content.querySelector("[data-interview-log]");
+      log.scrollTop = log.scrollHeight;
+      content.querySelectorAll("[data-choice]").forEach(button => {
+        button.onclick = () => answer(question, index, answers, button.dataset.choice, true);
+      });
+      content.querySelector("[data-answer]").onsubmit = event => {
+        event.preventDefault();
+        const value = event.currentTarget.elements.answer.value.trim();
+        if (value) void answer(question, index, answers, value);
+      };
+      const skip = content.querySelector("[data-skip]");
+      if (skip) skip.onclick = () => answer(question, index, answers, "");
+      return;
+    }
+
+    // Completed: details on the right, the analysis in the middle, Hur beside it to discuss the results
+    content.innerHTML = `${head}
+      <div class="idea-interview idea-complete">
+        <section class="stack">${detailsHtml(answers)}</section>
+        <section class="stack" aria-label="نتائج التحليل">${analysisHtml()}</section>
+        <aside class="hur idea-interview-chat" aria-label="محادثة حُرّ">
+          ${hurHead}
+          <div class="chat-log" data-log aria-live="polite"></div>
+          ${project.analysis ? `<div class="chips hur-prompts">${[1, 2, 3].map(n =>
+            `<button type="button" data-hq="${n}">${esc(t("hur.p" + n))}</button>`).join("")}</div>` : ""}
+          <form class="chat-input" data-form><label class="sr-only" for="idea-chat">اسأل حُرّ</label>
+            <input class="input" id="idea-chat" data-input maxlength="1000" autocomplete="off" placeholder="اسأل حُرّ عن نتائج التحليل…">
+            <button class="btn btn-primary" aria-label="إرسال">${icon("send", 18)}</button></form>
+          ${project.analysis ? status : ""}
+        </aside>
+      </div>`;
+
+    const analyze = content.querySelector("[data-analyze]");
+    if (analyze) analyze.onclick = () => void runAnalysis();
+    const hur = W.mountChat(content.querySelector(".hur"), {
+      key: "chat_hur_" + project.id,
+      role: "hur",
+      hello: project.analysis
+        ? `اكتمل تحليل مشروعك في مجال ${category ? catName(category) : ""}. اسألني عن أي رقم في التحليل، أو عن الأنظمة والدعم والخطوة الجاية.`
+        : "اكتملت تفاصيل مشروعك. أول ما يجهز التحليل نناقشه سوا.",
+      context: () => ({
+        category: project.category,
+        category_name: category && catName(category),
+        desc: project.desc,
+        problem: project.problem,
+        ...project.details,
+        priority: project.analysis?.priority,
+        customers: [answers.customers].filter(Boolean)
+      })
     });
-    document.getElementById("draftBtn").addEventListener("click", async () => {
-      const d = read();
-      f.iname.closest(".field").classList.toggle("invalid", !d.name);
-      if (!validateResources(f, d.details) || !d.name) {
-        f.querySelector(".invalid input").focus();
-        return;
+    content.querySelectorAll("[data-hq]").forEach(button => {
+      button.onclick = () => hur.ask(t("hur.p" + button.dataset.hq));
+    });
+  }
+
+  function saveError(error, fallback) {
+    if (error.code === "PROJECT_SESSION") return t("project.sessionError");
+    if (error.code === "42501") return t("project.accessError");
+    // No Supabase settings: the page was opened without the backend (Live Server or a file), which serves /config.js
+    if (error.code === "PROJECT_CONFIG") return t("project.noServer");
+    if (["PGRST205", "42P01"].includes(error.code)) return t("project.dbSetup");
+    return fallback;
+  }
+
+  async function answer(question, index, answers, input, selected) {
+    if (busy) return;
+    const label = selected ? question.options.find(([value]) => value === input)[1] : input;
+    let value = input;
+    let saved = false;
+    busy = true;
+    message = "جارٍ حفظ التقدّم…";
+    render();
+    try {
+      if (question.key === "category" && !selected) {
+        const match = categories.find(([code, name]) => code.toLowerCase() === input.toLowerCase() || name === input);
+        const classification = match ? null : await API.classifyIdea(input);
+        value = match?.[0] || classification?.data?.category;
+        if (!catByCode(value)) throw new Error("category");
       }
-      idea = await DB.saveIdea({ ...d, status: d.status || "draft", date: new Date().toISOString() });
-      toast(t(idea.status === "draft" ? "idea.draftSaved" : "common.saved"));
-    });
-    f.addEventListener("submit", async e => {
-      e.preventDefault();
-      const d = read();
-      const valid = validate(d);
-      if (!validateResources(f, d.details) || !valid) { f.querySelector(".invalid input, .invalid textarea, .invalid select").focus(); return; }
-      const { details: projectDetails, ...analysisInput } = d;
-      const remote = await API.analyzeIdea(analysisInput);
-      const ev = evaluate(d.category);
-      idea = await DB.saveIdea({ ...analysisInput, details: projectDetails, status: d.status === "launched" ? d.status : "done", date: new Date().toISOString(), score: remote.connected ? remote.data.priority : Math.round(ev.priority), scoreSource: "model" });
-      location.href = "analysis.html?cat=" + d.category + "&idea=" + idea.id;
-    });
+      const next = {
+        ...project,
+        intake: { index: index + 1, answers: { ...answers, [question.key]: label } }
+      };
+      if (detailKeys.includes(question.key)) {
+        const detail = ["tech", "biz"].includes(question.key) ? value.split(/[،,]/).map(item => item.trim()).filter(Boolean) : value;
+        next.details = { ...project.details, [question.key]: detail };
+      } else {
+        next[question.key] = question.key === "customers" ? (value ? [value] : []) : value;
+      }
+      project = await DB.saveIdea(next, { requireRemote: true });
+      history.replaceState(null, "", "submit-idea.html?id=" + encodeURIComponent(project.id));
+      message = "";
+      saved = true;
+    } catch (error) {
+      message = error.message === "category" ? "ما قدرت أحدّد المجال من الإجابة. اختر أقرب مجال من القائمة." : saveError(error, t("project.saveError"));
+    } finally {
+      busy = false;
+      render();
+      const field = content.querySelector("#idea-answer");
+      if (field) {
+        if (!saved && !selected) field.value = input;
+        field.focus();
+      }
+    }
+    if (saved && !progress().question) void runAnalysis();
   }
-  function showSuggestion() {
-    const box = document.getElementById("suggestBox");
-    if (!suggestion) { box.innerHTML = ""; return; }
-    if (!suggestion.code) { box.innerHTML = `<div class="notice notice-info small" style="margin-top:8px">${icon("info", 16)}<span>${t("idea.suggestNone")}</span></div>`; return; }
-    const c = catByCode(suggestion.code);
-    box.innerHTML = `<div class="notice notice-success small" style="margin-top:8px">${icon("check", 16)}<span><b>${t("idea.suggested")}:</b> ${c.code} — ${esc(catName(c))}</span></div>`;
+
+  async function runAnalysis() {
+    if (busy) return;
+    if (!catByCode(project.category)) {
+      message = "ما قدرت أحدّد مجال المشروع، فما يمكن تحليله.";
+      render();
+      return;
+    }
+    busy = true;
+    message = "";
+    render();
+    try {
+      // Live model scores from the backend; when it is not running, the team's published scores in data.js
+      const response = await API.analyzeIdea({ category: project.category });
+      const live = Number.isFinite(response.data?.priority);
+      const local = evaluate(project.category);
+      const analysis = live ? response.data : { category: project.category, priority: local.priority, level: local.level };
+      project = await DB.saveIdea({
+        ...project,
+        analysis,
+        score: analysis.priority,
+        scoreSource: live ? "model" : "snapshot",
+        status: project.status === "launched" ? "launched" : "done"
+      }, { requireRemote: true });
+      message = "تم حفظ نتيجة التحليل في مشروعك.";
+    } catch (error) {
+      message = saveError(error, "تعذّر حفظ نتيجة التحليل. تفاصيل مشروعك محفوظة.");
+    } finally {
+      busy = false;
+      render();
+    }
   }
-  W.onLang(() => { if (document.getElementById("ideaForm")) idea = read(); render(); });
+
   render();
+  if (!progress().question && !project.analysis) void runAnalysis();
 });
