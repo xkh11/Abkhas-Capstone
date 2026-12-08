@@ -28,7 +28,7 @@ W.boot(function () {
           </li>`;
         }).join("")}
       </ul>
-      <a class="btn btn-outline btn-sm" href="analysis.html?cat=${encodeURIComponent(c.code)}">${t("market.open")}</a>`;
+      <a class="btn btn-primary btn-sm" href="submit-idea.html?cat=${encodeURIComponent(c.code)}">${t("market.open")}</a>`;
   }
 
   function render() {

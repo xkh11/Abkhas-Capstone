@@ -10,7 +10,7 @@ W.boot(async function () {
     `<a class="btn btn-outline" href="${href}"${selected ? ' aria-current="page"' : ""}>${esc(label)}</a>`;
 
   async function project() {
-    const idea = (await DB.listIdeas()).find(item => String(item.id) === qs("id"));
+    const idea = qs("id") ? await DB.getIdea(qs("id")) : null;
     const projectList = t("dash.myIdeas");
     if (!idea) return heading(say("مساحة المشروع", "Project workspace"), "projects.html?v=projects-sidebar", projectList) +
       `<div class="card"><p>${t("common.noIdea")}</p></div>`;

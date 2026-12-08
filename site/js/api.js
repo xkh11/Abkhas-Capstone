@@ -151,15 +151,55 @@ window.CONFIG = Object.assign({
   async function projectProgress(ideaId, key, value) {
     const userId = await projectOwner();
     if (sb) {
-      const { error } = await sb.from("project_progress").upsert(
-        { user_id: userId, idea_id: ideaId, key, value },
-        { onConflict: "user_id,idea_id,key" }
+      const { error } = await sb.from("project_steps").upsert(
+        { project_id: ideaId, user_id: userId, key, value },
+        { onConflict: "project_id,key" }
       );
       if (error) throw error;
       return;
     }
     const storageKey = "project_progress:" + JSON.stringify([userId, ideaId]);
     store.set(storageKey, { ...store.get(storageKey, {}), [key]: value });
+  }
+
+  /* public.projects has one column per project field (supabase/003_projects_table.sql);
+     the pages keep using the same project object, converted here in both directions. */
+  const PROJECT_COLUMNS = "id,name,description,problem,category,customers,features,capital,weekly_hours,city," +
+    "tech_skills,business_skills,timeline,stage,risk,status,interview,analysis,score,score_source,created_at,updated_at";
+  const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  const number = value => (value === null || value === undefined || value === "" || !Number.isFinite(Number(value)) ? null : Number(value));
+  const list = value => (Array.isArray(value) ? value : value ? [value] : []);
+
+  function projectRow(idea, userId) {
+    const d = idea.details || {};
+    return {
+      id: idea.id, user_id: userId,
+      name: idea.name ?? null, description: idea.desc ?? null, problem: idea.problem ?? null,
+      category: idea.category ?? null, customers: list(idea.customers), features: idea.features ?? null,
+      capital: number(d.capital), weekly_hours: number(d.hours), city: d.city ?? null,
+      tech_skills: list(d.tech), business_skills: list(d.biz),
+      timeline: d.timeline ?? null, stage: d.stage ?? null, risk: d.risk ?? null,
+      status: idea.status || "in_progress", interview: idea.intake ?? null, analysis: idea.analysis ?? null,
+      score: number(idea.score), score_source: idea.scoreSource ?? null
+    };
+  }
+
+  function projectFromRow(row) {
+    const details = Object.fromEntries(Object.entries({
+      capital: row.capital === null ? null : String(row.capital), hours: row.weekly_hours === null ? null : String(row.weekly_hours),
+      city: row.city, tech: row.tech_skills, biz: row.business_skills, timeline: row.timeline, stage: row.stage, risk: row.risk
+    }).filter(([, value]) => value !== null && !(Array.isArray(value) && !value.length)));
+    const idea = {
+      id: row.id, date: row.created_at, updated: row.updated_at, status: row.status,
+      name: row.name, desc: row.description, problem: row.problem, category: row.category,
+      customers: row.customers || [], features: row.features, details,
+      lastSection: row.project_steps?.[0]?.value
+    };
+    if (row.interview) idea.intake = row.interview;
+    if (row.analysis) idea.analysis = row.analysis;
+    if (row.score !== null) idea.score = Number(row.score);
+    if (row.score_source) idea.scoreSource = row.score_source;
+    return idea;
   }
 
   const DB = {
@@ -174,28 +214,42 @@ window.CONFIG = Object.assign({
       if (!sb) {
         return store.get("ideas:" + userId, []).map(idea => ({
           ...idea, lastSection: store.get("project_progress:" + JSON.stringify([userId, idea.id]), {}).section
-        }));
+        })).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
       }
-      const { data, error } = await sb.from("abkhas_projects")
-        .select("id,data,project_progress(key,value)")
+      const { data, error } = await sb.from("projects")
+        .select(PROJECT_COLUMNS + ",project_steps(key,value)")
         .eq("user_id", userId)
-        .eq("project_progress.key", "section")
+        .eq("project_steps.key", "section")
+        .order("updated_at", { ascending: false })
         .abortSignal(AbortSignal.timeout(4500));
       if (error) throw error;
-      return data.map(row => ({ ...row.data, id: row.id, lastSection: row.project_progress[0]?.value }));
+      return data.map(projectFromRow);
+    },
+    /* one project of the signed-in user, or null */
+    async getIdea(id) {
+      id = String(id || "").replace(/^idea-/, "");
+      if (!sb) return (await DB.listIdeas()).find(idea => idea.id === id || idea.id === "idea-" + id) || null;
+      const userId = await projectOwner();
+      if (!UUID.test(id)) return null;
+      const { data, error } = await sb.from("projects")
+        .select(PROJECT_COLUMNS + ",project_steps(key,value)")
+        .eq("user_id", userId).eq("id", id)
+        .eq("project_steps.key", "section")
+        .abortSignal(AbortSignal.timeout(4500))
+        .maybeSingle();
+      if (error) throw error;
+      return data && projectFromRow(data);
     },
     async saveIdea(idea, { requireRemote = false } = {}) {
       const userId = await projectOwner();
       if (requireRemote && !sb) {
         throw Object.assign(new Error("Project database unavailable"), { code: "PROJECT_CONFIG" });
       }
-      const { id, lastSection, ...data } = idea;
       if (sb) {
-        const { error } = await sb.from("abkhas_projects").upsert(
-          { user_id: userId, id, data }, { onConflict: "user_id,id" }
-        ).select("id").single().abortSignal(AbortSignal.timeout(8000));
+        const { data, error } = await sb.from("projects").upsert(projectRow(idea, userId), { onConflict: "id" })
+          .select(PROJECT_COLUMNS).single().abortSignal(AbortSignal.timeout(8000));
         if (error) throw error;
-        return idea;
+        return { ...projectFromRow(data), lastSection: idea.lastSection };
       }
       const key = "ideas:" + userId;
       const ideas = store.get(key, []);
@@ -207,7 +261,7 @@ window.CONFIG = Object.assign({
     async deleteIdea(id) {
       const userId = await projectOwner();
       if (sb) {
-        const { error } = await sb.from("abkhas_projects").delete().eq("user_id", userId).eq("id", id);
+        const { error } = await sb.from("projects").delete().eq("user_id", userId).eq("id", id);
         if (error) throw error;
         return;
       }
@@ -227,8 +281,9 @@ window.CONFIG = Object.assign({
       const prefix = name + ":";
       let rows;
       if (sb) {
-        const { data, error } = await sb.from("project_progress").select("key,value")
-          .eq("user_id", userId).eq("idea_id", ideaId).like("key", prefix + "%");
+        if (!UUID.test(ideaId)) return {};
+        const { data, error } = await sb.from("project_steps").select("key,value")
+          .eq("user_id", userId).eq("project_id", ideaId).like("key", prefix + "%");
         if (error) throw error;
         rows = data.map(({ key, value }) => [key, value]);
       } else {

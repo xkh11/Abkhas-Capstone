@@ -14,12 +14,10 @@ W.boot(async function () {
   function render() {
     const emptyProjects = loading ? t("common.loading") : failure || t("common.noIdea");
     const retry = failure ? `<button type="button" class="btn btn-outline" data-retry-projects>${t("project.retry")}</button>` : "";
-    const current = ideas[0];
     const workspace = idea => "project-workspace.html?id=" + encodeURIComponent(idea.id);
-    const resume = idea => idea.intake || idea.status === "draft"
+    const resume = idea => idea.intake || idea.status === "in_progress"
       ? "submit-idea.html?id=" + encodeURIComponent(idea.id)
       : workspace(idea) + "&section=" + encodeURIComponent(idea.lastSection || "idea");
-    const resumeLabel = W.L({ ar: "كمّل من وين وقفت", en: "Pick up where you left off" });
     const statTile = (label, value, ic) => `<div class="stat"><div class="stat-label">${label}<span style="color:var(--emerald)">${icon(ic, 18)}</span></div><div class="stat-value ltr">${fmt(value)}</div></div>`;
     const ideaRow = idea => {
       const category = catByCode(idea.category);
@@ -27,9 +25,9 @@ W.boot(async function () {
         <div><h2><a href="${idea.intake ? resume(idea) : workspace(idea)}">${esc(idea.name)}</a></h2>
           <p class="muted">${category ? esc(catName(category)) : "—"} · <span dir="ltr">${esc((idea.date || "").slice(0, 10))}</span></p>
           ${Number.isFinite(idea.score) ? `<p>${t("dash.th.score")} · ${fmt(idea.score)}</p>` : ""}
-          ${idea.status === "draft" ? badge("unverified", t("dash.status.draft")) : badge("verified", t("dash.status.done"))}
+          ${idea.status === "in_progress" ? badge("unverified", t("dash.status.draft")) : badge("verified", t("dash.status.done"))}
         </div>
-        <a class="btn btn-outline" href="${resume(idea)}">${resumeLabel}</a>
+        <a class="btn btn-outline" href="${resume(idea)}">التفاصيل</a>
       </article></li>`;
     };
     if (projectsPage) {
@@ -74,7 +72,7 @@ W.boot(async function () {
         </div>
       </li>`;
     });
-    const tasks = ideas.filter(idea => idea.status === "draft").slice(0, 4).map(idea =>
+    const tasks = ideas.filter(idea => idea.status === "in_progress").slice(0, 4).map(idea =>
       `<li><a class="dashboard-alert" href="submit-idea.html?id=${encodeURIComponent(idea.id)}">
         <span class="dashboard-alert-icon" aria-hidden="true">${icon("doc", 17)}</span>
         <span><strong>${t("dash.finishAnalysis")}</strong><span class="muted">${esc(idea.name)}</span></span>
@@ -87,10 +85,7 @@ W.boot(async function () {
     const name = (AuthService.current()?.name || "").trim();
     const heading = name ? t("dash.greetingWithName", { greeting, name }) : greeting;
     content.innerHTML = `
-      <header class="workspace-banner"><h1>${esc(heading)}</h1>
-        ${current ? `<p>${W.L({ ar: "مشروعك الحالي", en: "Current project" })} · ${esc(current.name)}</p>
-          <a class="btn" href="${resume(current)}">${resumeLabel}</a>` : `<p>${esc(emptyProjects)}</p>`}
-      </header>
+      <header class="workspace-banner"><h1>${esc(heading)}</h1></header>
 
       <section class="dashboard-journeys" aria-label="${esc(t("dash.journeys"))}">
         <a class="card dashboard-journey" href="submit-idea.html">
@@ -136,7 +131,7 @@ W.boot(async function () {
     failure = "";
     render();
     try {
-      ideas = [...await DB.listIdeas()].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      ideas = await DB.listIdeas();
     } catch (error) {
       const needsSetup = ["PGRST200", "PGRST205", "42P01", "42703"].includes(error.code);
       failure = t(needsSetup ? "project.setupPending" : "project.loadError");

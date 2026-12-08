@@ -380,7 +380,8 @@
     // "Backed by an official source" only when one is official: no sources is general guidance, and MODEL_/SITE_ cards are Abkhas's own data
     const ours = s => /^(MODEL_|SITE_|ABKHAS_)/.test(s.id || "");
     const label = m.status !== "answered" ? m.status : !(m.sources || []).length ? "general" : m.sources.every(ours) ? "abkhas" : "answered";
-    const chip = m.status && m.status !== "greeting" ? `<span class="status-chip ${kind}">${t("chat.status." + label)}</span>` : "";
+    // answers from Abkhas's own data carry no chip: their sources are listed under the answer
+    const chip = m.status && m.status !== "greeting" && label !== "abkhas" ? `<span class="status-chip ${kind}">${t("chat.status." + label)}</span>` : "";
     const src = (m.sources || []).filter(s => s.url || s.title);
     return `<div class="msg msg-bot ${kind === "warn" ? "insufficient" : ""}">${chip}<div style="white-space:pre-line">${m.html || esc(m.text)}</div>
       ${src.length ? `<div class="sources"><b>${t("chat.sources")}</b>${src.map((s, i) => s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">[${i + 1}] ${esc(s.title)}</a>` : `<span>[${i + 1}] ${esc(s.title)}</span>`).join("")}</div>` : ""}</div>`;

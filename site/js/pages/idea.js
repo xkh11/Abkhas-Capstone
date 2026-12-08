@@ -21,13 +21,15 @@ W.boot(async function () {
   ];
   const detailKeys = ["capital", "hours", "city", "tech", "biz", "timeline", "stage", "risk"];
   const id = qs("id");
-  let project = { id: "idea-" + crypto.randomUUID(), date: new Date().toISOString(), status: "draft" };
+  let project = { id: crypto.randomUUID(), date: new Date().toISOString(), status: "in_progress" };
+  // opened from a market opportunity ("ساهم في المجال"): the category is already chosen, so Hur skips that question
+  if (!id && catByCode(qs("cat"))) project.category = qs("cat");
   let busy = false;
   let message = "";
 
   if (id) {
     try {
-      project = (await DB.listIdeas()).find(idea => idea.id === id);
+      project = await DB.getIdea(id);
     } catch {
       content.textContent = t("project.loadError");
       return;
@@ -105,7 +107,10 @@ W.boot(async function () {
           `<div><h3>${t("reco." + key)}</h3><p class="small">${esc(text)}</p></div>`).join("")}
           <div><h3>${t("reco.next")}</h3><ol class="small">${reco.next.map(step => `<li>${esc(step)}</li>`).join("")}</ol></div>
         </div>
-        <a class="btn btn-outline" href="${link}">عرض الأدلة والمصادر</a>
+        <div class="row">
+          <a class="btn btn-primary" href="funding.html?idea=${encodeURIComponent(project.id)}">${icon("link", 16)} ${t("fund.title")}</a>
+          <a class="btn btn-outline" href="${link}">عرض الأدلة والمصادر</a>
+        </div>
       </article>`;
   }
 
@@ -114,8 +119,7 @@ W.boot(async function () {
     const category = catByCode(project.category);
     const hurHead = `<div class="hur-head"><img src="assets/characters/hurr-avatar.png" alt=""><div class="who"><b>حُرّ</b><span>${question ? "مساعد المشروع" : "يدعمك في التحليل"}</span></div></div>`;
     const status = `<p class="idea-save-status muted" role="status">${esc(question || !project.analysis ? (message || (project.intake ? "تم حفظ تقدّمك" : "")) : message)}</p>`;
-    const head = `<header class="page-head"><div><h1>${esc(project.name || "فكرة جديدة")}</h1></div>
-      <a href="projects.html" class="btn btn-outline">مشاريعي</a></header>`;
+    const head = `<header class="page-head"><div><h1>${esc(project.name || "فكرة جديدة")}</h1></div></header>`;
 
     if (question) {
       // Interview: Hur asks one question at a time; each answer appears in the project details beside it
@@ -219,10 +223,19 @@ W.boot(async function () {
         value = match?.[0] || classification?.data?.category;
         if (!catByCode(value)) throw new Error("category");
       }
+      // capital and weekly hours are saved as numbers: accept Arabic digits, separators and units
+      if (["capital", "hours"].includes(question.key) && !selected && input) {
+        const digits = input.replace(/[٠-٩]/g, digit => "٠١٢٣٤٥٦٧٨٩".indexOf(digit)).replace(/[,،٬\s]|ريال|ر\.س|ساعات|ساعة|بالأسبوع/g, "");
+        const amount = Number(digits);
+        if (!digits || !Number.isFinite(amount) || amount < 0 || (question.key === "hours" && amount > 168)) throw new Error(question.key);
+        value = String(amount);
+      }
       const next = {
         ...project,
         intake: { index: index + 1, answers: { ...answers, [question.key]: label } }
       };
+      // skip questions already answered, such as a category chosen on the market page
+      while (questions[next.intake.index] && next.intake.answers[questions[next.intake.index].key]) next.intake.index++;
       if (detailKeys.includes(question.key)) {
         const detail = ["tech", "biz"].includes(question.key) ? value.split(/[،,]/).map(item => item.trim()).filter(Boolean) : value;
         next.details = { ...project.details, [question.key]: detail };
@@ -234,7 +247,11 @@ W.boot(async function () {
       message = "";
       saved = true;
     } catch (error) {
-      message = error.message === "category" ? "ما قدرت أحدّد المجال من الإجابة. اختر أقرب مجال من القائمة." : saveError(error, t("project.saveError"));
+      message = {
+        category: "ما قدرت أحدّد المجال من الإجابة. اختر أقرب مجال من القائمة.",
+        capital: "اكتب المبلغ بالأرقام، مثل 50000.",
+        hours: "اكتب عدد الساعات بالأرقام، من 0 إلى 168."
+      }[error.message] || saveError(error, t("project.saveError"));
     } finally {
       busy = false;
       render();

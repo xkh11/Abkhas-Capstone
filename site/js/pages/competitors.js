@@ -1,5 +1,5 @@
 W.boot(function () {
-  const { t, icon, esc, fmt, cats, catByCode, catName, monthName, currentCat, badge, priceLabel, arabicLabel, suggestedPrice, hbars } = W;
+  const { t, icon, esc, fmt, cats, catByCode, catName, monthName, currentCat, priceLabel, arabicLabel, suggestedPrice, hbars } = W;
   const content = document.getElementById("content");
   let code = currentCat();
 
@@ -30,34 +30,33 @@ W.boot(function () {
           <select class="select" id="cat">${cats.map(x => `<option value="${x.code}" ${x.code === code ? "selected" : ""}>${x.code} — ${esc(catName(x))}</option>`).join("")}</select></div></div>
 
       <section class="card" style="margin-bottom:18px">
-        <div class="card-head"><h3>${t("comp.foreign")}</h3>${badge("verified")}</div>
+        <div class="card-head"><h3>${t("comp.foreign")}</h3></div>
         ${table(c.competitors, t("comp.foreignLbl"))}
-        <p class="small muted" style="margin:10px 0 0">${t("comp.note")} ${t("comp.noComplaints")}</p>
       </section>
       <section class="card" style="margin-bottom:18px">
-        <div class="card-head"><h3>${t("comp.saudi")}</h3>${badge("verified")}</div>
+        <div class="card-head"><h3>${t("comp.saudi")}</h3></div>
         ${table(c.saudi_products, t("comp.saudiLbl"))}
       </section>
 
       <div class="grid grid-2" style="margin-bottom:18px">
         <section class="card">
-          <div class="card-head"><div><h3>${t("comp.features")}</h3><p class="small muted" style="margin:0">${t("comp.featuresNote", { n: saudiN })}</p></div>${badge("verified")}</div>
+          <div class="card-head"><div><h3>${t("comp.features")}</h3><p class="small muted" style="margin:0">${t("comp.featuresNote", { n: saudiN })}</p></div></div>
           <div class="legend" style="margin-bottom:12px"><span><i style="background:#1B3B5A"></i>${t("foreign")}</span><span><i style="background:#35A995"></i>${t("saudiWord")}</span></div>
           ${featRows || `<p class="muted">${t("common.none")}</p>`}
         </section>
         <section class="card">
-          <div class="card-head"><div><h3>${t("comp.pain")}</h3><p class="small muted" style="margin:0">${t("comp.painNote")}</p></div>${badge("verified")}</div>
+          <div class="card-head"><div><h3>${t("comp.pain")}</h3><p class="small muted" style="margin:0">${t("comp.painNote")}</p></div></div>
           ${themeRows.length ? hbars(themeRows) : `<div class="empty"><p>${t("common.none")}</p></div>`}
         </section>
       </div>
 
       <div class="grid grid-2" style="margin-bottom:18px">
         <section class="card">
-          <div class="card-head"><div><h3>${t("comp.m01Pain")}</h3><p class="small muted" style="margin:0">${t("comp.m01PainNote", { n: fmt(ts.m01.n_reviews) })}</p></div>${badge("model", t("badge.team"))}</div>
+          <div class="card-head"><div><h3>${t("comp.m01Pain")}</h3><p class="small muted" style="margin:0">${t("comp.m01PainNote", { n: fmt(ts.m01.n_reviews) })}</p></div></div>
           ${ts.top_complaints.length ? hbars(ts.top_complaints.map(x => ({ label: ar ? x.ar : x.en, value: x.n, text: fmt(x.n) }))) : `<div class="empty"><p>${t("common.none")}</p></div>`}
         </section>
         <section class="card">
-          <div class="card-head"><div><h3>${t("comp.m01Match")}</h3><p class="small muted" style="margin:0">${t("comp.m01MatchNote")}</p></div>${badge("model", t("badge.team"))}</div>
+          <div class="card-head"><div><h3>${t("comp.m01Match")}</h3><p class="small muted" style="margin:0">${t("comp.m01MatchNote")}</p></div></div>
           <ul class="evidence">${ts.closest_pairs.map(x => `<li>${esc(x.foreign)} ← ${esc(x.saudi)} <span class="ltr small muted">(${x.sim.toFixed(2)})</span></li>`).join("")}</ul>
           <p class="small" style="margin:10px 0 4px"><b>${t("comp.m01Uncovered", { p: `<span class="ltr">${Math.round(ts.m01.uncovered * 100)}%</span>` })}</b></p>
           <p class="small muted" style="margin:0">${ts.uncovered_products.length ? esc(ts.uncovered_products.join("، ")) : t("common.none")}</p>
@@ -65,11 +64,11 @@ W.boot(function () {
       </div>
 
       <section class="card">
-        <div class="card-head"><div><h3>${t("comp.opt")}</h3><p class="small muted" style="margin:0">${t("comp.optNote")}</p></div>${badge("estimate", t("badge.ai"))}</div>
+        <div class="card-head"><div><h3>${t("comp.opt")}</h3><p class="small muted" style="margin:0">${t("comp.optNote")}</p></div></div>
         <div class="grid grid-3">
-          <div class="stat"><div class="stat-label">${t("comp.price")} ${badge("estimate")}</div>
+          <div class="stat"><div class="stat-label">${t("comp.price")}</div>
             ${price ? `<div class="stat-value" style="font-size:1.4rem">${t("comp.priceVal", { v: fmt(price.value) })}</div><div class="stat-sub">${t("comp.priceHow", { m: fmt(price.median), n: price.n })}</div>` : `<p class="small muted" style="margin:6px 0 0">${t("comp.priceNone")}</p>`}</div>
-          <div class="stat"><div class="stat-label">${t("comp.timing")} ${c.demand ? badge("model") : ""}</div>
+          <div class="stat"><div class="stat-label">${t("comp.timing")} </div>
             ${c.demand ? `<div class="stat-value" style="font-size:1.4rem">${monthName(c.demand.best)}</div><div class="stat-sub">${monthName(c.demand.second)}</div>` : ""}</div>
           <div class="stat"><div class="stat-label">${t("comp.segments")}</div><p class="small" style="margin:6px 0 0">${t("comp.segText")}</p></div>
         </div>
