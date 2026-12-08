@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>ABKHAS Design System</title>
+<link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/abkhas.css"><link rel="stylesheet" href="css/ds.css"><script src="js/i18n.js"></script><script src="js/ui.js"></script><script src="js/insights.js"></script><script src="js/ds.js"></script>
+<style>
+body{display:block} .sheet{max-width:1400px;margin:0 auto;padding:40px 48px 60px}
+.sec{margin-top:34px}.sec>h2{font-size:1.7rem;margin-bottom:14px;display:flex;align-items:baseline;gap:12px}.sec>h2 small{font-family:var(--font-body);font-size:.85rem;color:var(--text-3)}
+.sw{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}.sw div{border-radius:14px;height:92px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-size:.75rem;border:1px solid var(--line)}
+.sw b{font-size:.85rem}.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.type .d{font-family:var(--font-display);line-height:1.2}.mast{border-radius:20px;overflow:hidden}
+</style></head><body>
+<header class="topbar"><div class="topbar-inner"><a class="logo"><img class="logo-light" src="assets/brand/logo-abkhas.svg"><img class="logo-dark" src="assets/brand/logo-abkhas-light.svg"></a>
+<nav class="nav"><a>ابدأ رحلتك</a><a class="active">الفرص</a><a>مشاريعي</a><a>شاهين</a><a>المنهجية</a></nav><div class="tools"><span class="health-dot ok"></span><button class="icon-btn">EN</button></div></div></header>
+<nav class="ctxbar"><div class="in"><span class="jn">أبحث عن فرصة</span><ol><li class="done"><span class="n">١</span>ملفك</li><li class="cur"><span class="n">٢</span>الفرص المقترحة</li><li><span class="n">٣</span>تحليل الفرصة</li><li><span class="n">٤</span>مشروعك مع حُرّ</li></ol></div></nav>
+<div class="sheet">
+ <div class="eyebrow">ABKHAS DESIGN SYSTEM</div>
+ <h1 style="font-size:3rem;margin:6px 0 4px">نظام تصميم أبخص الموحّد</h1>
+ <p class="muted">مستخرج من الواجهة الرئيسية المعتمدة: نفس الشعار والخط والألوان والروح، بصيغة تشغيلية للصفحات التحليلية. شريط علوي داكن يكمل الواجهة، وشريط سياق يوضح وين المستخدم في رحلته.</p>
+
+ <div class="sec"><h2>الألوان <small>Brand palette</small></h2><div class="sw">
+  <div style="background:#14100C;color:#F7F1E3"><b>حبر الليل</b>#14100C</div><div style="background:#F3EBDB"><b>ورق</b>#F3EBDB</div><div style="background:#FFFDF8"><b>سطح</b>#FFFDF8</div>
+  <div style="background:#00652D;color:#fff"><b>أخضر أبخص</b>#00652D</div><div style="background:#C9963B;color:#fff"><b>ذهبي</b>#C9963B</div><div style="background:#F0CD82"><b>ذهبي فاتح</b>#F0CD82</div>
+  <div style="background:#70213E;color:#fff"><b>عنابي · حُرّ</b>#70213E</div><div style="background:#A9CFE4"><b>سماوي · شاهين</b>#A9CFE4</div></div></div>
+
+ <div class="sec type"><h2>الخطوط <small>Typography</small></h2><div class="cols">
+  <div class="card"><div class="eyebrow">Display · Naskh</div><div class="d" style="font-size:3rem">أهل الديار أبخص</div><p class="small muted">العناوين والأرقام الكبيرة — نفس خط الواجهة الرئيسية</p></div>
+  <div class="card"><div class="eyebrow">Body · Sans</div><p style="font-size:1.05rem;margin:8px 0">نص واضح للقراءة الطويلة والتحليلات: ٢١٪ من التقييمات العربية سلبية وتعبّر عن احتياج محلي.</p><p class="small muted">النصوص، الجداول، النماذج</p></div>
+  <div class="card"><h1 style="margin:0">عنوان صفحة</h1><h2 style="margin:4px 0">عنوان قسم</h2><h3 style="margin:4px 0">عنوان فرعي</h3><p class="small muted" style="margin:0">مقياس متدرج واحد لكل الصفحات</p></div></div></div>
+
+ <div class="sec"><h2>الأزرار والحقول <small>Buttons · Inputs · Chips</small></h2><div class="cols">
+  <div class="card"><div class="row"><button class="btn">إجراء رئيسي</button><button class="btn ghost">ثانوي</button><button class="btn burgundy">مع حُرّ</button><button class="btn small">صغير</button></div></div>
+  <div class="card"><label class="field">رأس المال المتاح (ريال)</label><input type="number" value="100000"><label class="field" style="margin-top:10px">فكرتك</label><input type="text" placeholder="اكتب فكرتك بكلماتك…"></div>
+  <div class="card"><div class="chips"><button class="chip" aria-pressed="true">أمن سيبراني</button><button class="chip" aria-pressed="true">تحليل بيانات</button><button class="chip">تصميم</button><button class="chip interest" aria-pressed="true">الموارد البشرية</button><button class="chip">قانون</button></div>
+   <div class="pill-tabs" style="margin-top:14px"><button class="active">مرشّحة لك</button><button>كل الفئات</button></div></div></div></div>
+
+ <div class="sec"><h2>البطاقات والمؤشرات <small>Cards · Scores · Charts</small></h2><div class="cols">
+  <div class="card"><div class="score-pair small"><div class="sp green"><div class="label">جاذبية فرصة التوطين</div><div class="value">71<small>/100</small></div><p>ترتيب نسبي بين ١٦ مجالًا.</p></div><div class="sp burgundy"><div class="label">مدى مناسبتها لك</div><div class="value">82<small>/100</small></div><p>من مهاراتك ووقتك ومالك.</p></div></div></div>
+  <div class="card"><div class="facts" style="margin:0"><div class="fact green"><b>5</b><p>ميزات توثّقها منتجات أجنبية ولا يوثّقها منتج سعودي.</p><span>العينة: ٤٢ أجنبيًا و٣ سعودية</span></div></div></div>
+  <div class="card"><div class="hbars"><div class="hb"><span class="lbl">الدخول والتحقق</span><span class="track"><span class="fill burgundy" style="width:100%"></span></span><b>185</b></div><div class="hb"><span class="lbl">أعطال وبطء</span><span class="track"><span class="fill burgundy" style="width:34%"></span></span><b>63</b></div><div class="hb"><span class="lbl">سهولة الاستخدام</span><span class="track"><span class="fill burgundy" style="width:10%"></span></span><b>18</b></div></div></div></div></div>
+
+ <div class="sec"><h2>التقدّم والحالات <small>Progress · Loading · Empty · Error</small></h2><div class="cols" style="grid-template-columns:1.6fr 1fr 1fr">
+  <div class="card"><div class="stepper" style="counter-reset:st;margin:0"><span class="step done">فكرتك</span><span class="step done">المجال</span><span class="step active">ملفك</span><span class="step">التحليل</span></div></div>
+  <div class="card"><div class="state loading"><span class="spinner"></span><p>نحسب لك الفرص…</p></div><div class="state empty" style="margin-top:10px;padding:16px"><span class="ic">∅</span><p>لا توجد مشاريع بعد</p></div></div>
+  <div class="card"><div class="state warn"><span class="ic">!</span><div><p><b>الأدلة محدودة</b></p><p class="small">توقع الاهتمام مبني على بيانات قليلة.</p></div></div><div class="state error" style="margin-top:10px"><span class="ic">×</span><div><p><b>تعذّر الاتصال بالخادم</b></p></div></div></div></div></div>
+
+ <div class="sec"><h2>الصفحات التحريرية <small>Page head · Chapter · Figures · Next step</small></h2>
+  <div id="demo"></div></div>
+ <div class="sec"><h2>الشخصيات <small>Shaheen · Hurr</small></h2><div class="duo">
+  <div class="agent-card"><figure><img class="falcon-art" src="assets/characters/shaheen-art.jpg"></figure><div class="ac-txt"><div class="eyebrow">مساعد أبخص</div><h1>شاهين</h1><p class="tl">يوصلك للمعرفة.</p></div></div>
+  <div class="agent-card"><figure><img class="falcon-art" src="assets/characters/hurr-art.jpg"></figure><div class="ac-txt"><div class="eyebrow" style="color:var(--c-gold-light)">مستشار أبخص</div><h1>حُرّ</h1><p class="tl" style="color:var(--c-gold-light)">يرى أبعد، ويخطط معك.</p></div></div></div></div>
+</div>
+
+<script>document.getElementById('demo').innerHTML = pageHead({eyebrow:'عنوان صفحة',title:'فرص التوطين',lead:'رأس الصفحة الموحد: سطر سياق ذهبي، عنوان بخط النسخ، وسطر يشرح ليش هذه الخطوة مهمة.'})
+ + chapter(3,'وش ينقص الحلول السعودية؟', glance([{value:'5',text:'ميزات موثّقة أجنبيًا وغير موثّقة سعوديًا',cls:'green'},{value:'0.7%',text:'تقييمات سلبية تعبّر عن احتياج محلي',cls:'burgundy'},{value:'+1.3%',text:'تغير متوقع في اهتمام البحث',cls:'gold'}]), {intro:'فصل تحريري مرقّم بدل البطاقات المتكررة. (أرقام توضيحية لعرض المكوّن فقط)'})
+ + nextBand({tone:'hurr',art:'assets/characters/hurr-art.jpg',eyebrow:'الخطوة التالية',title:'ناقش الفرصة مع حُرّ',text:'كل صفحة نتائج تنتهي بإجراء واحد واضح.',actions:'<button class="btn">ناقش الفرصة مع حُرّ</button>'});</script></body></html>
