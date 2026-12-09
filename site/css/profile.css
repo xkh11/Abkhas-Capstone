@@ -1,0 +1,119 @@
+/* Profile page: personal details, founder profile, account deletion */
+.profile-card {
+  max-inline-size: 860px;
+  margin-block-end: 18px;
+}
+
+.profile-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  align-items: start;
+}
+
+.profile-gender {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+
+.profile-radios {
+  display: flex;
+  gap: 24px;
+  min-block-size: 48px;
+  align-items: center;
+}
+
+.profile-group {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px 16px;
+  margin: 0;
+}
+
+.profile-group legend {
+  font-weight: 700;
+  padding-inline: 6px;
+}
+
+.profile-group p {
+  margin: 0 0 10px;
+}
+
+.profile-suggestions {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.profile-suggestions li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.profile-suggestions li > div {
+  display: grid;
+  gap: 2px;
+}
+
+#founder-suggestions h3 {
+  margin: 18px 0 0;
+  font-size: 1.05rem;
+}
+
+/* Delete account: neutral until hovered or focused, then red */
+.btn-delete {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--ink, inherit);
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+
+.btn-delete:hover,
+.btn-delete:focus-visible {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+
+.btn-delete:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.profile-dialog {
+  max-inline-size: min(92vw, 440px);
+  border: 0;
+  border-radius: 18px;
+  padding: 24px;
+  background: var(--paper);
+  color: inherit;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .25);
+}
+
+.profile-dialog::backdrop {
+  background: rgba(20, 16, 12, .55);
+}
+
+.profile-dialog h2 {
+  margin-block-start: 0;
+}
+
+@media (max-width: 720px) {
+  .profile-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .profile-suggestions li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

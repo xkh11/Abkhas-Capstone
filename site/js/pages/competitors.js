@@ -1,5 +1,5 @@
 W.boot(function () {
-  const { t, icon, esc, fmt, cats, catByCode, catName, monthName, currentCat, priceLabel, arabicLabel, suggestedPrice, hbars } = W;
+  const { t, esc, fmt, cats, catByCode, catName, currentCat, priceLabel, arabicLabel, hbars } = W;
   const content = document.getElementById("content");
   let code = currentCat();
 
@@ -12,7 +12,6 @@ W.boot(function () {
 
   function render() {
     const c = catByCode(code);
-    const price = suggestedPrice(c);
     const ts = W.D.team.scores[code], ar = W.lang() === "ar";
     const themes = {};
     c.competitors.forEach(p => p.complaints.forEach(x => { const k = W.lang() === "ar" ? x.ar : x.en; themes[k] = (themes[k] || 0) + 1; }));
@@ -21,8 +20,6 @@ W.boot(function () {
     const featRows = c.feature_gap.map(f => `<div class="hbar pair"><span>${esc(W.lang() === "ar" ? f.ar : f.en)}</span>
       <div class="track"><span style="width:${f.foreign}%;background:#1B3B5A"></span><span style="width:${Math.max(1, f.saudi)}%;background:#35A995"></span></div>
       <b class="small ltr">${f.foreign}% / ${f.saudi}%</b></div>`).join("");
-    const topFeats = c.feature_gap.slice(0, 3).map(f => W.lang() === "ar" ? f.ar : f.en);
-    const topThemes = themeRows.slice(0, 2).map(r => r.label);
 
     content.innerHTML = `
       <div class="page-head"><div><h1 style="font-size:1.6rem">${t("comp.title")}</h1><p>${t("comp.sub")}</p></div>
@@ -61,23 +58,7 @@ W.boot(function () {
           <p class="small" style="margin:10px 0 4px"><b>${t("comp.m01Uncovered", { p: `<span class="ltr">${Math.round(ts.m01.uncovered * 100)}%</span>` })}</b></p>
           <p class="small muted" style="margin:0">${ts.uncovered_products.length ? esc(ts.uncovered_products.join("، ")) : t("common.none")}</p>
         </section>
-      </div>
-
-      <section class="card">
-        <div class="card-head"><div><h3>${t("comp.opt")}</h3><p class="small muted" style="margin:0">${t("comp.optNote")}</p></div></div>
-        <div class="grid grid-3">
-          <div class="stat"><div class="stat-label">${t("comp.price")}</div>
-            ${price ? `<div class="stat-value" style="font-size:1.4rem">${t("comp.priceVal", { v: fmt(price.value) })}</div><div class="stat-sub">${t("comp.priceHow", { m: fmt(price.median), n: price.n })}</div>` : `<p class="small muted" style="margin:6px 0 0">${t("comp.priceNone")}</p>`}</div>
-          <div class="stat"><div class="stat-label">${t("comp.timing")} </div>
-            ${c.demand ? `<div class="stat-value" style="font-size:1.4rem">${monthName(c.demand.best)}</div><div class="stat-sub">${monthName(c.demand.second)}</div>` : ""}</div>
-          <div class="stat"><div class="stat-label">${t("comp.segments")}</div><p class="small" style="margin:6px 0 0">${t("comp.segText")}</p></div>
-        </div>
-        <div class="grid grid-2" style="margin-top:18px">
-          <div><h4 style="font-size:.95rem;color:var(--emerald-dark)">${t("comp.improve")}</h4><ul class="evidence">${topFeats.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
-          <div><h4 style="font-size:.95rem;color:var(--emerald-dark)">${t("comp.diff")}</h4><ul class="evidence">${topThemes.map(x => `<li>${esc(x)}</li>`).join("")}<li>${t("reco.adv")}: ${W.lang() === "ar" ? "دعم عربي كامل واستضافة داخل المملكة" : "full Arabic support and in-Kingdom hosting"}</li></ul></div>
-        </div>
-        <div class="row" style="margin-top:16px"><a class="btn btn-primary" href="requirements.html?cat=${code}">${t("side.requirements")} ${icon("arrow", 16).replace("<svg", '<svg class="flip"')}</a></div>
-      </section>`;
+      </div>`;
     document.getElementById("cat").addEventListener("change", ev => {
       code = ev.target.value; Store.set("cat", code); history.replaceState(null, "", "competitors.html?cat=" + code); render();
     });

@@ -5,24 +5,6 @@
   gap: 1.25rem;
 }
 
-.idea-interview-chat .hur-head {
-  flex: 0 0 5.5rem;
-}
-
-.idea-interview-chat .hur-head img {
-  width: 6rem;
-  height: 6rem;
-  bottom: -.5rem;
-}
-
-.idea-interview-chat .hur-head .who {
-  top: 1rem;
-}
-
-.idea-interview-chat .hur-head b {
-  font-size: 1.4rem;
-}
-
 .idea-interview-chat .chat-log {
   min-block-size: 9rem;
   max-block-size: 22rem;
@@ -137,6 +119,30 @@
   margin: 0;
 }
 
+.idea-improve-button {
+  display: flex;
+  margin-inline-start: auto;
+  margin-block-start: 1rem;
+}
+
+.idea-improve-note {
+  display: block;
+  margin-block-start: .2rem;
+}
+
+.idea-improve h2 {
+  font-size: 1.15rem;
+}
+
+.idea-improve-list {
+  margin: 0;
+  padding-inline-start: 1.1rem;
+}
+
+.idea-improve-list li + li {
+  margin-block-start: .25rem;
+}
+
 @media (max-width: 1180px) {
   .idea-complete {
     grid-template-columns: minmax(0, 1.4fr) minmax(18rem, 1fr);
@@ -169,4 +175,105 @@
   .idea-interview-chat {
     grid-row: 1;
   }
+}
+
+/* Improvement box: three figures side by side, then the two lists side by side (compact, not stacked) */
+/* Full width under the three columns, so it reads across the page instead of down a narrow column */
+.idea-improve {
+  container-type: inline-size;
+  margin-block-start: 20px;
+}
+
+.idea-improve .card-head {
+  margin-block-end: 14px;
+}
+
+.idea-improve-stats,
+.idea-improve-lists {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.idea-improve-stats .stat {
+  padding: 14px 16px;
+  min-inline-size: 0;
+}
+
+.idea-improve-stats .stat-sub {
+  font-size: .78rem;
+}
+
+.idea-improve-lists {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-block-start: 16px;
+  padding-block-start: 14px;
+  border-block-start: 1px solid var(--cloud);
+}
+
+.idea-improve-lists h4 {
+  margin: 0 0 6px;
+}
+
+.idea-improve-lists .evidence li {
+  padding-block: 3px;
+}
+
+@container (max-width: 520px) {
+  .idea-improve-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .idea-improve-stats .stat:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (max-width: 360px) {
+  .idea-improve-stats,
+  .idea-improve-lists {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* «المتطلبات الحكومية» sits in the bottom-left corner of the approved improvement */
+.idea-improve-foot {
+  justify-content: flex-end;
+  margin-block-start: 28px !important; /* overrides the inline 16px */
+}
+
+/* Category proposed by the model: approve it, or pick another from the list under it */
+.idea-proposal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px 0;
+}
+
+/* Skills: several choices can be ticked, then «التالي» or «إرسال» sends them together */
+.idea-multi-hint {
+  margin: 0;
+  padding: 10px 14px 0;
+}
+
+.idea-multi button[aria-pressed="true"] {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #fff;
+}
+
+.idea-multi button[aria-pressed="true"]::before {
+  content: "✓ ";
+}
+
+.idea-multi-next {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 14px 10px;
+}
+
+.idea-improve-stats .field,
+.idea-improve-lists .field {
+  margin: 0;
 }

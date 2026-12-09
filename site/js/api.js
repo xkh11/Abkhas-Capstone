@@ -120,7 +120,34 @@ window.CONFIG = Object.assign({
       await sb.auth.signOut({ scope: "local" });
       return true;
     },
-    async logout() { if (sb) await sb.auth.signOut(); store.remove("user"); }
+    async logout() { if (sb) await sb.auth.signOut(); store.remove("user"); },
+    async updateGender(gender) {
+      const user = store.get("user", null);
+      if (!user || !["male", "female"].includes(gender)) return false;
+      if (sb) {
+        const { error } = await sb.auth.updateUser({ data: { gender } });
+        if (error) throw error;
+      }
+      store.set("user", { ...user, gender });
+      return true;
+    },
+    /* Deletes the account with its projects, progress and founder profile (supabase/004_founder_profile_and_account.sql) */
+    async deleteAccount() {
+      const user = store.get("user", null);
+      if (!user) return false;
+      if (sb) {
+        const { error } = await sb.rpc("delete_my_account");
+        if (error) throw error;
+        await sb.auth.signOut({ scope: "local" }).catch(() => {});
+      }
+      // this browser's copies too: the account's projects, chats and profile; display preferences stay
+      try {
+        Object.keys(localStorage)
+          .filter(key => key.startsWith("abkhas_") && !["abkhas_fontSize", "abkhas_widerSpacing"].includes(key))
+          .forEach(key => localStorage.removeItem(key));
+      } catch (e) { /* storage unavailable */ }
+      return true;
+    }
   };
 
   /* ---------- Database (profiles, ideas, saved, progress) ---------- */
@@ -165,7 +192,7 @@ window.CONFIG = Object.assign({
   /* public.projects has one column per project field (supabase/003_projects_table.sql);
      the pages keep using the same project object, converted here in both directions. */
   const PROJECT_COLUMNS = "id,name,description,problem,category,customers,features,capital,weekly_hours,city," +
-    "tech_skills,business_skills,timeline,stage,risk,status,interview,analysis,score,score_source,created_at,updated_at";
+    "tech_skills,business_skills,timeline,stage,risk,status,interview,analysis,improvement,score,score_source,created_at,updated_at";
   const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   const number = value => (value === null || value === undefined || value === "" || !Number.isFinite(Number(value)) ? null : Number(value));
   const list = value => (Array.isArray(value) ? value : value ? [value] : []);
@@ -180,6 +207,7 @@ window.CONFIG = Object.assign({
       tech_skills: list(d.tech), business_skills: list(d.biz),
       timeline: d.timeline ?? null, stage: d.stage ?? null, risk: d.risk ?? null,
       status: idea.status || "in_progress", interview: idea.intake ?? null, analysis: idea.analysis ?? null,
+      improvement: idea.improvement ?? null,
       score: number(idea.score), score_source: idea.scoreSource ?? null
     };
   }
@@ -197,16 +225,32 @@ window.CONFIG = Object.assign({
     };
     if (row.interview) idea.intake = row.interview;
     if (row.analysis) idea.analysis = row.analysis;
+    if (row.improvement) idea.improvement = row.improvement;
     if (row.score !== null) idea.score = Number(row.score);
     if (row.score_source) idea.scoreSource = row.score_source;
     return idea;
   }
 
   const DB = {
-    async getProfile() { return store.get("profile", null); },
+    /* founder profile: { skills, experience, interests, capital, hours } — public.founder_profiles */
+    async getProfile() {
+      const userId = await projectOwner();
+      if (!sb) return store.get("profile:" + userId, null);
+      const { data, error } = await sb.from("founder_profiles")
+        .select("skills,experience,interests,capital,weekly_hours,updated_at")
+        .eq("user_id", userId).abortSignal(AbortSignal.timeout(4500)).maybeSingle();
+      if (error) throw error;
+      return data && { skills: data.skills, experience: data.experience, interests: data.interests,
+        capital: data.capital === null ? null : Number(data.capital), hours: data.weekly_hours, updated: data.updated_at };
+    },
     async saveProfile(profile) {
-      store.set("profile", profile);
-      if (sb) await sb.from("founders").upsert({ ...profile, user_id: AuthService.current()?.id });
+      const userId = await projectOwner();
+      if (!sb) { store.set("profile:" + userId, profile); return profile; }
+      const { error } = await sb.from("founder_profiles").upsert({
+        user_id: userId, skills: profile.skills, experience: profile.experience, interests: profile.interests,
+        capital: profile.capital, weekly_hours: profile.hours
+      }, { onConflict: "user_id" }).abortSignal(AbortSignal.timeout(8000));
+      if (error) throw error;
       return profile;
     },
     async listIdeas() {
@@ -269,6 +313,51 @@ window.CONFIG = Object.assign({
       const key = "ideas:" + userId;
       store.set(key, store.get(key, []).filter(idea => idea.id !== id));
       store.remove("project_progress:" + JSON.stringify([userId, id]));
+    },
+    /* calendar events and reminders — public.calendar_events (supabase/006_calendar_events.sql)
+       event: { id, title, notes, start (ISO), remind, kind: "event"|"requirement", projectId, requirement } */
+    async listEvents({ from, to, projectId } = {}) {
+      const userId = await projectOwner();
+      if (!sb) {
+        return store.get("events:" + userId, [])
+          .filter(e => (!from || e.start >= from) && (!to || e.start < to) && (!projectId || e.projectId === projectId))
+          .sort((a, b) => a.start.localeCompare(b.start));
+      }
+      let query = sb.from("calendar_events").select("id,title,notes,starts_at,remind,kind,category,category_label,project_id,requirement")
+        .eq("user_id", userId).order("starts_at");
+      if (from) query = query.gte("starts_at", from);
+      if (to) query = query.lt("starts_at", to);
+      if (projectId) query = query.eq("project_id", projectId);
+      const { data, error } = await query.abortSignal(AbortSignal.timeout(4500));
+      if (error) throw error;
+      return data.map(row => ({ id: row.id, title: row.title, notes: row.notes, start: row.starts_at, remind: row.remind,
+        kind: row.kind, category: row.category, categoryLabel: row.category_label, projectId: row.project_id, requirement: row.requirement }));
+    },
+    async saveEvent(event) {
+      const userId = await projectOwner();
+      const saved = { ...event, id: event.id || crypto.randomUUID(), kind: event.kind || "event", remind: Boolean(event.remind) };
+      if (!sb) {
+        const key = "events:" + userId;
+        store.set(key, [...store.get(key, []).filter(e => e.id !== saved.id), saved]);
+        return saved;
+      }
+      const { error } = await sb.from("calendar_events").upsert({
+        id: saved.id, user_id: userId, title: saved.title, notes: saved.notes || null, starts_at: saved.start,
+        remind: saved.remind, kind: saved.kind, category: saved.category || "other",
+        category_label: saved.category === "other" ? saved.categoryLabel || null : null, project_id: saved.projectId || null, requirement: saved.requirement ?? null
+      }, { onConflict: "id" }).abortSignal(AbortSignal.timeout(8000));
+      if (error) throw error;
+      return saved;
+    },
+    async deleteEvent(id) {
+      const userId = await projectOwner();
+      if (!sb) {
+        const key = "events:" + userId;
+        store.set(key, store.get(key, []).filter(e => e.id !== id));
+        return;
+      }
+      const { error } = await sb.from("calendar_events").delete().eq("user_id", userId).eq("id", id);
+      if (error) throw error;
     },
     async listSaved() { return store.get("saved", []); },
     async toggleSaved(code) {
@@ -344,7 +433,9 @@ window.CONFIG = Object.assign({
     /* GET /api/health -> { ok, rag_loaded } */
     health: () => call("/api/health", null, { timeout: 5000 }),
     /* GET /api/categories -> final model scores per category */
-    categoryScores: () => call("/api/categories", null, { timeout: 5000 })
+    categoryScores: () => call("/api/categories", null, { timeout: 5000 }),
+    /* POST /api/recommend {skills, hours_per_week, capital_sar, experience, interests} -> categories ranked for the founder */
+    recommend: founder => call("/api/recommend", founder, { timeout: 15000 })
   };
 
   window.Store = store;

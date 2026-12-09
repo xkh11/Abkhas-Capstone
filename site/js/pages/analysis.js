@@ -3,7 +3,6 @@ W.boot(async function () {
   const content = document.getElementById("content");
   const project = W.qs("idea") ? await DB.getIdea(W.qs("idea")) : null;
   let code = currentCat();
-  let saved = await DB.listSaved();
   const remote = await API.categoryScores();   // final model scores, once the Flask backend is connected
 
   function dimCard(key, value, textKey, evidence, kind) {
@@ -27,7 +26,6 @@ W.boot(async function () {
     const painEv = [t("dim.painEvM01", { n: fmt(ts.m01.n_local_negative), r: fmt(ts.m01.n_reviews) }),
       ...ts.top_complaints.map(x => t("dim.painTop", { a: esc(ar ? x.ar : x.en), n: fmt(x.n) }))];
     const reco = recommendations(code);
-    const isSaved = saved.includes(code);
     const maxAbs = Math.max(...e.contrib.map(x => Math.abs(x.value)), 1);
     const sum = e.contrib.reduce((a, x) => a + x.value, 0);
 
@@ -36,7 +34,6 @@ W.boot(async function () {
         <div class="row analysis-actions">
           <div class="field"><label for="cat" class="sr-only">${t("analysis.choose")}</label>
             <select class="select" id="cat">${cats.map(x => `<option value="${x.code}" ${x.code === code ? "selected" : ""}>${x.code} — ${esc(catName(x))}</option>`).join("")}</select></div>
-          <button class="btn btn-outline" type="button" id="saveBtn">${icon("star", 18)} ${isSaved ? t("common.saved") : t("analysis.save")}</button>
         </div></div>
 
       <section class="card" style="margin-bottom:18px">
@@ -85,12 +82,10 @@ W.boot(async function () {
       </div>
 
       <section class="card" style="margin-bottom:18px">
-        <div class="card-head"><div><h3>${t("analysis.reco")}</h3><p class="small muted" style="margin:0">${t("analysis.recoNote")}</p></div></div>
+        <div class="card-head"><div><h3>${t("analysis.reco")}</h3></div></div>
         <div class="grid grid-2 reco">
           ${[["why", reco.why], ["gap", reco.gap], ["adv", reco.adv], ["dir", reco.dir], ["risk", reco.risk]].map(([k, v]) => `<div><h4 style="font-size:.95rem;color:var(--emerald-dark)">${t("reco." + k)}</h4><p class="small" style="margin:0">${esc(v)}</p></div>`).join("")}
-          <div><h4 style="font-size:.95rem;color:var(--emerald-dark)">${t("reco.next")}</h4><ol class="small" style="margin:0;padding-inline-start:18px">${reco.next.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>
         </div>
-        <div class="row" style="margin-top:18px"><a class="btn btn-primary" href="competitors.html?cat=${code}">${t("analysis.toComp")} ${icon("arrow", 16).replace("<svg", '<svg class="flip"')}</a></div>
       </section>`;
 
     const hq = project ? "hur.p" : "hur.q"; // opened from an idea: the chips ask about that idea
@@ -119,11 +114,6 @@ W.boot(async function () {
     document.getElementById("cat").addEventListener("change", ev => {
       code = ev.target.value; Store.set("cat", code);
       history.replaceState(null, "", "analysis.html?cat=" + code);
-      render();
-    });
-    document.getElementById("saveBtn").addEventListener("click", async () => {
-      saved = await DB.toggleSaved(code);
-      if (saved.includes(code)) toast(t("analysis.saved"));
       render();
     });
   }

@@ -112,33 +112,39 @@ html[lang="ar"] :is(.frontend-market, .frontend-settings) .frontend-workspace-he
 .frontend-analysis .analysis-actions .btn { color: #2A1F17; border-color: #B8862F; }
 .frontend-analysis .score-hero { grid-template-columns: minmax(135px, 200px) minmax(0, 1fr); }
 .frontend-analysis .score-hero .gauge { width: 100%; max-width: 200px; }
-.frontend-analysis .hur { border-radius: 10px; }
-.frontend-analysis .hur-head {
+/* Hur panel, shared by analysis.html and submit-idea.html — as in frontend/css/abkhas.css (.ws-hurr):
+   brown top border, light compact head with a round avatar, the conversation scrolls between head and foot */
+:is(.frontend-analysis .hur, .idea-interview-chat) {
+  border-radius: 10px;
+  border-top: 5px solid #805033;
+}
+:is(.frontend-analysis, .idea-interview-chat) .hur-head {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
   gap: 12px;
   height: auto;
-  padding: 14px;
-  background: #2A1F17;
+  padding: 12px 14px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  overflow: visible;
 }
-.frontend-analysis .hur-head img {
+:is(.frontend-analysis, .idea-interview-chat) .hur-head img {
   position: static;
-  width: 56px;
-  height: 56px;
-  flex: 0 0 56px;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
   border-radius: 50%;
   object-fit: cover;
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px color-mix(in srgb, #70213E 55%, transparent);
 }
-.frontend-analysis .hur-head .who { position: static; min-width: 0; }
-.frontend-analysis .hur-head b { font-size: 1.45rem; color: #F7F1E3; }
-.frontend-analysis .hur-head .who > span { color: #E9DCC4; }
+:is(.frontend-analysis, .idea-interview-chat) .hur-head .who { position: static; min-width: 0; }
+:is(.frontend-analysis, .idea-interview-chat) .hur-head b { font-size: 1.2rem; color: #70213E; }
+:is(.frontend-analysis, .idea-interview-chat) .hur-head .who > span { color: var(--muted); font-size: .85rem; }
 .frontend-analysis .hur-head .badge { white-space: normal; }
 .frontend-analysis .hur .chat-log { min-height: 0; }
-.frontend-analysis .hur .chat-input,
-.frontend-analysis .hur .hur-prompts { flex: 0 0 auto; }
-.frontend-analysis .hur .hur-prompts { padding: 10px 14px; }
-.frontend-analysis .hur .chat-input .btn { background: #2A1F17; border-color: #2A1F17; }
+:is(.frontend-analysis .hur, .idea-interview-chat) :is(.chat-input, .hur-prompts) { flex: 0 0 auto; border-top: 1px solid var(--line); }
+:is(.frontend-analysis .hur, .idea-interview-chat) .hur-prompts { padding: 10px 12px; }
 @media (max-width: 1100px) {
   .frontend-analysis .hur .chat-log { min-height: 160px; max-height: 420px; }
 }

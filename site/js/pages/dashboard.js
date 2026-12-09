@@ -1,5 +1,5 @@
 W.boot(async function () {
-  const { t, icon, esc, fmt, catByCode, catName, badge } = W;
+  const { t, icon, esc, fmt, catByCode, catName, badge, dates } = W;
   const content = document.getElementById("content");
   const projectsPage = document.body.dataset.nav === "ideas";
   if (!projectsPage && location.hash === "#ideas") {
@@ -8,6 +8,7 @@ W.boot(async function () {
   }
 
   let ideas = [];
+  let reminders = [];   // calendar events with «ذكرني» (calendar.html) and requirement bells (requirements.html)
   let loading = true;
   let failure = "";
 
@@ -72,12 +73,19 @@ W.boot(async function () {
         </div>
       </li>`;
     });
-    const tasks = ideas.filter(idea => idea.status === "in_progress").slice(0, 4).map(idea =>
+    const reminderTasks = reminders.map(event =>
+      `<li><a class="dashboard-alert" href="calendar.html?date=${dates.key(event.start)}">
+        <span class="dashboard-alert-icon" aria-hidden="true">${icon(event.kind === "official" ? "flag" : event.kind === "requirement" ? "doc" : "bell", 17)}</span>
+        <span><strong>${esc(event.title)}</strong><span class="muted">${esc(dates.both(event.start, !event.allDay))}${event.kind === "official" ? " · يوم رسمي"
+          : event.projectId && ideas.find(idea => idea.id === event.projectId) ? " · " + esc(ideas.find(idea => idea.id === event.projectId).name || "") : ""}</span></span>
+      </a></li>`
+    );
+    const tasks = reminderTasks.concat(ideas.filter(idea => idea.status === "in_progress").slice(0, 4).map(idea =>
       `<li><a class="dashboard-alert" href="submit-idea.html?id=${encodeURIComponent(idea.id)}">
         <span class="dashboard-alert-icon" aria-hidden="true">${icon("doc", 17)}</span>
         <span><strong>${t("dash.finishAnalysis")}</strong><span class="muted">${esc(idea.name)}</span></span>
       </a></li>`
-    );
+    ));
     const hour = Number(new Intl.DateTimeFormat("en-GB", {
       timeZone: "Asia/Riyadh", hour: "numeric", hourCycle: "h23"
     }).format(new Date()));
@@ -126,10 +134,29 @@ W.boot(async function () {
         </div>
       </div>`;
   }
+  /* Upcoming reminders: events marked «ذكرني» from now on, and requirement reminders once they are a week away or less */
+  async function loadReminders() {
+    const now = Date.now();
+    try {
+      const list = await DB.listEvents({ from: new Date(now - 60 * 60 * 1000).toISOString() });
+      reminders = list.filter(event => event.remind &&
+        (event.kind !== "requirement" || new Date(event.start).getTime() - now <= 7 * 24 * 60 * 60 * 1000)).slice(0, 5);
+    } catch {
+      reminders = [];   // the calendar table may not exist yet; the projects still show
+    }
+    // official days are always there: the next one, and any other in the coming 30 days
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const official = dates.official(today, new Date(today.getTime() + 366 * 24 * 60 * 60 * 1000));
+    const soon = official.filter((day, i) => i === 0 || new Date(day.start) - today <= 30 * 24 * 60 * 60 * 1000).slice(0, 3);
+    reminders = [...soon, ...reminders].sort((a, b) => a.start.localeCompare(b.start));
+    if (!loading) render();
+  }
+
   async function loadProjects() {
     loading = true;
     failure = "";
     render();
+    if (!projectsPage) void loadReminders();
     try {
       ideas = await DB.listIdeas();
     } catch (error) {

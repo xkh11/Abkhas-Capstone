@@ -58,42 +58,7 @@ W.boot(async function () {
       </div>`;
   }
 
-  async function account() {
-    const settings = qs("tab") === "settings";
-    const user = AuthService.current() || {};
-    const saved = settings ? [] : (await DB.listSaved()).map(catByCode).filter(Boolean);
-    return heading(say("خيارات الحساب", "Account options"), "founder-profile.html", t("accountProfile.title")) +
-      `<nav class="workspace-tabs" aria-label="${esc(say("تبويبات الحساب", "Account tabs"))}">
-        ${pill("founder-profile.html", t("accountProfile.title"), false)}
-        ${pill("account-options.html", say("التوصيات المحفوظة", "Saved recommendations"), !settings)}
-        ${pill("account-options.html?tab=settings", say("إدارة الحساب", "Manage account"), settings)}
-      </nav>
-      ${settings ? `<div class="form-grid">
-        <section class="card">
-          <h2>${t("settings.personal")}</h2>
-          <div class="field"><label for="account-name">${t("auth.name")}</label><input class="input" id="account-name" value="${esc(user.name || "")}" readonly></div>
-          <div class="field"><label for="account-address">${esc(say("طريقة المخاطبة", "Preferred form of address"))}</label>
-            <select class="select" id="account-address" disabled>
-              <option>${t("common.none")}</option><option>${esc(say("بصيغة المذكّر", "Masculine"))}</option><option>${esc(say("بصيغة المؤنّث", "Feminine"))}</option>
-            </select>
-          </div>
-          <button class="btn btn-primary" type="button" disabled>${t("common.save")}</button>
-          <p class="muted">${esc(pending())}</p>
-        </section>
-        <section class="card">
-          <h2>${esc(say("حذف الحساب", "Delete account"))}</h2>
-          <p class="muted">${esc(pending())}</p>
-          <button class="btn btn-outline" type="button" disabled>${esc(say("حذف الحساب", "Delete account"))}</button>
-        </section>
-      </div>` : `<section class="card">
-        <h2>${esc(say("التوصيات المحفوظة", "Saved recommendations"))}</h2>
-        <p class="muted">${esc(say("حفظ قوائم التوصيات في الحساب بانتظار الربط. أدناه فرص السوق المحفوظة في هذا المتصفح.", "Account-synced recommendation lists are pending. Market opportunities saved in this browser are shown below."))}</p>
-        ${saved.length ? `<ul>${saved.map(category => `<li>${esc(catName(category))}</li>`).join("")}</ul>` : `<p>${t("common.none")}</p>`}
-        <a href="market.html?v=charts">${esc(say("اكتشف الفرص", "Discover opportunities"))}</a>
-      </section>`}`;
-  }
-
-  const views = { project, account };
+  const views = { project };
   let renderId = 0;
   async function render() {
     const id = ++renderId;

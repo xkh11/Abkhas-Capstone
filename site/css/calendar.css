@@ -1,0 +1,450 @@
+/* Calendar page (calendar.html) and the reminder bell on requirements.html */
+.calendar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(18rem, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.calendar-title {
+  text-align: center;
+}
+
+.calendar-title h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.calendar-title p {
+  margin: 2px 0 0;
+}
+
+/* Legend on the right, «العودة لتاريخ اليوم» in the bottom-left corner of the calendar */
+.calendar-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-block-start: 10px;
+}
+
+.calendar-foot .calendar-legend {
+  margin: 0;
+}
+
+.calendar-today {
+  display: inline-flex;
+  margin-inline-start: auto;
+}
+
+.calendar-row,
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.calendar-weekday {
+  padding: 8px 0 4px;
+  text-align: center;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.calendar-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  min-block-size: 3.4rem;
+  padding: 5px 2px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color .15s, background-color .15s;
+}
+
+.calendar-day:hover {
+  border-color: var(--gold);
+}
+
+.calendar-day:focus-visible {
+  outline: 3px solid rgba(201, 162, 94, .45);
+  outline-offset: 1px;
+}
+
+.calendar-day.today {
+  border-color: var(--emerald);
+}
+
+.calendar-day.today .calendar-num {
+  color: var(--emerald);
+}
+
+.calendar-day.selected {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #fff;
+}
+
+.calendar-day.selected .calendar-num,
+.calendar-day.selected .calendar-alt {
+  color: #fff;
+}
+
+.calendar-num {
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.calendar-alt {
+  font-size: .68rem;
+  color: var(--muted);
+}
+
+.calendar-dots {
+  display: flex;
+  gap: 3px;
+  margin-block-start: auto;
+}
+
+.calendar-dots i,
+.calendar-dot {
+  display: inline-block;
+  flex: none;
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+/* one color per kind: event, with reminder, government requirement, official day */
+.kind-event { --kind: #8A8270; }
+.kind-remind { --kind: var(--teal); }
+.kind-requirement { --kind: var(--emerald); }
+.kind-official { --kind: #9B3D2E; }
+
+.calendar-dots i[class*="kind-"],
+.calendar-dot[class*="kind-"] {
+  background: var(--kind);
+}
+
+.calendar-day.selected .calendar-dots i {
+  box-shadow: 0 0 0 1.5px #fff;
+}
+
+.calendar-day.official:not(.selected) {
+  background: #FBF0EC;
+  border-color: #E8C9BF;
+}
+
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-block-start: 16px;
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+.calendar-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.calendar-day-title {
+  display: grid;
+  gap: 2px;
+  font-size: 1.15rem;
+}
+
+.calendar-events {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.calendar-events li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.calendar-event-time {
+  font-weight: 700;
+  color: var(--emerald);
+  white-space: nowrap;
+}
+
+.calendar-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block-start: 4px;
+}
+
+.calendar-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: .75rem;
+  background: var(--haze);
+}
+
+.calendar-tag.kind-remind {
+  background: var(--mint-soft);
+  color: var(--emerald-dark);
+}
+
+.calendar-tag.kind-requirement {
+  background: var(--emerald);
+  color: #fff;
+}
+
+.calendar-tag.kind-official {
+  background: #9B3D2E;
+  color: #fff;
+}
+
+.calendar-event-official {
+  background: #FBF0EC;
+  border-color: #E8C9BF !important;
+}
+
+.calendar-delete {
+  inline-size: 34px;
+  block-size: 34px;
+}
+
+.calendar-delete:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.calendar-when {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.calendar-when .field,
+.calendar-dialog .field {
+  margin: 0;
+}
+
+.calendar-hijri-preview {
+  margin: -4px 0 0;
+}
+
+/* Fitted to the screen (wide screens): the month grows to the visible height, the day's events scroll inside their card */
+.calendar-layout.fitted {
+  align-items: stretch;
+}
+
+.calendar-layout.fitted .calendar-month,
+.calendar-layout.fitted .calendar-side,
+.calendar-layout.fitted .calendar-day-card {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+.calendar-layout.fitted .calendar-side > .calendar-day-card {
+  flex: 1;
+}
+
+.calendar-layout.fitted .calendar-grid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+.calendar-layout.fitted .calendar-days {
+  flex: 1;
+  grid-auto-rows: minmax(0, 1fr);
+  min-block-size: 0;
+}
+
+.calendar-layout.fitted .calendar-day {
+  min-block-size: 0;
+}
+
+.calendar-layout.fitted .calendar-events {
+  flex: 1;
+  min-block-size: 0;
+  overflow: auto;
+}
+
+.calendar-day-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.calendar-day-head .calendar-day-title {
+  margin: 0;
+}
+
+.calendar-dialog {
+  inline-size: min(92vw, 520px);
+  border: 0;
+  border-radius: 18px;
+  padding: 24px;
+  background: var(--paper);
+  color: inherit;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .25);
+}
+
+.calendar-dialog::backdrop {
+  background: rgba(20, 16, 12, .55);
+}
+
+/* Project picker on requirements.html */
+.req-project {
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.req-project .select {
+  min-inline-size: 14rem;
+}
+
+/* Reminder bell beside each government requirement */
+.req-bell-wrap {
+  position: relative;
+  align-self: start;
+}
+
+.req-bell {
+  inline-size: 38px;
+  block-size: 38px;
+}
+
+.req-bell.active {
+  background: var(--mint-soft);
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.req-reminder {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-block-start: 6px;
+  font-size: .8rem;
+  color: var(--emerald-dark);
+}
+
+.req-popover {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: calc(100% + 10px);
+  z-index: 20;
+  inline-size: min(19rem, 80vw);
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: 0 18px 44px rgba(28, 26, 21, .18);
+}
+
+.req-popover h4 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.req-popover .field {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+/* full-width date and time boxes, same height and look as the site's other inputs */
+.req-popover .input {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--cloud);
+  border-radius: 10px;
+  background: var(--white);
+  font: inherit;
+  text-align: start;
+}
+
+.req-popover .row {
+  justify-content: flex-start;
+}
+
+.req-popover .row {
+  gap: 8px;
+}
+
+@media (max-width: 1100px) {
+  .calendar-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .calendar-row,
+  .calendar-days {
+    gap: 3px;
+  }
+
+  .calendar-day {
+    min-block-size: 3rem;
+    padding: 4px 1px;
+  }
+
+  .calendar-weekday {
+    font-size: .7rem;
+  }
+
+  .req-popover {
+    inset-inline-end: 0;
+    inset-block-start: calc(100% + 8px);
+  }
+}
+
+.calendar-form-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+  font-size: .9rem;
+}
+
+.calendar-form-error[hidden],
+.calendar-dialog .field[hidden] {
+  display: none;
+}

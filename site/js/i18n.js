@@ -213,7 +213,7 @@ window.I18N = {
     "res.lim4": "المراجعات العربية مو بالضرورة من مستخدمين سعوديين.",
     "res.lim5": "أسئلة تقييم المساعد كتبناها بأنفسنا، وتحتاج مراجعة الفريق.",
     "side.overview": "صفحتي", "side.profile": "ملف المؤسس", "side.ideas": "مشاريعي", "side.new": "تحليل جديد", "side.market": "فرص السوق",
-    "side.competitors": "تحليل المنافسين", "side.requirements": "المتطلبات الحكومية", "side.funding": "التمويل والدعم", "side.roadmap": "خارطة الإطلاق",
+    "side.competitors": "تحليل المنافسين", "side.requirements": "المتطلبات الحكومية", "side.funding": "التمويل والدعم", "side.roadmap": "خارطة الإطلاق", "side.calendar": "التقويم",
     "side.assistant": "المساعد الذكي", "side.settings": "الإعدادات", "side.logout": "تسجيل الخروج", "side.demo": "وضع العرض: البيانات محفوظة في متصفحك فقط",
 
     "badge.verified": "بيانات موثقة", "badge.model": "نتيجة نموذج", "badge.demo": "بيانات تجريبية", "badge.estimate": "تقدير",
@@ -362,7 +362,7 @@ window.I18N = {
     "lim.1": "اهتمام البحث يقيس الاهتمام، مو المبيعات.", "lim.2": "دعم العربي غير متحقق في أغلب المنتجات الأجنبية.", "lim.3": "عدد المنتجات السعودية المقروءة صفحاتها صغير في بعض المجالات.",
     "analysis.saved": "تمت إضافة الفرصة للمحفوظات", "analysis.save": "احفظ الفرصة", "analysis.toComp": "حلل المنافسين",
 
-    "comp.title": "تحليل المنافسين وتحسين الفكرة", "comp.sub": "مقارنة المنتجات الأجنبية والسعودية في المجال، وشكاوى العملاء، وتوصيات التحسين.",
+    "comp.title": "تحليل المنافسين", "comp.sub": "مقارنة المنتجات الأجنبية والسعودية في المجال، وشكاوى العملاء.",
     "comp.foreign": "أبرز المنافسين الأجانب", "comp.saudi": "المنتجات السعودية", "comp.th.name": "المنتج", "comp.th.origin": "المنشأ", "comp.th.price": "السعر المبدئي",
     "comp.th.arabic": "دعم العربي", "comp.th.reviews": "مراجعات Capterra", "comp.th.rating": "التقييم", "comp.th.complaints": "أبرز الشكاوى", "comp.foreignLbl": "أجنبي", "comp.saudiLbl": "سعودي",
     "comp.note": "الأسعار من الصفحات الرسمية أو Capterra وقت جمع البيانات. «غير معروف» في دعم العربي يعني ما تحققنا، مو إنه غير مدعوم.",
@@ -374,8 +374,8 @@ window.I18N = {
     "comp.segText": "الشركات الصغيرة والمتوسطة اللي تحتاج دعم عربي كامل وربط مع الأنظمة السعودية.", "comp.diff": "التميز المقترح",
     "comp.improve": "تحسينات مقترحة", "foreign": "أجنبي", "saudiWord": "سعودي",
 
-    "req.title": "المتطلبات الحكومية والإجراءات", "req.sub": "الإجراءات اللازمة لتأسيس المنشأة وإطلاق المنتج، مع الجهة والمصدر.", "req.progress": "تقدمك",
-    "req.authority": "الجهة", "req.fees": "الرسوم", "req.duration": "المدة", "req.when": "متى يلزم", "req.docs": "المستندات المطلوبة", "req.docsVal": "تُحدد من صفحة الجهة الرسمية",
+    "req.title": "المتطلبات الحكومية والإجراءات", "req.sub": "الإجراءات اللازمة لتأسيس المنشأة وإطلاق المنتج، مع الجهة المسؤولة.", "req.progress": "تقدمك",
+    "req.authority": "الجهة", "req.fees": "الرسوم", "req.duration": "المدة", "req.when": "متى يلزم", "req.docs": "المستندات المطلوبة", "req.docsVal": "تُحدد من صفحة الجهة",
     "req.note": "نعرض حالة التحقق لكل معلومة. «يتطلب تحقق» يعني ما لقينا الرقم في مصدر موثوق، فارجع لموقع الجهة.", "req.filterAll": "كل الإجراءات", "req.filterOfficial": "من مصدر رسمي فقط",
     "req.regs": "أنظمة خاصة بالمجال", "req.done": "منجز",
 
@@ -615,7 +615,7 @@ window.I18N = {
     "res.lim4": "Arabic reviews are not necessarily from Saudi users.",
     "res.lim5": "The assistant's evaluation questions were written by us and need team review.",
     "side.overview": "My Page", "side.profile": "Founder Profile", "side.ideas": "My Projects", "side.new": "New Analysis", "side.market": "Market Opportunities",
-    "side.competitors": "Competitor Analysis", "side.requirements": "Government Requirements", "side.funding": "Funding & Support", "side.roadmap": "Launch Roadmap",
+    "side.competitors": "Competitor Analysis", "side.requirements": "Government Requirements", "side.funding": "Funding & Support", "side.roadmap": "Launch Roadmap", "side.calendar": "Calendar",
     "side.assistant": "AI Assistant", "side.settings": "Settings", "side.logout": "Log out", "side.demo": "Demo mode: data is stored in your browser only",
 
     "badge.verified": "Verified data", "badge.model": "Model result", "badge.demo": "Demo data", "badge.estimate": "Estimate",

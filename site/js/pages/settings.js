@@ -13,7 +13,6 @@ W.boot(function () {
         <section><h2>${t("settings.account")}</h2>
           <div class="workspace-tabs">
             <a class="btn btn-outline" href="founder-profile.html">${t("accountProfile.title")}</a>
-            <a class="btn btn-outline" href="account-options.html?tab=settings">${t("workspace.account")}</a>
           </div>
         </section>
         <section>

@@ -69,6 +69,7 @@
     arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
     check: '<path d="M5 12l5 5 9-10"/>',
+    edit: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>',
     eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     eyeOff: '<path d="M3 3l18 18M10.6 5.1A12 12 0 0 1 12 5c6 0 10 7 10 7a18 18 0 0 1-3.2 3.9M6.1 6.1A19 19 0 0 0 2 12s4 7 10 7a10 10 0 0 0 5.1-1.9M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
     globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
@@ -82,6 +83,8 @@
     users: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.5 3.5-5.5 7-5.5s6.2 2 7 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.4 2.4 4 5.2"/>',
     star: '<path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/>',
     flag: '<path d="M5 21V4h11l-2 4 2 4H5"/>',
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
     bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
     panel: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M9 10l2 2-2 2"/>'
   };
@@ -303,6 +306,7 @@
   const WORKSPACE_LINKS = [
     ["dashboard.html", "side.overview", "home", "dashboard"],
     ["projects.html?v=projects-sidebar", "side.ideas", "bulb", "ideas"],
+    ["calendar.html", "side.calendar", "calendar", "calendar"],
     ["market.html?v=workspace-design", "side.market", "layers", "market"]
   ];
   const ACCOUNT_LINKS = [
@@ -539,6 +543,46 @@
     if (box) box.style.height = "";
   });
 
+  /* ---------------- dates: Hijri (Umm al-Qura) and Gregorian ---------------- */
+  const HIJRI_LOCALE = "ar-SA-u-ca-islamic-umalqura-nu-latn";
+  const GREGORIAN_LOCALE = "ar-u-ca-gregory-nu-latn";
+  const HIJRI_NUMERIC = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "numeric", year: "numeric" });
+  /* Saudi official days: fixed Gregorian dates, and Hijri ones by the Umm al-Qura calendar */
+  const OFFICIAL_GREGORIAN = [[2, 22, "يوم التأسيس"], [3, 11, "يوم العلم"], [9, 23, "اليوم الوطني"]];
+  const OFFICIAL_HIJRI = [[1, 1, "رأس السنة الهجرية"], [9, 1, "بداية شهر رمضان"], [10, 1, "عيد الفطر"], [12, 9, "يوم عرفة"], [12, 10, "عيد الأضحى"]];
+  const dates = {
+    hijri: (value, options = { day: "numeric", month: "long", year: "numeric" }) => new Intl.DateTimeFormat(HIJRI_LOCALE, options).format(new Date(value)),
+    gregorian: (value, options = { day: "numeric", month: "long", year: "numeric" }) => new Intl.DateTimeFormat(GREGORIAN_LOCALE, options).format(new Date(value)),
+    time: value => new Intl.DateTimeFormat(GREGORIAN_LOCALE, { hour: "numeric", minute: "2-digit" }).format(new Date(value)),
+    /* { day, month, year } of the Umm al-Qura calendar */
+    hijriParts(value) {
+      const parts = HIJRI_NUMERIC.formatToParts(new Date(value));
+      const get = type => parseInt(parts.find(part => part.type === type)?.value, 10);
+      return { day: get("day"), month: get("month"), year: get("year") };
+    },
+    /* "YYYY-MM-DD" in local time, for <input type="date"> and day keys */
+    key: value => { const d = new Date(value); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); },
+    /* official days between two dates (end excluded), as read-only calendar events */
+    official(from, to) {
+      const days = [];
+      const d = new Date(from); d.setHours(0, 0, 0, 0);
+      for (; d < new Date(to); d.setDate(d.getDate() + 1)) {
+        const h = dates.hijriParts(d);
+        const names = [
+          ...OFFICIAL_GREGORIAN.filter(([m, day]) => d.getMonth() + 1 === m && d.getDate() === day),
+          ...OFFICIAL_HIJRI.filter(([m, day]) => h.month === m && h.day === day)
+        ].map(([, , name]) => name);
+        names.forEach(name => days.push({ id: "official-" + dates.key(d) + "-" + name, title: name, start: new Date(d).toISOString(),
+          kind: "official", allDay: true, readOnly: true }));
+      }
+      return days;
+    },
+    /* both calendars in one line, e.g. "12 جمادى الآخرة 1448 هـ · 3 ديسمبر 2026 · 9:00 ص" */
+    both(value, withTime = true) {
+      return dates.hijri(value) + " · " + dates.gregorian(value) + (withTime ? " · " + dates.time(value) : "");
+    }
+  };
+
   window.W = { t, lang: () => lang, onLang, textPreferences, setTextPreference, icon, esc, fmt, L, qs, cats, catByCode, catName, monthName, currentCat, badge, statusBadge, toast,
-    priceLabel, arabicLabel, pct, evaluate, scores, suggestedPrice, suggestCategory, gauge, lineChart, hbars, recommendations, retrieve, boot, applyLang, D, mountChat, msgHtml, askAssistant };
+    priceLabel, arabicLabel, pct, evaluate, scores, suggestedPrice, suggestCategory, gauge, lineChart, hbars, recommendations, retrieve, boot, applyLang, D, mountChat, msgHtml, askAssistant, dates };
 })();
