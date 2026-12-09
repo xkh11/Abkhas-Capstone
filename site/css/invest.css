@@ -1,0 +1,292 @@
+/* Investor pages (investor, opportunities, opportunity, portfolio) and the deals on the project dashboard */
+
+.inv-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.inv-head h1 { margin: 0 0 4px; }
+.inv-head p { margin: 0; color: var(--muted); }
+
+.inv-kpis { margin-block: 18px; }
+.inv-kpis .stat-value { font-size: 1.6rem; }
+
+.inv-note {
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--info-soft);
+  color: var(--ink);
+}
+.inv-note.is-error {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.inv-section { margin-top: 22px; }
+.inv-section > .card-head h2,
+.inv-section > h2 { margin: 0; font-size: 1.15rem; }
+
+.inv-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 32px 20px;
+  text-align: center;
+  color: var(--muted);
+}
+.inv-empty p { margin: 0; max-width: 36rem; }
+
+.inv-meetings { list-style: none; margin: 0; padding: 0; }
+.inv-meetings li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.inv-meetings li:last-child { border-bottom: 0; }
+
+/* ---------- filters ---------- */
+.opp-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.opp-filters .input {
+  height: 48px;
+  min-height: 48px;
+}
+.opp-filters select.input {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-inline-end: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235E5444' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 14px center;
+}
+
+/* ---------- listing cards ---------- */
+.opp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 16px;
+}
+.opp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 100%;
+}
+.opp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.opp-field {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--mint-soft);
+  color: var(--emerald-dark);
+  font-size: .8rem;
+  font-weight: 600;
+}
+.opp-save { color: var(--muted); }
+.opp-save.is-saved { color: var(--teal); }
+.opp-save.is-saved svg { fill: currentColor; }
+.opp-card h3 { margin: 0; font-size: 1.1rem; }
+.opp-card h3 a { color: var(--navy); text-decoration: none; }
+.opp-card h3 a::after { content: ""; position: absolute; inset: 0; }   /* the whole card opens the listing */
+.opp-card { position: relative; }
+.opp-save { position: relative; z-index: 1; }
+.opp-pitch {
+  margin: 0;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.opp-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: auto 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.opp-numbers dt { color: var(--muted); font-size: .78rem; }
+.opp-numbers dd { margin: 2px 0 0; font-weight: 700; color: var(--navy); font-size: .92rem; }
+.opp-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+}
+
+/* ---------- opportunity page ---------- */
+.opp-layout {
+  display: grid;
+  grid-template-columns: minmax(17rem, 1fr) minmax(0, 2fr);
+  gap: 18px;
+  align-items: start;
+}
+.opp-facts dl { margin: 0; display: grid; gap: 12px; }
+.opp-facts dl > div { display: grid; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.opp-facts dl > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.opp-facts dt { color: var(--muted); font-size: .82rem; }
+.opp-facts dd { margin: 0; font-weight: 600; white-space: pre-line; }
+.opp-interest textarea { min-height: 96px; }
+
+/* ---------- deal cards ---------- */
+.deal-list { display: grid; gap: 14px; }
+.deal-card { display: grid; gap: 12px; border-inline-start: 4px solid var(--line); }
+.deal-card.is-turn { border-inline-start-color: var(--teal); }
+.deal-card.is-good { border-inline-start-color: var(--emerald); }
+.deal-card.is-off { opacity: .85; }
+.deal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.deal-head h3 { margin: 0 0 2px; font-size: 1.05rem; }
+.deal-head h3 a { color: var(--navy); }
+.deal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--mint-soft);
+  color: var(--emerald-dark);
+  font-size: .8rem;
+  font-weight: 700;
+}
+.deal-card.is-turn .deal-badge { background: #F6E7C8; color: #6B4A12; }
+.deal-card.is-off .deal-badge { background: #F1EEE8; color: var(--muted); }
+
+.deal-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+.deal-steps li {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+  font-size: .76rem;
+  color: var(--muted);
+  position: relative;
+}
+.deal-steps li::before {      /* the line to the previous step */
+  content: "";
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--line);
+  z-index: 0;
+}
+.deal-steps li:first-child::before { display: none; }
+.deal-steps li.done::before,
+.deal-steps li.current::before { background: var(--emerald); }
+.deal-dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  background: var(--paper);
+  font-weight: 700;
+  font-size: .78rem;
+}
+.deal-steps li.done .deal-dot { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+.deal-steps li.current .deal-dot { border-color: var(--emerald); color: var(--emerald); }
+.deal-steps li.current { color: var(--ink); font-weight: 700; }
+.deal-steps.is-ended li.current .deal-dot { border-color: var(--muted); color: var(--muted); }
+
+.deal-hint { margin: 0; color: var(--ink); }
+.deal-facts { margin: 0; display: grid; gap: 8px; }
+.deal-facts > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 10px; }
+.deal-facts dt { color: var(--muted); font-size: .85rem; }
+.deal-facts dd { margin: 0; overflow-wrap: anywhere; }
+.deal-actions { flex-wrap: wrap; gap: 8px; }
+.deal-form {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--haze);
+}
+.deal-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.deal-form .row { gap: 8px; }
+
+/* ---------- portfolio ---------- */
+.inv-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.inv-tabs button {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.inv-tabs button[aria-pressed="true"] { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+
+/* ---------- founder: show the project to investors ---------- */
+.pd-listing-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 700;
+  background: var(--mint-soft);
+  color: var(--emerald-dark);
+}
+.pd-listing-status.is-closed { background: #F1EEE8; color: var(--muted); }
+.pd-listing-form { display: grid; gap: 14px; }
+.pd-listing-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pd-listing-summary { margin: 0 0 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.pd-listing-summary dt { color: var(--muted); font-size: .8rem; }
+.pd-listing-summary dd { margin: 2px 0 0; font-weight: 700; }
+.check-row { display: flex; align-items: center; gap: 8px; }
+
+@media (max-width: 900px) {
+  .opp-filters,
+  .opp-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .deal-form-grid,
+  .pd-listing-grid,
+  .pd-listing-summary { grid-template-columns: 1fr; }
+  .deal-facts > div { grid-template-columns: 1fr; gap: 2px; }
+  .deal-steps span:not(.deal-dot) { font-size: .68rem; }
+  .opp-numbers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

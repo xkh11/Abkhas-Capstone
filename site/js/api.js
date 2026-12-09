@@ -131,21 +131,17 @@ window.CONFIG = Object.assign({
       store.set("user", { ...user, gender });
       return true;
     },
-    /* Name, gender and email from the profile page. A new email only applies once the link Supabase sends to it is opened. */
-    async updateProfile({ firstName, lastName, gender, email }) {
+    /* Name and gender from the profile page. The email is never changed: it is the account's sign-in. */
+    async updateProfile({ firstName, lastName, gender }) {
       const user = store.get("user", null);
-      if (!user) return { emailPending: false };
+      if (!user) return;
       const name = [firstName, lastName].filter(Boolean).join(" ");
       const data = { firstName, lastName, name, ...(["male", "female"].includes(gender) ? { gender } : {}) };
-      const emailChanged = Boolean(email) && email.toLowerCase() !== String(user.email || "").toLowerCase();
       if (sb) {
-        const { error } = await sb.auth.updateUser({ data, ...(emailChanged ? { email } : {}) });
+        const { error } = await sb.auth.updateUser({ data });
         if (error) throw error;
-        store.set("user", { ...user, ...data });
-        return { emailPending: emailChanged };
       }
-      store.set("user", { ...user, ...data, ...(emailChanged ? { email } : {}) });
-      return { emailPending: false };
+      store.set("user", { ...user, ...data });
     },
     /* Profile photo: a small square JPEG (the page resizes it), in the public "avatars" bucket (supabase/011_avatars.sql) */
     async setAvatar(blob) {
@@ -515,6 +511,167 @@ window.CONFIG = Object.assign({
     }
   };
 
+  /* ---------- Investors and founders (supabase/012_investors.sql) ----------
+     A founder lists a launched project; an investor (an individual) shows interest, meets, offers and,
+     once both sides confirm, the deal is "invested". No money moves through Abkhas.
+     Without Supabase (demo) everything is kept in this browser, shared by the accounts used in it. */
+  const LISTING_COLUMNS = "project_id,founder_id,name,pitch,category,city,price,ask_amount,equity_percent,use_of_funds,show_metrics,launched_at,status,created_at,updated_at";
+  const DEAL_COLUMNS = "id,project_id,founder_id,investor_id,project_name,status,message,investor_contact,founder_contact,meeting_at," +
+    "amount,equity_percent,terms,offered_by,investor_confirmed,founder_confirmed,created_at,updated_at";
+  const listingFromRow = row => row && ({
+    projectId: row.project_id, founderId: row.founder_id, name: row.name, pitch: row.pitch, category: row.category, city: row.city,
+    price: number(row.price), ask: number(row.ask_amount), equity: number(row.equity_percent), useOfFunds: row.use_of_funds,
+    showMetrics: row.show_metrics, launchedAt: row.launched_at, status: row.status, created: row.created_at, updated: row.updated_at
+  });
+  const listingRow = (listing, founderId) => ({
+    project_id: listing.projectId, founder_id: founderId, name: listing.name, pitch: listing.pitch, category: listing.category ?? null,
+    city: listing.city ?? null, price: number(listing.price), ask_amount: number(listing.ask), equity_percent: number(listing.equity),
+    use_of_funds: listing.useOfFunds || null, show_metrics: Boolean(listing.showMetrics), launched_at: listing.launchedAt ?? null,
+    status: listing.status || "open"
+  });
+  const dealFromRow = row => ({
+    id: row.id, projectId: row.project_id, founderId: row.founder_id, investorId: row.investor_id, projectName: row.project_name,
+    status: row.status, message: row.message, investorContact: row.investor_contact, founderContact: row.founder_contact,
+    meetingAt: row.meeting_at, amount: number(row.amount), equity: number(row.equity_percent), terms: row.terms, offeredBy: row.offered_by,
+    investorConfirmed: row.investor_confirmed, founderConfirmed: row.founder_confirmed, created: row.created_at, updated: row.updated_at
+  });
+  const DEAL_FIELDS = { status: "status", message: "message", investorContact: "investor_contact", founderContact: "founder_contact",
+    meetingAt: "meeting_at", amount: "amount", equity: "equity_percent", terms: "terms",
+    investorConfirmed: "investor_confirmed", founderConfirmed: "founder_confirmed" };
+  async function rows(query, ms = 4500) {
+    const { data, error } = await query.abortSignal(AbortSignal.timeout(ms));
+    if (error) throw error;
+    return data;
+  }
+  /* demo: the same steps the database allows (012_investors.sql → deals_guard), kept loose */
+  function demoDealUpdate(deal, patch, actor) {
+    const next = { ...deal, ...patch, updated: new Date().toISOString() };
+    if (["declined", "withdrawn"].includes(deal.status) && next.status === "interest") {
+      Object.assign(next, { founderContact: null, meetingAt: null, amount: null, equity: null, terms: null, offeredBy: null,
+        investorConfirmed: false, founderConfirmed: false });
+    }
+    if (next.status === "offer" && ("amount" in patch || "equity" in patch || deal.status !== "offer")) next.offeredBy = actor;
+    if (next.status === "agreed" && next.investorConfirmed && next.founderConfirmed) next.status = "invested";
+    return next;
+  }
+
+  const Invest = {
+    /* investor profile: { interests: [field codes or text], ticketMin, ticketMax, city, bio } */
+    async getProfile() {
+      const userId = await projectOwner();
+      if (!sb) return store.get("investor_profile:" + userId, null);
+      const data = await rows(sb.from("investor_profiles").select("interests,ticket_min,ticket_max,city,bio,updated_at").eq("user_id", userId).maybeSingle());
+      return data && { interests: data.interests || [], ticketMin: number(data.ticket_min), ticketMax: number(data.ticket_max),
+        city: data.city, bio: data.bio, updated: data.updated_at };
+    },
+    async saveProfile(profile) {
+      const userId = await projectOwner();
+      if (!sb) { store.set("investor_profile:" + userId, profile); return profile; }
+      await rows(sb.from("investor_profiles").upsert({ user_id: userId, interests: profile.interests, ticket_min: number(profile.ticketMin),
+        ticket_max: number(profile.ticketMax), city: profile.city || null, bio: profile.bio || null }, { onConflict: "user_id" }), 8000);
+      return profile;
+    },
+
+    /* the founder's listing of one of their projects, or null */
+    async getListing(projectId) {
+      const userId = await projectOwner();
+      if (!sb) { const item = store.get("listings", {})[projectId]; return item && item.founderId === userId ? item : null; }
+      return listingFromRow(await rows(sb.from("project_listings").select(LISTING_COLUMNS).eq("founder_id", userId).eq("project_id", projectId).maybeSingle()));
+    },
+    async saveListing(listing) {
+      const userId = await projectOwner();
+      if (!sb) {
+        const all = store.get("listings", {});
+        const now = new Date().toISOString();
+        const saved = { ...all[listing.projectId], ...listing, founderId: userId, status: listing.status || "open",
+          created: all[listing.projectId]?.created || now, updated: now };
+        store.set("listings", { ...all, [listing.projectId]: saved });
+        return saved;
+      }
+      return listingFromRow(await rows(sb.from("project_listings").upsert(listingRow(listing, userId), { onConflict: "project_id" })
+        .select(LISTING_COLUMNS).single(), 8000));
+    },
+    /* open listings for investors, newest first */
+    async openListings() {
+      await projectOwner();
+      if (!sb) return Object.values(store.get("listings", {})).filter(item => item.status === "open").sort((a, b) => (b.updated || "").localeCompare(a.updated || ""));
+      return (await rows(sb.from("project_listings").select(LISTING_COLUMNS).eq("status", "open").order("updated_at", { ascending: false }))).map(listingFromRow);
+    },
+    /* one listing the user may see: open, or one they have a deal on */
+    async listing(projectId) {
+      await projectOwner();
+      if (!sb) return store.get("listings", {})[projectId] || null;
+      if (!UUID.test(String(projectId))) return null;
+      return listingFromRow(await rows(sb.from("project_listings").select(LISTING_COLUMNS).eq("project_id", projectId).maybeSingle()));
+    },
+    /* monthly numbers of a listed project, when its founder shows them */
+    async listingMetrics(listing) {
+      await projectOwner();
+      if (!sb) return store.get("metrics:" + listing.founderId + ":" + listing.projectId, []).sort((a, b) => a.month.localeCompare(b.month));
+      const data = await rows(sb.from("project_metrics").select("month,subscribers,revenue").eq("project_id", listing.projectId).order("month"));
+      return data.map(row => ({ month: row.month, subscribers: Number(row.subscribers), revenue: Number(row.revenue) }));
+    },
+
+    /* every deal the user is part of (as investor or founder), latest change first */
+    async myDeals() {
+      const userId = await projectOwner();
+      if (!sb) return store.get("deals", []).filter(deal => [deal.investorId, deal.founderId].includes(userId)).sort((a, b) => b.updated.localeCompare(a.updated));
+      return (await rows(sb.from("deals").select(DEAL_COLUMNS).or(`investor_id.eq.${userId},founder_id.eq.${userId}`)
+        .order("updated_at", { ascending: false }))).map(dealFromRow);
+    },
+    async projectDeals(projectId) {
+      return (await Invest.myDeals()).filter(deal => deal.projectId === projectId);
+    },
+    /* the investor shows interest in a listing, with a note and the contact they share with the founder */
+    async requestDeal(listing, { message, contact }) {
+      const userId = await projectOwner();
+      if (!sb) {
+        const now = new Date().toISOString();
+        const deal = { id: crypto.randomUUID(), projectId: listing.projectId, founderId: listing.founderId, investorId: userId, projectName: listing.name,
+          status: "interest", message, investorContact: contact, founderContact: null, meetingAt: null, amount: null, equity: null, terms: null,
+          offeredBy: null, investorConfirmed: false, founderConfirmed: false, created: now, updated: now };
+        store.set("deals", [...store.get("deals", []), deal]);
+        return deal;
+      }
+      return dealFromRow(await rows(sb.from("deals").insert({ project_id: listing.projectId, founder_id: listing.founderId,
+        message: message || null, investor_contact: contact }).select(DEAL_COLUMNS).single(), 8000));
+    },
+    /* the next step of a deal: patch with status, meetingAt, amount, equity, terms, contacts or a confirmation */
+    async updateDeal(deal, patch) {
+      const userId = await projectOwner();
+      if (!sb) {
+        const all = store.get("deals", []);
+        const current = all.find(item => item.id === deal.id);
+        if (!current) throw Object.assign(new Error("Deal not found"), { code: "PGRST116" });
+        const next = demoDealUpdate(current, patch, current.investorId === userId ? "investor" : "founder");
+        store.set("deals", all.map(item => (item.id === deal.id ? next : item)));
+        return next;
+      }
+      const row = Object.fromEntries(Object.entries(patch).filter(([key]) => DEAL_FIELDS[key]).map(([key, value]) => [DEAL_FIELDS[key], value ?? null]));
+      return dealFromRow(await rows(sb.from("deals").update(row).eq("id", deal.id).select(DEAL_COLUMNS).single(), 8000));
+    },
+
+    /* listings the investor saved: [projectId] */
+    async watchlist() {
+      const userId = await projectOwner();
+      if (!sb) return store.get("watch:" + userId, []);
+      return (await rows(sb.from("investor_watchlist").select("project_id").eq("investor_id", userId))).map(row => row.project_id);
+    },
+    async toggleWatch(projectId) {
+      const userId = await projectOwner();
+      const saved = await Invest.watchlist();
+      const on = !saved.includes(projectId);
+      if (!sb) {
+        const next = on ? [...saved, projectId] : saved.filter(id => id !== projectId);
+        store.set("watch:" + userId, next);
+        return next;
+      }
+      if (on) await rows(sb.from("investor_watchlist").insert({ investor_id: userId, project_id: projectId }), 8000);
+      else await rows(sb.from("investor_watchlist").delete().eq("investor_id", userId).eq("project_id", projectId), 8000);
+      return on ? [...saved, projectId] : saved.filter(id => id !== projectId);
+    }
+  };
+
   /* ---------- Flask AI backend ---------- */
   const apiBase = () => CONFIG.API_BASE_URL || (/^https?:$/.test(location.protocol) ? location.origin : "");
   async function call(path, body, opts = {}) {
@@ -562,5 +719,6 @@ window.CONFIG = Object.assign({
   window.Store = store;
   window.AuthService = AuthService;
   window.DB = DB;
+  window.Invest = Invest;
   window.API = API;
 })();

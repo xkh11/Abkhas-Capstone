@@ -309,3 +309,30 @@
     gap: 14px;
   }
 }
+
+/* «أخرى»: type a field, «إضافة» puts it in the list */
+.profile-other-row {
+  display: flex;
+  gap: 10px;
+}
+
+.profile-other-row .input {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.profile-other-row .btn {
+  flex: none;
+  min-block-size: 44px;
+}
+
+.chip-custom input:checked + span {
+  border-style: dashed;
+}
+
+/* the email is shown, never changed */
+.input[readonly] {
+  background: var(--haze);
+  color: var(--muted);
+  cursor: not-allowed;
+}

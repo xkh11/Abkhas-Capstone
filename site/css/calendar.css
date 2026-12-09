@@ -137,6 +137,7 @@
 .kind-remind { --kind: var(--teal); }
 .kind-requirement { --kind: var(--emerald); }
 .kind-official { --kind: #9B3D2E; }
+.kind-deal { --kind: #B8893F; }
 
 .calendar-dots i[class*="kind-"],
 .calendar-dot[class*="kind-"] {
@@ -227,6 +228,12 @@
 .calendar-tag.kind-official {
   background: #9B3D2E;
   color: #fff;
+}
+
+.calendar-tag.kind-deal {
+  background: #F6E7C8;
+  color: #6B4A12;
+  text-decoration: none;
 }
 
 .calendar-event-official {

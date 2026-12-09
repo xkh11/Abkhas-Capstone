@@ -245,7 +245,7 @@
     const el = document.getElementById("topnav");
     if (!el) return;
     const signedIn = Boolean(AuthService.current());
-    const accountHref = signedIn ? "dashboard.html" : "register.html?v=shared-auth";
+    const accountHref = signedIn ? homePage() : "register.html?v=shared-auth";
     const accountLabel = t(signedIn ? "landing.workspace" : "nav.start");
     const loginLink = signedIn ? "" : `<a class="btn btn-ghost btn-sm hide-sm" href="login.html">${t("nav.login")}</a>`;
     el.innerHTML = `<div class="container">
@@ -309,13 +309,28 @@
     ["calendar.html", "side.calendar", "calendar", "calendar"],
     ["market.html?v=workspace-design", "side.market", "layers", "market"]
   ];
+  /* an investor (an individual, user_metadata.type = "investor") has their own workspace */
+  const INVESTOR_LINKS = [
+    ["investor.html", "side.overview", "home", "investor"],
+    ["opportunities.html", "side.opportunities", "target", "opportunities"],
+    ["portfolio.html", "side.portfolio", "money", "portfolio"],
+    ["opportunities.html?saved=1", "side.saved", "star", "saved"],
+    ["calendar.html", "side.calendar", "calendar", "calendar"],
+    ["market.html?v=workspace-design", "side.market", "layers", "market"]
+  ];
+  const isInvestor = () => AuthService.current()?.type === "investor";
+  const homePage = () => (isInvestor() ? "investor.html" : "dashboard.html");
+  const FOUNDER_PAGES = ["dashboard.html", "projects.html", "submit-idea.html", "analysis.html", "requirements.html",
+    "project-dashboard.html", "project-workspace.html", "roadmap.html"];
+  const INVESTOR_PAGES = ["investor.html", "opportunities.html", "opportunity.html", "portfolio.html"];
   const ACCOUNT_LINKS = [
     ["settings.html?v=workspace-design", "side.settings", "gear", "settings"]
   ];
   function renderShell() {
     const side = document.getElementById("sidebar");
     if (!side) return;
-    const active = document.body.dataset.nav;
+    let active = document.body.dataset.nav;
+    if (active === "opportunities" && new URLSearchParams(location.search).get("saved") === "1") active = "saved";
     const user = AuthService.current() || {};
     const brandedWorkspace = document.body.classList.contains("workspace-branded");
     const brand = brandedWorkspace
@@ -325,10 +340,10 @@
       `<a href="${href}" data-side-page="${id}" class="${active === id ? "active" : ""}"${active === id ? ' aria-current="page"' : ""}>${icon(symbol, 19)}<span>${t(key)}</span></a>`
     ).join("");
     side.innerHTML = `<div class="sadu-edge sadu" aria-hidden="true"></div>
-      <div class="side-head"><a class="brand" href="dashboard.html">${brand}</a>
+      <div class="side-head"><a class="brand" href="${homePage()}">${brand}</a>
         <button class="side-close" type="button" data-side-close aria-label="${t("side.close")}">${icon("panel", 16)}</button></div>
       <nav class="side-nav" aria-label="${t("nav.menu")}">
-        ${sideLinks(WORKSPACE_LINKS)}
+        ${sideLinks(isInvestor() ? INVESTOR_LINKS : WORKSPACE_LINKS)}
         <div class="side-account">
           ${sideLinks(ACCOUNT_LINKS)}
           <a href="#" data-logout>${icon("logout", 19)}<span>${t("side.logout")}</span></a>
@@ -459,6 +474,12 @@
       location.replace("login.html?next=" + encodeURIComponent(location.pathname.split("/").pop() + location.search));
       return false;
     }
+    // each account type stays in its own workspace
+    const page = location.pathname.split("/").pop() || "index.html";
+    if (AuthService.current() && document.body.dataset.auth === "required") {
+      if (isInvestor() && FOUNDER_PAGES.includes(page)) { location.replace("investor.html"); return false; }
+      if (!isInvestor() && INVESTOR_PAGES.includes(page)) { location.replace("dashboard.html"); return false; }
+    }
     return true;
   }
 
@@ -585,5 +606,5 @@
   };
 
   window.W = { t, lang: () => lang, onLang, textPreferences, setTextPreference, icon, esc, fmt, L, qs, cats, catByCode, catName, monthName, currentCat, badge, statusBadge, toast,
-    priceLabel, arabicLabel, pct, evaluate, scores, suggestedPrice, suggestCategory, gauge, lineChart, hbars, recommendations, retrieve, boot, applyLang, D, mountChat, msgHtml, askAssistant, dates };
+    priceLabel, arabicLabel, pct, evaluate, scores, suggestedPrice, suggestCategory, gauge, lineChart, hbars, recommendations, retrieve, boot, applyLang, D, mountChat, msgHtml, askAssistant, dates, isInvestor, homePage };
 })();

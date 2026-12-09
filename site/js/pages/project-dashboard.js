@@ -61,54 +61,129 @@ W.boot(async function () {
   }
   await loadMetrics();
 
+  /* ---------- the project shown to investors (supabase/012_investors.sql) ---------- */
+  let listing = null;          // what investors see about this project, or null when it is not shown
+  let deals = [];              // investors' requests on it
+  let investError = "";
+  let editingListing = false;
+  async function loadInvest() {
+    try {
+      [listing, deals] = await Promise.all([Invest.getListing(project.id), Invest.projectDeals(project.id)]);
+      investError = "";
+    } catch (error) {
+      listing = null;
+      deals = [];
+      investError = Deals.needsSetup(error) ? Deals.SETUP : "تعذّر تحميل عرض المشروع للمستثمرين.";
+    }
+  }
+  await loadInvest();
+
   const category = catByCode(project.category);
   const answers = project.intake?.answers || {};
   const price = project.improvement?.price ?? (category ? suggestedPrice(category)?.value : null) ?? null;
   const monthLabel = key => { const [y, m] = key.split("-").map(Number); return `${MONTHS[m - 1]} ${y}`; };
   const money = value => `${fmt(Math.round(value))} ريال`;
 
-  /* ---------- charts: one series each, so the title names it (no legend); hover/focus shows the month's value ---------- */
-  function niceMax(value, whole) {
-    const raw = Math.max(value, 1) / 4;
-    const power = 10 ** Math.floor(Math.log10(raw));
-    const step = [1, 2, 2.5, 5, 10].map(n => n * power).find(n => n >= raw && (!whole || Number.isInteger(n)));
-    return Math.max(whole ? 1 : step, step) * 4;
-  }
-  function chartHtml(kind, rows, key, { title, format, color }) {
-    if (!rows.length) {
-      return `<div class="pd-chart-empty" role="status">${icon("chart", 22)}<p>سجّل أرقام أول شهر تحت عشان يظهر الرسم.</p></div>`;
-    }
-    const w = 640, h = 230, pl = 56, pr = 14, pt = 14, pb = 30;
-    const max = niceMax(Math.max(...rows.map(row => row[key])), key === "subscribers");
-    const band = (w - pl - pr) / rows.length;
-    const cx = i => pl + band * i + band / 2;
-    const y = v => pt + (1 - v / max) * (h - pt - pb);
-    const ticks = [0, .25, .5, .75, 1].map(f => max * f);
-    const grid = ticks.map(v => `<line x1="${pl}" x2="${w - pr}" y1="${y(v)}" y2="${y(v)}" class="pd-grid"/>
-      <text x="${pl - 8}" y="${y(v) + 4}" text-anchor="end" class="pd-axis">${esc(fmt(Math.round(v)))}</text>`).join("");
-    const every = Math.ceil(rows.length / 8);   // at most ~8 month labels so they never collide
-    const labels = rows.map((row, i) => i % every ? "" : `<text x="${cx(i)}" y="${h - 9}" text-anchor="middle" class="pd-axis">${esc(MONTHS[Number(row.month.slice(5, 7)) - 1])} ${row.month.slice(2, 4)}</text>`).join("");
-    let marks;
-    if (kind === "bar") {
-      const bw = Math.min(42, band - 6);
-      marks = rows.map((row, i) => {
-        const top = y(row[key]), height = Math.max(0, y(0) - top), r = Math.min(4, height);
-        const x0 = cx(i) - bw / 2;
-        // rounded data-end (top), square at the baseline
-        return `<path d="M${x0} ${y(0)} V${top + r} Q${x0} ${top} ${x0 + r} ${top} H${x0 + bw - r} Q${x0 + bw} ${top} ${x0 + bw} ${top + r} V${y(0)} Z" fill="${color}"/>`;
-      }).join("");
+  const chartHtml = (kind, rows, key, options) => Deals.chartHtml(kind, rows, key, options);
+
+  function listingHtml() {
+    const open = listing?.status === "open";
+    const status = listing ? `<span class="pd-listing-status${open ? "" : " is-closed"}">${open ? `${icon("check", 13)} معروض للمستثمرين` : "العرض موقوف"}</span>` : "";
+    const head = `<div class="card-head"><div><h2 id="pd-list-title">عرض المشروع للمستثمرين ${status}</h2>
+        <p class="small muted" style="margin:0">المستثمرون الأفراد في أبخص يشوفون الملخص اللي تختاره هنا فقط، وتفاصيل مشروعك تبقى خاصة فيك.</p></div>
+        ${listing && !editingListing ? `<button class="icon-btn profile-edit" type="button" data-edit-listing aria-label="تعديل عرض المشروع" title="تعديل">${icon("edit", 18)}</button>` : ""}</div>`;
+    if (investError) return `<section class="card" aria-labelledby="pd-list-title">${head}<p class="pd-error" role="alert">${esc(investError)}</p></section>`;
+    let body;
+    if (!listing || editingListing) {
+      const item = listing || { pitch: answers.desc || project.desc || "", ask: null, equity: null, useOfFunds: "", showMetrics: true };
+      body = `<form class="pd-listing-form" data-listing novalidate>
+          <div class="field"><label for="pd-pitch">ملخص المشروع للمستثمرين</label>
+            <textarea class="input" id="pd-pitch" name="pitch" rows="3" maxlength="600" required>${esc(item.pitch || "")}</textarea>
+            <span class="error-text">اكتب ملخص قصير عن المشروع.</span></div>
+          <div class="pd-listing-grid">
+            <div class="field"><label for="pd-ask">المبلغ المطلوب (ريال)</label>
+              <input class="input ltr" id="pd-ask" name="ask" inputmode="numeric" autocomplete="off" placeholder="مثال: 250000" value="${esc(item.ask ?? "")}" required>
+              <span class="error-text">اكتب مبلغ أكبر من صفر.</span></div>
+            <div class="field"><label for="pd-equity">الحصة اللي تعرضها (٪)</label>
+              <input class="input ltr" id="pd-equity" name="equity" inputmode="decimal" autocomplete="off" placeholder="مثال: 10" value="${esc(item.equity ?? "")}" required>
+              <span class="error-text">الحصة بين 0.1 و 100.</span></div>
+          </div>
+          <p class="small muted" data-valuation></p>
+          <div class="field"><label for="pd-funds">وش بتسوي بالتمويل؟ <span class="muted">(اختياري)</span></label>
+            <textarea class="input" id="pd-funds" name="useOfFunds" rows="2" maxlength="600" placeholder="مثال: توظيف مطوّرَين وتسويق في الرياض وجدة">${esc(item.useOfFunds || "")}</textarea></div>
+          <label class="check-row"><input type="checkbox" name="showMetrics" ${item.showMetrics ? "checked" : ""}> اعرض أرقام المشتركين والإيراد الشهرية للمستثمرين</label>
+          <div class="row">
+            <button class="btn btn-primary" type="submit">${listing ? "حفظ التعديل" : "اعرض مشروعي للمستثمرين"}</button>
+            ${listing ? `<button class="btn btn-ghost" type="button" data-cancel-listing>إلغاء</button>` : ""}
+          </div>
+        </form>`;
     } else {
-      const d = rows.map((row, i) => `${i ? "L" : "M"}${cx(i).toFixed(1)} ${y(row[key]).toFixed(1)}`).join(" ");
-      marks = `<path d="${d}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>` +
-        rows.map((row, i) => `<circle cx="${cx(i)}" cy="${y(row[key])}" r="4" fill="${color}" stroke="var(--paper)" stroke-width="2"/>`).join("");
+      const value = Deals.valuation(listing.ask, listing.equity);
+      body = `<dl class="pd-listing-summary">
+          <div><dt>المطلوب</dt><dd>${esc(Deals.money(listing.ask))}</dd></div>
+          <div><dt>مقابل</dt><dd>${esc(fmt(listing.equity))}٪</dd></div>
+          <div><dt>التقييم الضمني</dt><dd>${value ? esc(Deals.money(value)) : "—"}</dd></div>
+        </dl>
+        <p style="margin:0 0 14px">${esc(listing.pitch)}</p>
+        <div class="row"><button class="btn btn-outline btn-sm" type="button" data-listing-status="${open ? "closed" : "open"}">${open ? "أوقف العرض" : "أعد فتح العرض"}</button></div>`;
     }
-    const hits = rows.map((row, i) => `<rect class="pd-hit" x="${pl + band * i}" y="${pt}" width="${band}" height="${h - pt - pb}" tabindex="0"
-      data-tip="${esc(monthLabel(row.month.slice(0, 7)))}: ${esc(format(row[key]))}" data-x="${(cx(i) / w * 100).toFixed(2)}" data-y="${(y(row[key]) / h * 100).toFixed(2)}"
-      aria-label="${esc(monthLabel(row.month.slice(0, 7)))}: ${esc(format(row[key]))}"/>`).join("");
-    return `<div class="pd-chart">
-        <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}" style="direction:ltr">${grid}${labels}${marks}${hits}</svg>
-        <div class="pd-tip" role="status" hidden></div>
-      </div>`;
+    const waiting = deals.filter(deal => Deals.needsMe(deal, "founder")).length;
+    const requests = listing ? `<div class="inv-section">
+        <h3 style="margin:0 0 10px">طلبات المستثمرين${deals.length ? ` (${fmt(deals.length)})` : ""}${waiting ? ` · <span class="deal-badge">${icon("bell", 13)} ${fmt(waiting)} بانتظار ردك</span>` : ""}</h3>
+        ${deals.length ? `<div class="deal-list">${deals.map(deal => Deals.cardHtml(deal, "founder")).join("")}</div>`
+          : `<p class="muted" style="margin:0">${open ? "ما وصلك طلبات للحين. أول ما يهتم مستثمر بمشروعك يظهر طلبه هنا." : "العرض موقوف، فما يشوفه المستثمرون الجدد."}</p>`}
+      </div>` : "";
+    return `<section class="card" aria-labelledby="pd-list-title">${head}${body}${requests}</section>`;
+  }
+
+  function bindListing() {
+    content.querySelector("[data-edit-listing]")?.addEventListener("click", () => { editingListing = true; render(); content.querySelector("#pd-pitch")?.focus(); });
+    content.querySelector("[data-cancel-listing]")?.addEventListener("click", () => { editingListing = false; render(); });
+    content.querySelector("[data-listing-status]")?.addEventListener("click", async event => {
+      event.currentTarget.disabled = true;
+      try {
+        listing = await Invest.saveListing({ ...listing, status: event.currentTarget.dataset.listingStatus });
+        toast(listing.status === "open" ? "رجع مشروعك يظهر للمستثمرين." : "أوقفت عرض المشروع. الطلبات الحالية تبقى.");
+      } catch (error) {
+        toast(Deals.errorText(error), "err");
+      }
+      render();
+    });
+    const form = content.querySelector("[data-listing]");
+    if (form) {
+      const { pitch, ask, equity, useOfFunds, showMetrics } = form.elements;
+      const showValue = () => {
+        const v = Deals.valuation(Deals.toNumber(ask.value), Deals.toNumber(equity.value));
+        form.querySelector("[data-valuation]").textContent = v ? `التقييم الضمني لمشروعك: ${Deals.money(v)}` : "";
+      };
+      showValue();
+      ask.addEventListener("input", showValue);
+      equity.addEventListener("input", showValue);
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        const a = Deals.toNumber(ask.value), e = Deals.toNumber(equity.value);
+        const bad = [[pitch, !pitch.value.trim()], [ask, !(a > 0)], [equity, !(e >= 0.1 && e <= 100)]];
+        bad.forEach(([input, wrong]) => input.closest(".field").classList.toggle("invalid", wrong));
+        const first = bad.find(([, wrong]) => wrong);
+        if (first) { first[0].focus(); return; }
+        form.querySelector('[type="submit"]').disabled = true;
+        try {
+          listing = await Invest.saveListing({
+            projectId: project.id, name: project.name || "مشروع", pitch: pitch.value.trim(), category: project.category || null,
+            city: answers.city || project.details?.city || null, price, ask: a, equity: e, useOfFunds: useOfFunds.value.trim(),
+            showMetrics: showMetrics.checked, launchedAt, status: listing?.status || "open"
+          });
+          editingListing = false;
+          toast(deals.length ? "تم حفظ التعديل." : "مشروعك صار معروض للمستثمرين.");
+        } catch (error) {
+          form.querySelector('[type="submit"]').disabled = false;
+          toast(Deals.errorText(error), "err");
+          return;
+        }
+        render();
+      });
+    }
+    Deals.bind(content, { deals, role: "founder", contact: () => Deals.myContact(), onChange: async () => { await loadInvest(); render(); } });
   }
 
   /* ---------- investors suggested for the project's field ---------- */
@@ -215,6 +290,7 @@ W.boot(async function () {
                 <td><button class="icon-btn" type="button" data-delete-month="${esc(row.month)}" aria-label="حذف ${esc(monthLabel(row.month.slice(0, 7)))}">${icon("trash", 16)}</button></td></tr>`).join("")}</tbody>
             </table></div>` : ""}
           </section>
+          ${listingHtml()}
           ${investorsHtml()}
         </div>
       </div>`;
@@ -222,21 +298,8 @@ W.boot(async function () {
   }
 
   function bind() {
-    content.querySelectorAll(".pd-chart").forEach(chart => {
-      const tip = chart.querySelector(".pd-tip");
-      const show = hit => {
-        tip.textContent = hit.dataset.tip;
-        tip.style.left = hit.dataset.x + "%";
-        tip.style.top = hit.dataset.y + "%";
-        tip.hidden = false;
-      };
-      chart.querySelectorAll(".pd-hit").forEach(hit => {
-        hit.addEventListener("pointerenter", () => show(hit));
-        hit.addEventListener("focus", () => show(hit));
-        hit.addEventListener("pointerleave", () => { tip.hidden = true; });
-        hit.addEventListener("blur", () => { tip.hidden = true; });
-      });
-    });
+    Deals.bindCharts(content);
+    bindListing();
 
     const form = content.querySelector("[data-metric]");
     const { month, subscribers, revenue } = form.elements;

@@ -23,7 +23,9 @@ W.boot(function () {
   }));
   const go = () => {
     const next = qs("next");
-    location.href = next && /^[\w-]+\.html(?:[?#]|$)/.test(next) ? next : "welcome.html";
+    // an investor starts at their own page; a founder at the welcome page
+    const home = AuthService.current()?.type === "investor" ? "investor.html" : "welcome.html";
+    location.href = next && /^[\w-]+\.html(?:[?#]|$)/.test(next) ? next : home;
   };
 
   const required = "common.required";

@@ -20,6 +20,7 @@ W.boot(async function () {
   const matches = idea => (filter.stage === "all" || stageOf(idea) === filter.stage)
     && (!filter.category || idea.category === filter.category)
     && (!filter.name || String(idea.name || "").toLowerCase().includes(filter.name.toLowerCase()));
+  let dealAlerts = [];  // investors' requests waiting for this founder (supabase/012_investors.sql)
   let reminders = [];   // calendar events with «ذكرني» (calendar.html) and requirement bells (requirements.html)
   let loading = true;
   let failure = "";
@@ -103,7 +104,12 @@ W.boot(async function () {
       return;
     }
 
-    const notifications = ideas.slice(0, 4).map(idea => {
+    const investorAlerts = dealAlerts.map(deal => `<li><a class="dashboard-alert" href="project-dashboard.html?id=${encodeURIComponent(deal.projectId)}">
+        <span class="dashboard-alert-icon" aria-hidden="true">${icon("money", 17)}</span>
+        <span><strong>${esc(deal.status === "interest" ? "مستثمر مهتم بمشروعك" : deal.status === "offer" ? "وصلك عرض استثمار" : "أكّد إتمام الاستثمار")}</strong>
+          <span class="muted">${esc(deal.investorContact?.name || "")}${deal.investorContact?.name ? " · " : ""}${esc(deal.projectName || "")}</span></span>
+      </a></li>`);
+    const notifications = [...investorAlerts, ...ideas.slice(0, 4).map(idea => {
       const completed = idea.status === "done";
       const href = resume(idea);
       const state = completed ? "dash.alertDone" : "dash.alertDraft";
@@ -111,7 +117,7 @@ W.boot(async function () {
         <span class="dashboard-alert-icon" aria-hidden="true">${icon(completed ? "check" : "doc", 17)}</span>
         <span><strong>${esc(t(state))}</strong><span class="muted">${esc(idea.name)}</span></span>
       </a></li>`;
-    });
+    })];
     /* Home page tracker: five stages every project goes through, the furthest one reached, and what to do next */
     const projectRows = ideas.slice(0, 4).map(idea => {
       const category = catByCode(idea.category);
@@ -232,11 +238,20 @@ W.boot(async function () {
     if (!loading) render();
   }
 
+  /* requests from investors that wait for the founder: a new interest, an offer, or confirming the investment */
+  async function loadDealAlerts() {
+    const me = AuthService.current()?.id;
+    const waits = deal => deal.status === "interest" || (deal.status === "offer" && deal.offeredBy === "investor") || (deal.status === "agreed" && !deal.founderConfirmed);
+    dealAlerts = (await Invest.myDeals().catch(() => [])).filter(deal => deal.founderId === me && waits(deal)).slice(0, 4);
+    if (dealAlerts.length && !loading) render();
+  }
+
   async function loadProjects() {
     loading = true;
     failure = "";
     render();
     if (!projectsPage) void loadReminders();
+    if (!projectsPage) void loadDealAlerts();
     try {
       ideas = await DB.listIdeas();
       reqDone = await DB.checklistCounts("req").catch(() => ({}));

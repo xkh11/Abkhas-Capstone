@@ -5,8 +5,8 @@ W.boot(async function () {
   const CATEGORIES = [["meeting", "اجتماع"], ["deadline", "موعد نهائي"], ["task", "مهمة"], ["followup", "متابعة"], ["other", "أخرى"]];
   const categoryName = code => (CATEGORIES.find(([value]) => value === code) || CATEGORIES[4])[1];
   // the four kinds of marks on a day, in the legend's order
-  const KINDS = [["event", "حدث"], ["requirement", "متطلب حكومي"], ["official", "يوم رسمي"]];
-  const kindOf = event => event.kind === "official" ? "official" : event.kind === "requirement" ? "requirement" : "event";
+  const KINDS = [["event", "حدث"], ["requirement", "متطلب حكومي"], ["deal", "اجتماع استثمار"], ["official", "يوم رسمي"]];
+  const kindOf = event => ["official", "requirement", "deal"].includes(event.kind) ? event.kind : "event";
 
   const opened = qs("date") && /^\d{4}-\d{2}-\d{2}$/.test(qs("date")) ? new Date(qs("date") + "T00:00") : new Date();
   let cursor = startOfDay(opened);       // a day inside the shown month
@@ -50,7 +50,15 @@ W.boot(async function () {
     saved.forEach(event => {
       event.done = event.kind === "requirement" && Boolean(done[event.projectId]?.includes(String(event.requirement)));
     });
-    events = [...dates.official(from, to), ...saved];
+    // meetings agreed with an investor or a founder (supabase/012_investors.sql), read-only here
+    const me = AuthService.current()?.id;
+    const meetings = (await Invest.myDeals().catch(() => []))
+      .filter(deal => deal.meetingAt && Deals.isActive(deal) && deal.meetingAt >= from.toISOString() && deal.meetingAt < to.toISOString())
+      .map(deal => ({ id: "deal-" + deal.id, start: deal.meetingAt, kind: "deal", readOnly: true, link: deal.investorId === me
+        ? `opportunity.html?id=${encodeURIComponent(deal.projectId)}` : `project-dashboard.html?id=${encodeURIComponent(deal.projectId)}`,
+        title: deal.investorId === me ? `اجتماع مع رائد أعمال «${deal.projectName || "مشروع"}»`
+          : `اجتماع مع المستثمر ${deal.investorContact?.name || ""} عن «${deal.projectName || "مشروعك"}»` }));
+    events = [...dates.official(from, to), ...saved, ...meetings];
     render();
   }
 
@@ -61,6 +69,7 @@ W.boot(async function () {
     const tags = [
       event.kind === "official" ? `<span class="calendar-tag kind-official">يوم رسمي</span>` : "",
       event.kind === "requirement" ? `<span class="calendar-tag kind-requirement">متطلب حكومي</span>` : "",
+      event.kind === "deal" ? `<a class="calendar-tag kind-deal" href="${esc(event.link)}">${icon("money", 13)} اجتماع استثمار</a>` : "",
       event.kind === "event" ? `<span class="calendar-tag">${esc(event.category === "other" && event.categoryLabel ? event.categoryLabel : categoryName(event.category))}</span>` : "",
       event.projectId && projectName(event.projectId) ? `<span class="calendar-tag">${icon("bulb", 13)} ${esc(projectName(event.projectId))}</span>` : "",
       event.done ? `<span class="calendar-tag kind-done">${icon("check", 13)} تم الإجراء</span>` : "",
