@@ -1,3 +1,4 @@
+from pathlib import Path
 from datetime import date
 from official_faq import OfficialFAQ,CHECKED
 from test_engine import make
@@ -90,7 +91,7 @@ def test_launch_readiness_stays_out_of_invoice_evidence(protocol):
 
 def test_sdb_card_from_official_page():
     import json
-    rows={r['id']:r for r in json.load(open('official_faq.json',encoding='utf-8'))}
+    rows={r['id']:r for r in json.load(open(Path(__file__).with_name('official_faq.json'),encoding='utf-8'))}
     r=rows['SDB_ENTREPRENEURS_FINANCING']
     assert r['url'].startswith('https://www.sdb.gov.sa/') and r['checked_on']=='2026-12-07'
     assert all(x in r['ar'] and x in r['en'] for x in ('50,000','500,000','9%','2%'))

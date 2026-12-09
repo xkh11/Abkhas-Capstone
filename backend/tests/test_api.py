@@ -203,3 +203,19 @@ def test_outside_exhibition_a_conversation_never_times_out(setup):
     client, assistant, _ = setup
     cid = client.post('/api/assistant', json={'question': 'q1'}).json()['conversation_id']
     assert client.post('/api/assistant', json={'question': 'q2', 'conversation_id': cid}).json()['conversation_id'] == cid
+
+
+def test_a_database_failure_costs_the_memory_not_the_answer():
+    class BrokenStore(MemoryStore):
+        kind = 'supabase'
+        def _down(self, *a, **k): raise OSError('connection refused')
+        known = start = add = recent = _down
+    client = TestClient(create_app(FakeAssistant(), FakeRecommender(), BrokenStore(), environ={}, rate_per_min=100))
+    r = client.post('/api/assistant', json={'question': 'سؤال', 'conversation_id': '6f1c2b1e-0000-4000-8000-000000000000'})
+    assert r.status_code == 200 and r.json()['status'] == 'answered' and r.json()['conversation_id'] is None
+
+
+def test_signup_is_not_blocked_when_the_email_check_has_no_database(setup):
+    client, _, _ = setup
+    r = client.post('/api/auth/email-availability', json={'email': 'a@b.co'})
+    assert r.status_code == 200 and r.json() == {'available': True}

@@ -198,7 +198,7 @@ def test_no_market_claims_beyond_the_card():
     # «منافسة عالمية قوية» and «مشبع عالميًا» were not in the card; the card now gives the non-Saudi count instead
     import json, grounded_text
     assert 'saturation' in grounded_text.SYSTEM
-    sec = [x for x in json.load(open('model_cards.json', encoding='utf-8')) if x['id'] == 'MODEL_SEC'][0]
+    sec = [x for x in json.load(open(Path(__file__).with_name('model_cards.json'), encoding='utf-8')) if x['id'] == 'MODEL_SEC'][0]
     assert 'منها 9 سعودية و74 غير سعودية' in sec['ar'] and '74 are not' in sec['en']
 
 

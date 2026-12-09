@@ -57,7 +57,7 @@ class PostgresStore:
 
     def _connect(self):
         # shortcut: one connection per call, fine for a demo; use psycopg_pool when traffic grows
-        return self.psycopg.connect(self.url, connect_timeout=10)
+        return self.psycopg.connect(self.url, connect_timeout=4)  # a dead database must not hold a visitor for long
 
     def start(self, user_id=None):
         with self._connect() as c:

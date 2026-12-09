@@ -1,12 +1,25 @@
+# Python
 .venv/
 __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
+
+# Secrets: names only go in .env.example
 .env
 *.env
-.DS_Store
-__MACOSX/
-.vscode/
-.cache/
+.env.*
+!.env.example
+
+# Built at runtime
 rag/.index_cache.joblib
+.cache/
 *.log
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+__MACOSX/
+.superpowers/
+.claude/settings.local.json

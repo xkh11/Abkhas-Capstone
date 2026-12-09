@@ -136,35 +136,41 @@ def create_app(assistant=None, recommender=None, store=None, environ=os.environ,
     def email_availability(body: RegistrationEmail, request: Request):
         if limited(request, 'email-availability'):
             raise HTTPException(429, 'Too many email checks')
+        # This check only warns early. Supabase's signUp still refuses an email that is taken (site/js/api.js register),
+        # so without the database the form goes on instead of blocking every signup.
         database_url = environ.get('DATABASE_URL')
-        if not database_url:
-            raise HTTPException(503, 'Email verification is unavailable')
         try:
-            available = not registered_email(database_url, body.email)
+            available = not registered_email(database_url, body.email) if database_url else True
         except Exception:
-            raise HTTPException(503, 'Email verification is unavailable') from None
+            available = True
         return JSONResponse({'available': available}, headers={'Cache-Control': 'no-store'})
+
+    def safe(call, default=None):
+        try:
+            return call()
+        except Exception:  # a database hiccup costs the conversation memory, never the answer
+            return default
 
     @app.post('/api/assistant')
     def ask(q: Question, request: Request):
-        cid = q.conversation_id if q.conversation_id and store.known(q.conversation_id) else None
+        cid = q.conversation_id if q.conversation_id and safe(lambda: store.known(q.conversation_id), False) else None
         if cid and idle and clock() - seen.get(cid, 0) > idle:
             cid = None  # a new visitor: their follow-up must not be read against the last visitor's questions
         if limited(request):
             return unavailable(q.role, cid, 'rate_limited', 429)
         if assistant.state != 'ready':
             return unavailable(q.role, cid, assistant.state)
-        cid = cid or store.start()
-        history = store.recent(cid, HISTORY)
+        cid = cid or safe(store.start)
+        history = safe(lambda: store.recent(cid, HISTORY), []) if cid else []
         try:
             r = assistant.ask(q.question.strip(), history, q.role, q.context)
         except Exception:
             return unavailable(q.role, cid, 'error', 500)
         if r is None:
             return unavailable(q.role, cid, 'busy')
-        if r['status'] != 'unavailable' and r['answer']:
-            store.add(cid, 'user', q.question.strip())
-            store.add(cid, 'assistant', r['answer'], r['status'], r['sources'])
+        if cid and r['status'] != 'unavailable' and r['answer']:
+            safe(lambda: store.add(cid, 'user', q.question.strip()))
+            safe(lambda: store.add(cid, 'assistant', r['answer'], r['status'], r['sources']))
             if len(seen) > 5000:
                 seen.clear()  # shortcut: forgets every conversation's time at once; fine for one stand
             seen[cid] = clock()
