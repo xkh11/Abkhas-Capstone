@@ -6,15 +6,10 @@ W.boot(function () {
     const notif = Store.get("notif", { n1: true, n2: false });
     content.innerHTML = `
       <header class="page-head frontend-workspace-head"><div>
-        <p class="frontend-eyebrow">${t("settings.account")}</p><h1>${t("settings.title")}</h1>
-        <p class="muted">تحكّم في بيانات حسابك، وتفضيلات العرض والتنبيهات.</p>
+        <h1>${t("settings.title")}</h1>
+        <p class="muted">تحكّم في تفضيلات العرض والتنبيهات.</p>
       </div></header>
       <div class="settings-sections">
-        <section><h2>${t("settings.account")}</h2>
-          <div class="workspace-tabs">
-            <a class="btn btn-outline" href="founder-profile.html">${t("accountProfile.title")}</a>
-          </div>
-        </section>
         <section>
           <h2>${W.L({ ar: "سهولة الوصول", en: "Accessibility" })}</h2>
           <div class="row-between">

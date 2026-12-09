@@ -46,6 +46,10 @@ W.boot(async function () {
         ? "جدول التقويم يحتاج تفعيل في Supabase (الملفين 006 و007 في مجلد supabase)."
         : "تعذّر تحميل أحداثك. تحقّق من الاتصال وحاول مرة ثانية.";
     }
+    const done = await DB.checklistDone("req").catch(() => ({}));
+    saved.forEach(event => {
+      event.done = event.kind === "requirement" && Boolean(done[event.projectId]?.includes(String(event.requirement)));
+    });
     events = [...dates.official(from, to), ...saved];
     render();
   }
@@ -59,9 +63,10 @@ W.boot(async function () {
       event.kind === "requirement" ? `<span class="calendar-tag kind-requirement">متطلب حكومي</span>` : "",
       event.kind === "event" ? `<span class="calendar-tag">${esc(event.category === "other" && event.categoryLabel ? event.categoryLabel : categoryName(event.category))}</span>` : "",
       event.projectId && projectName(event.projectId) ? `<span class="calendar-tag">${icon("bulb", 13)} ${esc(projectName(event.projectId))}</span>` : "",
-      event.remind && event.kind !== "official" ? `<span class="calendar-tag kind-remind">${icon("bell", 13)} ذكرني</span>` : ""
+      event.done ? `<span class="calendar-tag kind-done">${icon("check", 13)} تم الإجراء</span>` : "",
+      event.remind && !event.done && event.kind !== "official" ? `<span class="calendar-tag kind-remind">${icon("bell", 13)} ذكرني</span>` : ""
     ].join("");
-    return `<li class="calendar-event-${kindOf(event)}">
+    return `<li class="calendar-event-${kindOf(event)}${event.done ? " is-done" : ""}">
       <span class="calendar-event-time${event.allDay ? "" : " ltr"}">${event.allDay ? "طوال اليوم" : esc(dates.time(event.start))}</span>
       <div><strong>${esc(event.title)}</strong><div class="calendar-tags">${tags}</div></div>
       ${event.readOnly ? "" : `<button class="icon-btn calendar-delete" type="button" data-delete="${esc(event.id)}" aria-label="حذف ${esc(event.title)}">${icon("trash", 16)}</button>`}

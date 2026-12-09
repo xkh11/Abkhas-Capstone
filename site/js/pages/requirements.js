@@ -15,6 +15,7 @@ W.boot(async function () {
 
   // reminders (the bell): one calendar event per requirement step, shown in the calendar and the home page's upcoming tasks
   let reminders = {};
+  let launching = false;
   let openStep = null;
   let reminderBusy = false;
   async function loadReminders() {
@@ -80,6 +81,7 @@ W.boot(async function () {
         </div></div>
       <div class="card" style="margin-bottom:18px"><div class="row-between"><b>${t("req.progress")}</b><b class="ltr">${done} / ${D.obligations.length}</b></div>
         <div class="progress" style="margin-top:10px"><span style="width:${done / D.obligations.length * 100}%"></span></div></div>
+      ${launchHtml(done === D.obligations.length)}
       <section class="card" style="margin-bottom:18px">
         ${list.map(o => {
           const x = L(o);
@@ -88,8 +90,9 @@ W.boot(async function () {
             <div><h3 style="font-size:1rem;margin:0"><label for="r${o.step}">${o.step}. ${esc(x.name)}</label></h3>
               <div class="meta"><span>${t("req.authority")}: <b>${esc(clean(x.authority))}</b></span><span>${t("req.when")}: <b>${esc(clean(x.when))}</b></span></div>
               <div class="meta"><span>${t("req.fees")}: <b>${esc(clean(x.fees))}</b></span><span>${t("req.duration")}: <b>${esc(clean(x.duration))}</b></span><span>${t("req.docs")}: <b>${t("req.docsVal")}</b></span></div>
-              ${reminders[o.step] ? `<span class="req-reminder">${icon("bell", 13)} تذكير: ${esc(dates.both(reminders[o.step].start))}</span>` : ""}</div>
-            ${bellHtml(o.step, x.name)}</div>`;
+              ${checks[o.step] ? `<span class="req-reminder req-done">${icon("check", 13)} تم الإجراء</span>`
+                : reminders[o.step] ? `<span class="req-reminder">${icon("bell", 13)} تذكير: ${esc(dates.both(reminders[o.step].start))}</span>` : ""}</div>
+            ${checks[o.step] ? "" : bellHtml(o.step, x.name)}</div>`;
         }).join("")}
       </section>
       <section class="card">
@@ -99,6 +102,7 @@ W.boot(async function () {
           : `<p class="muted">${t("dim.regNone")}</p>`}
       </section>`;
     bindReminders();
+    content.querySelector("[data-launch]")?.addEventListener("click", () => void launch());
     content.querySelector("#req-project").addEventListener("change", event => {
       const project = projects.find(item => item.id === event.target.value);
       if (project) location.href = `requirements.html?cat=${encodeURIComponent(project.category || code)}&idea=${encodeURIComponent(project.id)}`;
@@ -119,6 +123,40 @@ W.boot(async function () {
       }
     }));
   }
+  /* Every requirement done: congratulate the founder and open the launch; a launched project links to its dashboard */
+  function launchHtml(allDone) {
+    const project = projects.find(item => item.id === ideaId);
+    if (!project || !allDone) return "";
+    const board = "project-dashboard.html?id=" + encodeURIComponent(project.id);
+    if (project.status === "launched") {
+      return `<section class="card req-launch launched" aria-labelledby="launch-title">
+        <div><h2 id="launch-title">${icon("check", 22)} ${esc(project.name || "مشروعك")} انطلق</h2>
+          <p>تابع المشتركين والأرباح والمستثمرين المقترحين من لوحة تحكم المشروع.</p></div>
+        <a class="btn btn-primary" href="${board}">لوحة تحكم المشروع</a>
+      </section>`;
+    }
+    return `<section class="card req-launch" aria-labelledby="launch-title">
+        <div><h2 id="launch-title">مبروك! خلصت كل المتطلبات الحكومية 🎉</h2>
+          <p>الحين يمديك تطلق ${esc(project.name || "مشروعك")}. اضغط «إطلاق المشروع» وبنسجّل اليوم تاريخ إطلاقه وننقلك للوحة تحكم المشروع.</p></div>
+        <button class="btn btn-primary" type="button" data-launch ${launching ? "disabled" : ""}>${launching ? "جارٍ الإطلاق…" : "إطلاق المشروع"}</button>
+      </section>`;
+  }
+
+  async function launch() {
+    const project = projects.find(item => item.id === ideaId);
+    if (!project || launching) return;
+    launching = true;
+    render();
+    try {
+      const saved = await DB.saveIdea({ ...project, status: "launched", launchedAt: new Date().toISOString() }, { requireRemote: true });
+      location.href = "project-dashboard.html?id=" + encodeURIComponent(saved.id);
+    } catch {
+      launching = false;
+      render();
+      toast("تعذّر إطلاق المشروع. حاول مرة ثانية.", "err");
+    }
+  }
+
   function bindReminders() {
     content.querySelectorAll("[data-bell]").forEach(button => button.addEventListener("click", () => {
       const step = Number(button.dataset.bell);

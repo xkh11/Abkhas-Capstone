@@ -213,7 +213,7 @@ window.I18N = {
     "res.lim4": "المراجعات العربية مو بالضرورة من مستخدمين سعوديين.",
     "res.lim5": "أسئلة تقييم المساعد كتبناها بأنفسنا، وتحتاج مراجعة الفريق.",
     "side.overview": "صفحتي", "side.profile": "ملف المؤسس", "side.ideas": "مشاريعي", "side.new": "تحليل جديد", "side.market": "فرص السوق",
-    "side.competitors": "تحليل المنافسين", "side.requirements": "المتطلبات الحكومية", "side.funding": "التمويل والدعم", "side.roadmap": "خارطة الإطلاق", "side.calendar": "التقويم",
+    "side.competitors": "تحليل المنافسين", "side.requirements": "المتطلبات الحكومية", "side.funding": "التمويل والدعم", "side.roadmap": "خارطة الإطلاق", "side.calendar": "التقويم", "pdash.title": "لوحة تحكم المشروع",
     "side.assistant": "المساعد الذكي", "side.settings": "الإعدادات", "side.logout": "تسجيل الخروج", "side.demo": "وضع العرض: البيانات محفوظة في متصفحك فقط",
 
     "badge.verified": "بيانات موثقة", "badge.model": "نتيجة نموذج", "badge.demo": "بيانات تجريبية", "badge.estimate": "تقدير",
@@ -615,7 +615,7 @@ window.I18N = {
     "res.lim4": "Arabic reviews are not necessarily from Saudi users.",
     "res.lim5": "The assistant's evaluation questions were written by us and need team review.",
     "side.overview": "My Page", "side.profile": "Founder Profile", "side.ideas": "My Projects", "side.new": "New Analysis", "side.market": "Market Opportunities",
-    "side.competitors": "Competitor Analysis", "side.requirements": "Government Requirements", "side.funding": "Funding & Support", "side.roadmap": "Launch Roadmap", "side.calendar": "Calendar",
+    "side.competitors": "Competitor Analysis", "side.requirements": "Government Requirements", "side.funding": "Funding & Support", "side.roadmap": "Launch Roadmap", "side.calendar": "Calendar", "pdash.title": "Project Dashboard",
     "side.assistant": "AI Assistant", "side.settings": "Settings", "side.logout": "Log out", "side.demo": "Demo mode: data is stored in your browser only",
 
     "badge.verified": "Verified data", "badge.model": "Model result", "badge.demo": "Demo data", "badge.estimate": "Estimate",

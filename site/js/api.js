@@ -80,7 +80,7 @@ window.CONFIG = Object.assign({
         if (error) throw error;
         const meta = data.user.user_metadata || {};
         store.set("user", { id: data.user.id, name: meta.name || email, email, type: meta.type || "founder",
-          firstName: meta.firstName, lastName: meta.lastName, gender: meta.gender });
+          firstName: meta.firstName, lastName: meta.lastName, gender: meta.gender, avatar: meta.avatar || null });
         return data.user;
       }
       const existing = store.get("user", null);
@@ -130,6 +130,60 @@ window.CONFIG = Object.assign({
       }
       store.set("user", { ...user, gender });
       return true;
+    },
+    /* Name, gender and email from the profile page. A new email only applies once the link Supabase sends to it is opened. */
+    async updateProfile({ firstName, lastName, gender, email }) {
+      const user = store.get("user", null);
+      if (!user) return { emailPending: false };
+      const name = [firstName, lastName].filter(Boolean).join(" ");
+      const data = { firstName, lastName, name, ...(["male", "female"].includes(gender) ? { gender } : {}) };
+      const emailChanged = Boolean(email) && email.toLowerCase() !== String(user.email || "").toLowerCase();
+      if (sb) {
+        const { error } = await sb.auth.updateUser({ data, ...(emailChanged ? { email } : {}) });
+        if (error) throw error;
+        store.set("user", { ...user, ...data });
+        return { emailPending: emailChanged };
+      }
+      store.set("user", { ...user, ...data, ...(emailChanged ? { email } : {}) });
+      return { emailPending: false };
+    },
+    /* Profile photo: a small square JPEG (the page resizes it), in the public "avatars" bucket (supabase/011_avatars.sql) */
+    async setAvatar(blob) {
+      const user = store.get("user", null);
+      if (!user) return null;
+      let url;
+      if (sb) {
+        const path = `${user.id}/avatar-${Date.now()}.jpg`;
+        const { error } = await sb.storage.from("avatars").upload(path, blob, { contentType: "image/jpeg", upsert: true });
+        if (error) throw error;
+        url = sb.storage.from("avatars").getPublicUrl(path).data.publicUrl;
+        const { error: metaError } = await sb.auth.updateUser({ data: { avatar: url } });
+        if (metaError) throw metaError;
+        // the previous photos of this user are not needed any more
+        const { data: old } = await sb.storage.from("avatars").list(user.id);
+        const stale = (old || []).map(file => `${user.id}/${file.name}`).filter(name => name !== path);
+        if (stale.length) await sb.storage.from("avatars").remove(stale);
+      } else {
+        url = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        });
+      }
+      store.set("user", { ...store.get("user", user), avatar: url });
+      return url;
+    },
+    async removeAvatar() {
+      const user = store.get("user", null);
+      if (!user) return;
+      if (sb) {
+        const { error } = await sb.auth.updateUser({ data: { avatar: null } });
+        if (error) throw error;
+        const { data: old } = await sb.storage.from("avatars").list(user.id);
+        if (old?.length) await sb.storage.from("avatars").remove(old.map(file => `${user.id}/${file.name}`));
+      }
+      store.set("user", { ...user, avatar: null });
     },
     /* Deletes the account with its projects, progress and founder profile (supabase/004_founder_profile_and_account.sql) */
     async deleteAccount() {
@@ -191,8 +245,21 @@ window.CONFIG = Object.assign({
 
   /* public.projects has one column per project field (supabase/003_projects_table.sql);
      the pages keep using the same project object, converted here in both directions. */
-  const PROJECT_COLUMNS = "id,name,description,problem,category,customers,features,capital,weekly_hours,city," +
+  const BASE_COLUMNS = "id,name,description,problem,category,customers,features,capital,weekly_hours,city," +
     "tech_skills,business_skills,timeline,stage,risk,status,interview,analysis,improvement,score,score_source,created_at,updated_at";
+  /* launched_at comes with supabase/009_project_launch.sql; until it is run, projects load and save without it */
+  let hasLaunchColumn = true;
+  const projectColumns = () => BASE_COLUMNS + (hasLaunchColumn ? ",launched_at" : "");
+  const missingLaunch = error => hasLaunchColumn && error && ["42703", "PGRST204"].includes(error.code) && /launched_at/.test(error.message || "");
+  async function projectsQuery(build) {
+    let result = await build(projectColumns());
+    if (missingLaunch(result.error)) {
+      hasLaunchColumn = false;
+      result = await build(projectColumns());
+    }
+    if (result.error) throw result.error;
+    return result.data;
+  }
   const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   const number = value => (value === null || value === undefined || value === "" || !Number.isFinite(Number(value)) ? null : Number(value));
   const list = value => (Array.isArray(value) ? value : value ? [value] : []);
@@ -208,7 +275,8 @@ window.CONFIG = Object.assign({
       timeline: d.timeline ?? null, stage: d.stage ?? null, risk: d.risk ?? null,
       status: idea.status || "in_progress", interview: idea.intake ?? null, analysis: idea.analysis ?? null,
       improvement: idea.improvement ?? null,
-      score: number(idea.score), score_source: idea.scoreSource ?? null
+      score: number(idea.score), score_source: idea.scoreSource ?? null,
+      ...(hasLaunchColumn ? { launched_at: idea.launchedAt ?? null } : {})
     };
   }
 
@@ -228,6 +296,7 @@ window.CONFIG = Object.assign({
     if (row.improvement) idea.improvement = row.improvement;
     if (row.score !== null) idea.score = Number(row.score);
     if (row.score_source) idea.scoreSource = row.score_source;
+    if (row.launched_at) idea.launchedAt = row.launched_at;
     return idea;
   }
 
@@ -260,13 +329,12 @@ window.CONFIG = Object.assign({
           ...idea, lastSection: store.get("project_progress:" + JSON.stringify([userId, idea.id]), {}).section
         })).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
       }
-      const { data, error } = await sb.from("projects")
-        .select(PROJECT_COLUMNS + ",project_steps(key,value)")
+      const data = await projectsQuery(columns => sb.from("projects")
+        .select(columns + ",project_steps(key,value)")
         .eq("user_id", userId)
         .eq("project_steps.key", "section")
         .order("updated_at", { ascending: false })
-        .abortSignal(AbortSignal.timeout(4500));
-      if (error) throw error;
+        .abortSignal(AbortSignal.timeout(4500)));
       return data.map(projectFromRow);
     },
     /* one project of the signed-in user, or null */
@@ -275,13 +343,12 @@ window.CONFIG = Object.assign({
       if (!sb) return (await DB.listIdeas()).find(idea => idea.id === id || idea.id === "idea-" + id) || null;
       const userId = await projectOwner();
       if (!UUID.test(id)) return null;
-      const { data, error } = await sb.from("projects")
-        .select(PROJECT_COLUMNS + ",project_steps(key,value)")
+      const data = await projectsQuery(columns => sb.from("projects")
+        .select(columns + ",project_steps(key,value)")
         .eq("user_id", userId).eq("id", id)
         .eq("project_steps.key", "section")
         .abortSignal(AbortSignal.timeout(4500))
-        .maybeSingle();
-      if (error) throw error;
+        .maybeSingle());
       return data && projectFromRow(data);
     },
     async saveIdea(idea, { requireRemote = false } = {}) {
@@ -291,9 +358,8 @@ window.CONFIG = Object.assign({
         throw Object.assign(new Error("Project database unavailable"), { code: "PROJECT_CONFIG" });
       }
       if (sb) {
-        const { data, error } = await sb.from("projects").upsert(projectRow(idea, userId), { onConflict: "id" })
-          .select(PROJECT_COLUMNS).single().abortSignal(AbortSignal.timeout(8000));
-        if (error) throw error;
+        const data = await projectsQuery(columns => sb.from("projects").upsert(projectRow(idea, userId), { onConflict: "id" })
+          .select(columns).single().abortSignal(AbortSignal.timeout(8000)));
         return { ...projectFromRow(data), lastSection: idea.lastSection };
       }
       const key = "ideas:" + userId;
@@ -313,6 +379,38 @@ window.CONFIG = Object.assign({
       const key = "ideas:" + userId;
       store.set(key, store.get(key, []).filter(idea => idea.id !== id));
       store.remove("project_progress:" + JSON.stringify([userId, id]));
+    },
+    /* monthly subscribers and revenue of a launched project — public.project_metrics (supabase/009_project_launch.sql)
+       metric: { month: "YYYY-MM-01", subscribers, revenue } */
+    async listMetrics(projectId) {
+      const userId = await projectOwner();
+      if (!sb) return store.get("metrics:" + userId + ":" + projectId, []).sort((a, b) => a.month.localeCompare(b.month));
+      const { data, error } = await sb.from("project_metrics").select("month,subscribers,revenue")
+        .eq("user_id", userId).eq("project_id", projectId).order("month").abortSignal(AbortSignal.timeout(4500));
+      if (error) throw error;
+      return data.map(row => ({ month: row.month, subscribers: Number(row.subscribers), revenue: Number(row.revenue) }));
+    },
+    async saveMetric(projectId, metric) {
+      const userId = await projectOwner();
+      if (!sb) {
+        const key = "metrics:" + userId + ":" + projectId;
+        store.set(key, [...store.get(key, []).filter(item => item.month !== metric.month), metric]);
+        return metric;
+      }
+      const { error } = await sb.from("project_metrics").upsert({ project_id: projectId, user_id: userId, ...metric }, { onConflict: "project_id,month" })
+        .abortSignal(AbortSignal.timeout(8000));
+      if (error) throw error;
+      return metric;
+    },
+    async deleteMetric(projectId, month) {
+      const userId = await projectOwner();
+      if (!sb) {
+        const key = "metrics:" + userId + ":" + projectId;
+        store.set(key, store.get(key, []).filter(item => item.month !== month));
+        return;
+      }
+      const { error } = await sb.from("project_metrics").delete().eq("user_id", userId).eq("project_id", projectId).eq("month", month);
+      if (error) throw error;
     },
     /* calendar events and reminders — public.calendar_events (supabase/006_calendar_events.sql)
        event: { id, title, notes, start (ISO), remind, kind: "event"|"requirement", projectId, requirement } */
@@ -381,6 +479,29 @@ window.CONFIG = Object.assign({
       }
       return Object.fromEntries(rows.filter(([key]) => key.startsWith(prefix))
         .map(([key, value]) => [key.slice(prefix.length), value]));
+    },
+    /* ticked steps of a checklist for every project of the user: { projectId: count } (projects page filters) */
+    async checklistCounts(name) {
+      const done = await DB.checklistDone(name);
+      return Object.fromEntries(Object.entries(done).map(([id, steps]) => [id, steps.length]));
+    },
+    /* ticked steps of a checklist for every project of the user: { projectId: ["1", "4", …] } */
+    async checklistDone(name) {
+      const userId = await projectOwner();
+      const prefix = name + ":";
+      const done = {};
+      if (sb) {
+        const { data, error } = await sb.from("project_steps").select("project_id,key,value")
+          .eq("user_id", userId).like("key", prefix + "%").abortSignal(AbortSignal.timeout(4500));
+        if (error) throw error;
+        data.filter(row => row.value === true).forEach(row => { (done[row.project_id] ||= []).push(row.key.slice(prefix.length)); });
+        return done;
+      }
+      store.get("ideas:" + userId, []).forEach(idea => {
+        const steps = store.get("project_progress:" + JSON.stringify([userId, idea.id]), {});
+        done[idea.id] = Object.entries(steps).filter(([key, value]) => key.startsWith(prefix) && value === true).map(([key]) => key.slice(prefix.length));
+      });
+      return done;
     },
     async setChecklist(name, step, checked, ideaId) {
       if (ideaId) return projectProgress(ideaId, name + ":" + step, checked);

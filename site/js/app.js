@@ -340,7 +340,8 @@
     top.innerHTML = `<button class="icon-btn side-toggle" type="button" data-side aria-label="${t("side.open")}">${icon("menu")}</button>
       <div class="title">${esc(t(document.body.dataset.title))}</div>
       <div class="workspace-header-tools">
-        <a href="founder-profile.html" class="avatar" aria-label="${t("accountProfile.title")}" title="${esc(user.name || "")}">${esc(initials)}</a>
+        <a href="founder-profile.html" class="avatar" aria-label="${t("accountProfile.title")}" title="${esc(user.name || "")}">${user.avatar
+          ? `<img src="${esc(user.avatar)}" alt="">` : esc(initials)}</a>
       </div>`;
     const app = document.querySelector(".app");
     const mobile = () => window.matchMedia("(max-width: 900px)").matches;

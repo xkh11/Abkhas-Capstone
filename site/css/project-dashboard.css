@@ -1,0 +1,287 @@
+/* Project dashboard (project-dashboard.html) */
+.pd-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pd-head h1 {
+  margin: 6px 0 4px;
+}
+
+.pd-head p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.pd-launched {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--mint-soft);
+  color: var(--emerald-dark);
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.pd-kpis {
+  margin-block: 18px;
+}
+
+.pd-kpis .stat-value {
+  font-size: 1.6rem;
+}
+
+.pd-kpis .stat-sub {
+  font-size: .8rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.pd-error {
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  border: 1px solid var(--danger);
+  border-radius: 12px;
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.pd-layout {
+  display: grid;
+  grid-template-columns: minmax(17rem, 1fr) minmax(0, 2.6fr);   /* details (right) · charts, numbers, investors (left) */
+  gap: 18px;
+  align-items: start;
+}
+
+.pd-layout h2 {
+  font-size: 1.15rem;
+  margin: 0 0 2px;
+}
+
+.pd-charts {
+  gap: 18px;
+}
+
+/* charts: recessive grid and axes, text in text inks */
+.pd-chart {
+  position: relative;
+  margin-top: 10px;
+}
+
+.pd-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.pd-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.pd-axis {
+  fill: var(--muted);
+  font-size: 11px;
+  font-family: var(--font-en);
+}
+
+.pd-hit {
+  fill: transparent;
+  cursor: default;
+  outline: none;
+}
+
+.pd-hit:focus-visible {
+  fill: rgba(28, 26, 21, .05);
+}
+
+.pd-tip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 10px));
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--haze);
+  font-size: .82rem;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.pd-chart-empty {
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  min-block-size: 190px;
+  margin-top: 10px;
+  border: 1px dashed var(--cloud);
+  border-radius: 12px;
+  color: var(--muted);
+  text-align: center;
+  padding: 16px;
+}
+
+.pd-chart-empty p {
+  margin: 0;
+  font-size: .9rem;
+}
+
+/* monthly numbers */
+.pd-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: start;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.pd-form .field {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.pd-form .btn {
+  margin-top: 26px;
+  min-block-size: 44px;
+}
+
+.pd-table {
+  margin-top: 16px;
+}
+
+.pd-table td,
+.pd-table th {
+  padding: 10px 12px;
+  text-align: start;
+}
+
+.pd-table td:last-child {
+  text-align: end;
+  inline-size: 1%;
+}
+
+/* project facts */
+.pd-facts dl {
+  margin: 10px 0 0;
+}
+
+.pd-facts dl > div {
+  padding-block: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.pd-facts dt {
+  font-weight: 700;
+  font-size: .9rem;
+}
+
+.pd-facts dd {
+  margin: 4px 0 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* suggested investors */
+.pd-investors .card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pd-investor-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.pd-investor {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--haze);
+}
+
+.pd-investor-mark {
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 50%;
+  background: var(--mint-soft);
+  color: var(--emerald-dark);
+  font-weight: 700;
+}
+
+.pd-investor b {
+  display: block;
+}
+
+.pd-investor p {
+  margin: 4px 0 0;
+}
+
+.pd-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--emerald);
+  color: #fff;
+  font-size: .78rem;
+}
+
+@media (max-width: 1100px) {
+  .pd-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .pd-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pd-form .btn {
+    margin-top: 0;
+  }
+}
+
+/* months recorded before the launch: listed only so they can be deleted */
+.pd-table tr.pd-early td {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.pd-table tr.pd-early td:last-child {
+  text-decoration: none;
+}
+
+.pd-early-tag {
+  display: inline-block;
+  margin-inline-start: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: .75rem;
+  text-decoration: none;
+}
+
+.pd-table .pd-error {
+  margin-bottom: 12px;
+}

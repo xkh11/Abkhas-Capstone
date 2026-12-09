@@ -448,3 +448,55 @@
 .calendar-dialog .field[hidden] {
   display: none;
 }
+
+/* requirements.html: every requirement done → congratulations and «إطلاق المشروع» */
+.req-launch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  border: 1px solid var(--emerald);
+  background: color-mix(in srgb, var(--emerald) 7%, var(--paper));
+}
+
+.req-launch h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  color: var(--emerald-dark);
+}
+
+.req-launch p {
+  margin: 0;
+}
+
+/* a requirement already done (ticked on requirements.html): «تم الإجراء», no longer a reminder */
+.calendar-tag.kind-done,
+.req-reminder.req-done {
+  background: var(--emerald);
+  color: #fff;
+}
+
+.calendar-events li.is-done strong {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+@media (max-width: 640px) {
+  .calendar-tags {
+    flex-wrap: wrap;
+  }
+
+  .calendar-events li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .calendar-event-time {
+    grid-column: 1 / -1;
+  }
+}
